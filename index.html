@@ -682,7 +682,10 @@ function home(){
  $("#supBtn").onclick=()=>parentGate(supportModal);$("#sndBtn").onclick=()=>{S.mute=!S.mute;save();sfx("tap");home()};$("#boardBtn").onclick=()=>board();
  view.scrollTop=0;
 }
-function setHome(isHome){run++;$("#homeBtn").hidden=isHome;document.body.classList.toggle("ingame",!isHome)}
+/* leaving a screen stops any reading voice (e.g. Home while a story is being read) */
+const hush=()=>{try{synth&&synth.cancel()}catch(e){}};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)hush()});
+function setHome(isHome){run++;hush();$("#homeBtn").hidden=isHome;document.body.classList.toggle("ingame",!isHome)}
 
 /* ===== STAR LEADERBOARD: this device + Global / Country / Province (online) ===== */
 const PERIODS=[["3","3 days","3 วัน"],["7","7 days","7 วัน"],["30","1 month","1 เดือน"],["season","Season","ฤดูกาล"]];
@@ -824,7 +827,7 @@ function memoryGame(practice){
   view.innerHTML=`${bar()}<div class="card">${head()}<div class="story">${t(L.storyEN,L.storyTH)}</div><div class="mini">${speakBtn("say")}</div></div>
    <p class="note" style="text-align:center">${t("Read carefully. The story will hide, then 2 questions! No peeking!","อ่านให้ดีนะ นิทานจะถูกซ่อน แล้วมีคำถาม 2 ข้อ ดูซ้ำไม่ได้นะ!")}</p>
    <button class="big" id="ready" style="margin-top:10px">${t("I'm ready!","พร้อมแล้ว!")}</button>`;
-  $("#say").onclick=()=>speak(L.storyEN,L.storyTH);$("#ready").onclick=()=>{sfx("hide");question()}}
+  $("#say").onclick=()=>speak(L.storyEN,L.storyTH);$("#ready").onclick=()=>{hush();sfx("hide");question()}}
  function question(){const L=set[i],Q=L.qs[qi];let done=false;const item=`m:${L.id}:${qi}`;
   view.innerHTML=`${bar()}<div class="card">${head()}<p class="small" style="margin:0">${t(`Question ${qi+1} of 2`,`คำถามที่ ${qi+1} จาก 2`)}${!practice&&!earnedToday(item)?` · <b style="color:var(--tang)">+0.5 ⭐</b>`:""}</p>
    <div class="q">${t(Q.questionEN,Q.questionTH)}</div>
@@ -880,7 +883,8 @@ function colorGame(){
  /* today's 5 colours: the same for everyone */
  const rounds=dailyColors(today());let r=0,score=0,found=[],newNow=0;
  const can=true;let mode=S.mode||"cam";
- const th=()=>(S.level||70);
+ if(!S.lv50){S.level=50;S.lv50=1;save()} // match level 50% (Easy) for everyone once; a grown-up can still pick another
+ const th=()=>(S.level||50);
  function render(){const C=rounds[r];stopCam();
   view.innerHTML=`<div class="progress">${rounds.map((_,k)=>`<i class="${k<r?"ok":k===r?"now":""}"></i>`).join("")}</div>
    <div class="target"><div class="swatch" style="background:${C.hex}">${earnedToday("c:"+C.id)?"":`<span class="new">+1 ⭐</span>`}</div><div><h2>${t(`Find something ${C.en}!`,`หาสิ่งของ${C.th}!`)}</h2>
