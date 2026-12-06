@@ -52,6 +52,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:4px solid var(-
 .l1{background:var(--tang)}.l2{background:var(--teal)}.l3{background:var(--berry)}
 .hello{margin:4px 0 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
 .badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(#ffe27a,#f0b400);color:#4a3000;font-weight:900;font-size:14px;padding:6px 12px;border-radius:999px;box-shadow:0 3px 0 #b78400}
+.gear{width:52px;height:52px;flex:none;background:none;box-shadow:none;padding:0}.gear img{width:100%;height:100%;object-fit:contain;display:block}.gear:active img{transform:scale(.92)}
 .support{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:6px}
 .link{background:none;border:0;color:var(--soft);font:800 15px Nunito,Prompt,sans-serif;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .card{background:var(--card);border-radius:26px;padding:20px;box-shadow:0 6px 0 var(--line)}
@@ -647,7 +648,10 @@ function speak(en,th){
 function voiceSettings(){
  const opt=code=>{const list=voicesFor(code),cur=bestVoice(code);
   return list.length?list.map(v=>`<option value="${esc(v.name)}"${cur&&v.name===cur.name?" selected":""}>${esc(v.name)}${GOOD.test(v.name)?" ★":""}</option>`).join(""):`<option value="">${S.lang==="th"?"ไม่มีเสียงในเครื่องนี้":"None on this device"}</option>`};
- openModal(`<h2>${t("Voice settings","ตั้งค่าเสียงอ่าน")}</h2>
+ openModal(`<h2>${t("Settings","ตั้งค่า")}</h2>
+  <label class="small">${t("Sound effects","เสียงประกอบ")}</label>
+  <div class="pers" id="vSnd"><button type="button" data-snd="0" aria-pressed="${!S.mute}">🔊 ${t("On","เปิด")}</button><button type="button" data-snd="1" aria-pressed="${!!S.mute}">🔇 ${t("Off","ปิด")}</button></div>
+  <h3 style="margin:14px 0 2px">${t("Reading voice","เสียงอ่าน")}</h3>
   <p class="small">${t("Voices marked ★ usually sound the most natural.","เสียงที่มี ★ มักฟังเป็นธรรมชาติที่สุด")}</p>
   <label class="small" for="vTh">${t("Thai voice","เสียงภาษาไทย")}</label><select id="vTh" class="sel">${opt("th")}</select>
   <label class="small" for="vEn">${t("English voice","เสียงภาษาอังกฤษ")}</label><select id="vEn" class="sel">${opt("en")}</select>
@@ -657,6 +661,7 @@ function voiceSettings(){
   <div class="row"><button type="button" class="big teal" id="vTest">🔊 ${t("Test","ทดลองฟัง")}</button><button type="button" class="big ghost" data-close>${t("Done","เสร็จ")}</button></div>`);
  const keep=()=>{S.voice={th:$("#vTh").value,en:$("#vEn").value};save()};
  $("#vTh").onchange=keep;$("#vEn").onchange=keep;
+ modal.querySelectorAll("[data-snd]").forEach(b=>b.onclick=()=>{S.mute=b.dataset.snd==="1";save();sfx("tap");modal.querySelectorAll("[data-snd]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
  modal.querySelectorAll("[data-sp]").forEach(b=>b.onclick=()=>{S.speed=+b.dataset.sp;save();modal.querySelectorAll("[data-sp]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
  $("#vTest").onclick=()=>{keep();speak("Mali has a red ball. She plays with her dog in the park.","มะลิมีลูกบอลสีแดง เธอเล่นกับสุนัขที่สวนสาธารณะ")};
 }
@@ -709,14 +714,15 @@ function home(){
  stopCam();setHome(true);
  const tierName={1:["Sprout","ต้นกล้า"],3:["Helper","ผู้ช่วย"],5:["Star","ดาวเด่น"],10:["Gold","ทองคำ"]}[S.supporter];
  view.innerHTML=`<div class="hello"><h1>${t("Let's play!","มาเล่นกัน!")}</h1>
-  ${tierName?`<span class="badge">${star(16,"#fff4c2")}${t(tierName[0]+" supporter","ผู้สนับสนุน"+tierName[1])}</span>`:""}</div>
+  ${tierName?`<span class="badge">${star(16,"#fff4c2")}${t(tierName[0]+" supporter","ผู้สนับสนุน"+tierName[1])}</span>`:""}
+  <button class="iconbtn gear" id="setBtn" aria-label="${S.lang==="th"?"ตั้งค่า":"Settings"}"><img src="art/ic-settings.webp" alt=""></button></div>
   <button class="lane l2 hero" data-go="color">${art.color}<div><div class="t">${t("Color Hunter","นักล่าสี")}</div><div class="s">${t("Use the camera to hunt for colours!","ใช้กล้องออกล่าหาสี!")}</div><div class="today">⭐ ${fmt(dayParts(P(),today()).c)} / 5 ${t("today","วันนี้")}</div>${(P().finds||[]).length?`<div class="strip">${P().finds.slice(0,5).map(f=>`<img alt="" src="${f.img}">`).join("")}</div>`:""}</div></button>
   <button class="lane l1" data-go="memory">${art.memory}<div><div class="t">${t("Memory Master","นักจำตัวน้อย")}</div><div class="s">${t("5 new stories every day","นิทานใหม่ 5 เรื่องทุกวัน")}</div><div class="today">⭐ ${fmt(dayParts(P(),today()).m)} / 5 ${t("today","วันนี้")}</div></div></button>
   <button class="lane l3" data-go="flash">${art.flash}<div><div class="t">${t("Flashcards","การ์ดคำศัพท์")}</div><div class="s">${t("Look, flip and listen","ดู พลิก และฟังเสียง")}</div></div></button>
   <button class="lane board" id="boardBtn"><span class="trophy-s">🏆</span><div><div class="t">${t("Star Leaderboard","กระดานดาว")}</div><div class="s">${P().av} ${esc(P().name)} · ⭐ ${fmt(starsOf(P()))} · ${seasonName(seasonOf(today()))}</div></div></button>
-  <div class="support"><button class="link" id="vcBtn">🗣️ ${t("Voice","เสียงอ่าน")}</button><button class="link" id="sndBtn">${S.mute?"🔇":"🔊"} ${S.mute?t("Sound off","ปิดเสียง"):t("Sound on","เปิดเสียง")}</button><button class="link" id="supBtn">♥ ${t("Support Kid Lane (grown-ups)","สนับสนุนคิดเล่น (ผู้ปกครอง)")}</button></div>`;
+  <div class="support"><button class="link" id="supBtn">♥ ${t("Support Kid Lane (grown-ups)","สนับสนุนคิดเล่น (ผู้ปกครอง)")}</button></div>`;
  view.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>({memory:memoryGame,color:colorGame,flash:flashGame})[b.dataset.go]());
- $("#supBtn").onclick=()=>parentGate(supportModal);$("#vcBtn").onclick=voiceSettings;$("#sndBtn").onclick=()=>{S.mute=!S.mute;save();sfx("tap");home()};$("#boardBtn").onclick=()=>board();
+ $("#supBtn").onclick=()=>parentGate(supportModal);$("#setBtn").onclick=voiceSettings;$("#boardBtn").onclick=()=>board();
  view.scrollTop=0;
 }
 /* leaving a screen stops any reading voice (e.g. Home while a story is being read) */
@@ -909,7 +915,7 @@ function measure(data,n){const cnt={};let tot=0;const c=n/2,r2=c*c;
   const k=(y*n+x)*4,id=classify(data[k],data[k+1],data[k+2]);cnt[id]=(cnt[id]||0)+1;tot++}
  let top=null;for(const id in cnt)if(!top||cnt[id]>cnt[top])top=id;return{cnt,tot,top}}
 const named=id=>colors.find(c=>c.id===id)||extra[id]||{en:"?",th:"?",hex:"#888"};
-const levels=[[50,"Easy","ง่าย"],[70,"Normal","ปกติ"],[85,"Hard","ยาก"]];
+const MATCH=30; // % of the ring that must be the target colour (one level for everyone)
 const HOLD=2000,N=48;
 function thumbFrom(src,sx,sy,sw){const c=document.createElement("canvas");c.width=c.height=160;
  c.getContext("2d").drawImage(src,sx,sy,sw,sw,0,0,160,160);try{return c.toDataURL("image/jpeg",.7)}catch(e){return""}}
@@ -920,8 +926,7 @@ function colorGame(){
  /* today's 5 colours: the same for everyone */
  const rounds=dailyColors(today());let r=0,score=0,found=[],newNow=0;
  const can=true;let mode=S.mode||"cam";
- if(!S.lv50){S.level=50;S.lv50=1;save()} // match level 50% (Easy) for everyone once; a grown-up can still pick another
- const th=()=>(S.level||50);
+ const th=()=>MATCH;
  function render(){const C=rounds[r];stopCam();
   view.innerHTML=`<div class="progress">${rounds.map((_,k)=>`<i class="${k<r?"ok":k===r?"now":""}"></i>`).join("")}</div>
    <div class="target"><div class="swatch" style="background:${C.hex}">${earnedToday("c:"+C.id)?"":`<span class="new">+1 ⭐</span>`}</div><div><h2>${t(`Find something ${C.en}!`,`หาสิ่งของ${C.th}!`)}</h2>
@@ -931,11 +936,9 @@ function colorGame(){
     ${can?`<button class="chip" data-m="cam" aria-pressed="${mode==="cam"}">📷 ${t("Live","สด")}</button>`:""}
     <button class="chip" data-m="photo" aria-pressed="${mode==="photo"}">🖼️ ${t("Photo","ถ่ายรูป")}</button>
     <button class="chip" data-m="tap" aria-pressed="${mode==="tap"}">👆 ${t("Tap","แตะ")}</button>
-    <button class="chip" id="skip">${t("Skip","ข้าม")} ›</button></div>
-   <div class="mini" style="justify-content:center">${levels.map(([v,en,thn])=>`<button class="chip" data-lv="${v}" aria-pressed="${v===th()}">${t(`${en} ${v}%`,`${thn} ${v}%`)}</button>`).join("")}</div>`;
+    <button class="chip" id="skip">${t("Skip","ข้าม")} ›</button></div>`;
   $("#sayC").onclick=()=>speak(`Find something ${C.en.toLowerCase()}!`,`หาสิ่งของ${C.th}`);
   view.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;S.mode=mode;save();render()});
-  view.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{S.level=+b.dataset.lv;save();view.querySelectorAll("[data-lv]").forEach(x=>x.setAttribute("aria-pressed",x===b));const m=$("#mark");if(m)m.style.left=th()+"%"});
   $("#skip").onclick=()=>next(false);
   ({cam:camStage,photo:photoStage,tap:tapStage})[mode](C);
  }

@@ -1,10 +1,10 @@
 # Kid Lane · คิดเล่น
 
 A bilingual (English / Thai) learning app for children aged about 4–8.
-The app is `index.html` plus the background in `art/`: no build step, works offline, ready to wrap with Capacitor.
+The app is `index.html` plus two pictures in `art/`: no build step, works offline, ready to wrap with Capacitor.
 
 ## Games
-- **Color Hunter (นักล่าสี):** find today's 5 colours with the live camera (hold the colour in the ring for 2 seconds),
+- **Color Hunter (นักล่าสี):** find today's 5 colours with the live camera (at least 30% of the ring, held for 2 seconds),
   a photo, or by tapping. 1 ★ per colour per day.
 - **Memory Master (นักจำตัวน้อย):** 5 daily stories (the same for everyone, Thailand date), each with 2 questions.
   0.5 ★ per right answer. 1000 stories are generated from 10 story templates; extra practice gives no stars.
@@ -26,6 +26,6 @@ Open `index.html` in a browser. The live camera and online boards need an `https
 | File | What it is |
 |---|---|
 | `index.html` | The whole app (HTML, CSS, JS, content) |
-| `art/bg.webp` | The app background. Keep the `art` folder next to `index.html` |
+| `art/` | The background and the settings gear. Keep this folder next to `index.html` |
 | `supabase/setup.sql` | Database tables, security rules and leaderboard function |
 | `SETUP-ONLINE.md` | Steps to switch on the online leaderboard and notes for the app stores |
