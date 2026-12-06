@@ -26,16 +26,7 @@ body[data-lang=en] .th{display:none}body[data-lang=th] .en{display:none}
 body[data-lang=both] .th{display:block;font-size:.82em;opacity:.85}
 body[data-lang=both] .en{display:block}
 .app{max-width:480px;height:100%;margin:0 auto;background:var(--frame) url(art/bg.webp) center/cover no-repeat;display:flex;flex-direction:column;position:relative;box-shadow:0 0 0 1px var(--line)}
-header{display:flex;align-items:center;gap:8px;padding:max(8px,env(safe-area-inset-top)) 12px 8px;background:color-mix(in srgb,var(--frame) 72%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.logo img{height:46px;width:auto;max-width:100%;object-fit:contain;object-position:left center;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15))}
-.imgbtn{background:none;box-shadow:none;padding:0}.imgbtn img{width:100%;height:100%;object-fit:contain;display:block}.imgbtn:active img{transform:scale(.92)}
-.flip img{transform:scaleX(-1)}.imgbtn:active.flip img{transform:scaleX(-1) scale(.92)}
-.pbtn{display:block;width:100%;border:0;background:none;padding:0;margin:0 0 14px;cursor:pointer;font:inherit;text-align:center;-webkit-tap-highlight-color:transparent}
-.pbtn img{width:100%;height:auto;display:block;filter:drop-shadow(0 5px 0 rgba(0,0,0,.14));transition:transform .1s}.pbtn:active img{transform:scale(.97)}
-.pbtn .cap{display:inline-flex;gap:6px;align-items:center;margin-top:-4px;background:var(--card);color:var(--ink);border-radius:999px;padding:4px 14px;font-weight:800;font-size:15px;box-shadow:0 3px 0 var(--line)}
-.pbtn.sup{max-width:300px;margin:6px auto 10px}
-.ic{width:24px;height:24px;object-fit:contain;vertical-align:-6px}
-.gear{width:52px;height:52px;flex:none}
+header{display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) 14px 10px;border-bottom:3px dashed var(--line)}
 .logo{font-weight:900;font-size:22px;line-height:1;letter-spacing:-.02em;flex:1;overflow:hidden;display:flex;align-items:center;gap:8px;white-space:nowrap}
 .logo b{color:var(--tang)}.logo i{font-style:normal;font-family:Prompt,sans-serif;font-weight:600;color:var(--teal);font-size:18px}
 .iconbtn{width:44px;height:44px;border-radius:14px;border:0;background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 0 var(--line)}
@@ -188,8 +179,8 @@ details.parent a{display:block;color:var(--teal);font-weight:800;padding:10px 0;
 <body data-lang="both">
 <div class="app" id="app">
   <header>
-    <button class="iconbtn imgbtn" id="homeBtn" aria-label="Home" hidden><img src="art/ic-home.webp" alt=""></button>
-    <div class="logo"><img src="art/logo.webp" alt="Kid Lane คิดเล่น"></div>
+    <button class="iconbtn" id="homeBtn" aria-label="Home" hidden><svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="currentColor"/></svg></button>
+    <div class="logo"><span><b>Kid</b> Lane</span><i>คิดเล่น</i></div>
     <button class="stars" id="who" aria-label="Player and stars"><span id="av" class="av"></span><svg width="18" height="18" viewBox="0 0 100 100"><polygon points="50,6 63,36 95,38 70,59 78,92 50,74 22,92 30,59 5,38 37,36" fill="#e65c00"/></svg><span id="starCount">0</span></button>
     <div class="seg" role="group" aria-label="Language">
       <button data-l="en">EN</button><button data-l="th">ไทย</button><button data-l="both" aria-label="Both languages">A+ก</button>
@@ -656,10 +647,7 @@ function speak(en,th){
 function voiceSettings(){
  const opt=code=>{const list=voicesFor(code),cur=bestVoice(code);
   return list.length?list.map(v=>`<option value="${esc(v.name)}"${cur&&v.name===cur.name?" selected":""}>${esc(v.name)}${GOOD.test(v.name)?" ★":""}</option>`).join(""):`<option value="">${S.lang==="th"?"ไม่มีเสียงในเครื่องนี้":"None on this device"}</option>`};
- openModal(`<h2>${t("Settings","ตั้งค่า")}</h2>
-  <label class="small">${t("Sound effects","เสียงประกอบ")}</label>
-  <div class="pers" id="vSnd"><button type="button" data-snd="0" aria-pressed="${!S.mute}">🔊 ${t("On","เปิด")}</button><button type="button" data-snd="1" aria-pressed="${!!S.mute}">🔇 ${t("Off","ปิด")}</button></div>
-  <h3 style="margin:14px 0 2px">${t("Reading voice","เสียงอ่าน")}</h3>
+ openModal(`<h2>${t("Voice settings","ตั้งค่าเสียงอ่าน")}</h2>
   <p class="small">${t("Voices marked ★ usually sound the most natural.","เสียงที่มี ★ มักฟังเป็นธรรมชาติที่สุด")}</p>
   <label class="small" for="vTh">${t("Thai voice","เสียงภาษาไทย")}</label><select id="vTh" class="sel">${opt("th")}</select>
   <label class="small" for="vEn">${t("English voice","เสียงภาษาอังกฤษ")}</label><select id="vEn" class="sel">${opt("en")}</select>
@@ -669,7 +657,6 @@ function voiceSettings(){
   <div class="row"><button type="button" class="big teal" id="vTest">🔊 ${t("Test","ทดลองฟัง")}</button><button type="button" class="big ghost" data-close>${t("Done","เสร็จ")}</button></div>`);
  const keep=()=>{S.voice={th:$("#vTh").value,en:$("#vEn").value};save()};
  $("#vTh").onchange=keep;$("#vEn").onchange=keep;
- modal.querySelectorAll("[data-snd]").forEach(b=>b.onclick=()=>{S.mute=b.dataset.snd==="1";save();sfx("tap");modal.querySelectorAll("[data-snd]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
  modal.querySelectorAll("[data-sp]").forEach(b=>b.onclick=()=>{S.speed=+b.dataset.sp;save();modal.querySelectorAll("[data-sp]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
  $("#vTest").onclick=()=>{keep();speak("Mali has a red ball. She plays with her dog in the park.","มะลิมีลูกบอลสีแดง เธอเล่นกับสุนัขที่สวนสาธารณะ")};
 }
@@ -721,17 +708,15 @@ const art={
 function home(){
  stopCam();setHome(true);
  const tierName={1:["Sprout","ต้นกล้า"],3:["Helper","ผู้ช่วย"],5:["Star","ดาวเด่น"],10:["Gold","ทองคำ"]}[S.supporter];
- const cap=(th,extra)=>`<span class="cap">${S.lang!=="en"?th+" · ":""}${extra}</span>`;
  view.innerHTML=`<div class="hello"><h1>${t("Let's play!","มาเล่นกัน!")}</h1>
-  ${tierName?`<span class="badge">${star(16,"#fff4c2")}${t(tierName[0]+" supporter","ผู้สนับสนุน"+tierName[1])}</span>`:""}
-  <button class="iconbtn imgbtn gear" id="setBtn" aria-label="${S.lang==="th"?"ตั้งค่า":"Settings"}"><img src="art/ic-settings.webp" alt=""></button></div>
-  <button class="pbtn" data-go="color"><img src="art/btn-color.webp" alt="Color Hunter นักล่าสี">${cap("นักล่าสี",`⭐ ${fmt(dayParts(P(),today()).c)} / 5 ${t("today","วันนี้")}`)}</button>
-  <button class="pbtn" data-go="memory"><img src="art/btn-memory.webp" alt="Memory Master นักจำตัวน้อย">${cap("นักจำตัวน้อย",`⭐ ${fmt(dayParts(P(),today()).m)} / 5 ${t("today","วันนี้")}`)}</button>
-  <button class="pbtn" data-go="flash"><img src="art/btn-flash.webp" alt="Flashcards การ์ดคำศัพท์">${cap("การ์ดคำศัพท์",S.lang==="th"?"ดู พลิก และฟังเสียง":"Look, flip and listen")}</button>
+  ${tierName?`<span class="badge">${star(16,"#fff4c2")}${t(tierName[0]+" supporter","ผู้สนับสนุน"+tierName[1])}</span>`:""}</div>
+  <button class="lane l2 hero" data-go="color">${art.color}<div><div class="t">${t("Color Hunter","นักล่าสี")}</div><div class="s">${t("Use the camera to hunt for colours!","ใช้กล้องออกล่าหาสี!")}</div><div class="today">⭐ ${fmt(dayParts(P(),today()).c)} / 5 ${t("today","วันนี้")}</div>${(P().finds||[]).length?`<div class="strip">${P().finds.slice(0,5).map(f=>`<img alt="" src="${f.img}">`).join("")}</div>`:""}</div></button>
+  <button class="lane l1" data-go="memory">${art.memory}<div><div class="t">${t("Memory Master","นักจำตัวน้อย")}</div><div class="s">${t("5 new stories every day","นิทานใหม่ 5 เรื่องทุกวัน")}</div><div class="today">⭐ ${fmt(dayParts(P(),today()).m)} / 5 ${t("today","วันนี้")}</div></div></button>
+  <button class="lane l3" data-go="flash">${art.flash}<div><div class="t">${t("Flashcards","การ์ดคำศัพท์")}</div><div class="s">${t("Look, flip and listen","ดู พลิก และฟังเสียง")}</div></div></button>
   <button class="lane board" id="boardBtn"><span class="trophy-s">🏆</span><div><div class="t">${t("Star Leaderboard","กระดานดาว")}</div><div class="s">${P().av} ${esc(P().name)} · ⭐ ${fmt(starsOf(P()))} · ${seasonName(seasonOf(today()))}</div></div></button>
-  <button class="pbtn sup" id="supBtn"><img src="art/btn-support.webp" alt="Support Kid Lane (grown-ups) สนับสนุนคิดเล่น (ผู้ปกครอง)">${cap("สนับสนุน",t("Grown-ups","ผู้ปกครอง"))}</button>`;
+  <div class="support"><button class="link" id="vcBtn">🗣️ ${t("Voice","เสียงอ่าน")}</button><button class="link" id="sndBtn">${S.mute?"🔇":"🔊"} ${S.mute?t("Sound off","ปิดเสียง"):t("Sound on","เปิดเสียง")}</button><button class="link" id="supBtn">♥ ${t("Support Kid Lane (grown-ups)","สนับสนุนคิดเล่น (ผู้ปกครอง)")}</button></div>`;
  view.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>({memory:memoryGame,color:colorGame,flash:flashGame})[b.dataset.go]());
- $("#supBtn").onclick=()=>parentGate(supportModal);$("#setBtn").onclick=voiceSettings;$("#boardBtn").onclick=()=>board();
+ $("#supBtn").onclick=()=>parentGate(supportModal);$("#vcBtn").onclick=voiceSettings;$("#sndBtn").onclick=()=>{S.mute=!S.mute;save();sfx("tap");home()};$("#boardBtn").onclick=()=>board();
  view.scrollTop=0;
 }
 /* leaving a screen stops any reading voice (e.g. Home while a story is being read) */
@@ -944,7 +929,7 @@ function colorGame(){
    <div id="stage"></div><p class="msg" id="cmsg" aria-live="polite"></p>
    <div class="mini" style="justify-content:center">
     ${can?`<button class="chip" data-m="cam" aria-pressed="${mode==="cam"}">📷 ${t("Live","สด")}</button>`:""}
-    <button class="chip" data-m="photo" aria-pressed="${mode==="photo"}"><img class="ic" src="art/ic-photo.webp" alt=""> ${t("Photo","ถ่ายรูป")}</button>
+    <button class="chip" data-m="photo" aria-pressed="${mode==="photo"}">🖼️ ${t("Photo","ถ่ายรูป")}</button>
     <button class="chip" data-m="tap" aria-pressed="${mode==="tap"}">👆 ${t("Tap","แตะ")}</button>
     <button class="chip" id="skip">${t("Skip","ข้าม")} ›</button></div>
    <div class="mini" style="justify-content:center">${levels.map(([v,en,thn])=>`<button class="chip" data-lv="${v}" aria-pressed="${v===th()}">${t(`${en} ${v}%`,`${thn} ${v}%`)}</button>`).join("")}</div>`;
@@ -1076,7 +1061,7 @@ function flashGame(){
    <div class="deck" id="deck" tabindex="0" aria-label="Flashcards">${deck.map((c,k)=>`<div class="fc" data-i="${k}"><button aria-label="Flip card ${k+1}">
     <div class="face front">${pic(c)}<div class="hint">${t("Tap to flip","แตะเพื่อพลิก")}</div></div>
     <div class="face back">${back(c)}</div></button></div>`).join("")}</div>
-   <div class="navrow"><button class="iconbtn imgbtn" id="prev" aria-label="Previous"><img src="art/ic-back.webp" alt=""></button><div class="count" id="cnt"></div><button class="iconbtn imgbtn flip" id="nxt" aria-label="Next"><img src="art/ic-back.webp" alt=""></button></div>
+   <div class="navrow"><button class="iconbtn" id="prev" aria-label="Previous">‹</button><div class="count" id="cnt"></div><button class="iconbtn" id="nxt" aria-label="Next">›</button></div>
    <button class="big teal" id="listen" style="margin-top:16px">🔊 ${t("Listen","ฟังเสียง")}</button>
    <p class="note" id="voiceNote"></p>`;
   if(!synth)$("#voiceNote").innerHTML=t("This browser can't speak words aloud.","เบราว์เซอร์นี้อ่านออกเสียงไม่ได้");
@@ -1088,7 +1073,7 @@ function flashGame(){
   const cur=()=>Math.max(0,Math.min(deck.length-1,Math.round(dk.scrollLeft/step())));
   const go=k=>{k=Math.max(0,Math.min(deck.length-1,k));dk.scrollTo({left:k*step(),behavior:"smooth"})};
   const upd=()=>{const k=cur();$("#cnt").innerHTML=t(`Card ${k+1} / ${deck.length}`,`การ์ด ${k+1} / ${deck.length}`);
-   {const last=k===deck.length-1,n=$("#nxt");n.classList.toggle("flip",!last);n.classList.toggle("imgbtn",!last);n.innerHTML=last?"✓":'<img src="art/ic-back.webp" alt="">'}$("#nxt").setAttribute("aria-label",k===deck.length-1?"Finish":"Next")};
+   $("#nxt").textContent=k===deck.length-1?"✓":"›";$("#nxt").setAttribute("aria-label",k===deck.length-1?"Finish":"Next")};
   dk.addEventListener("scroll",()=>{clearTimeout(dk._t);dk._t=setTimeout(upd,80)},{passive:true});
   dk.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(cur()+1);if(e.key==="ArrowLeft")go(cur()-1)});
   dk.querySelectorAll(".fc").forEach(f=>f.querySelector("button").onclick=()=>{f.classList.toggle("flip");sfx("flip");if(!f.classList.contains("flip"))return;
