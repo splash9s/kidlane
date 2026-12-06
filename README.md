@@ -8,7 +8,8 @@ Everything lives in one file, `index.html`: no build step, works offline, ready 
   a photo, or by tapping. 1 ★ per colour per day.
 - **Memory Master (นักจำตัวน้อย):** 5 daily stories (the same for everyone, Thailand date), each with 2 questions.
   0.5 ★ per right answer. 1000 stories are generated from 10 story templates; extra practice gives no stars.
-- **Flashcards (การ์ดคำศัพท์):** ABC, animals, colours and numbers with speech. Practice only, no stars.
+- **Flashcards (การ์ดคำศัพท์):** 107 cards in 10 categories (ABC, animals, fruits, colours, numbers 1–10, shapes,
+  vehicles, my body, family) with speech. Practice only: no score, no stars.
 
 ## Stars and leaderboard
 - Up to 10 ★ a day per player. Stars add up over a 3-month season (Jan–Mar, Apr–Jun, Jul–Sep, Oct–Dec).
