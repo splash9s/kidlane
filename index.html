@@ -153,6 +153,7 @@ body[data-lang=both] .pers .th{font-size:12px}
 .rank{display:grid;grid-template-columns:28px 44px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;border:0;background:var(--card);color:var(--ink);border-radius:20px;padding:12px;box-shadow:0 4px 0 var(--line);cursor:pointer;font:inherit}
 .rank.me{outline:3px solid var(--tang)}.rn{font-weight:900;font-size:20px;text-align:center}.rav{font-size:34px}.rmain{display:grid;gap:4px}.rs{display:flex;gap:4px;align-items:center;font-weight:900;font-size:20px;white-space:nowrap}
 .avs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.avb{aspect-ratio:1;font-size:30px;border:3px solid transparent;border-radius:16px;background:var(--card);cursor:pointer}.avb[aria-pressed=true]{border-color:var(--tang);background:#ffe7d6}
+.tens{display:grid;grid-template-columns:repeat(10,16px);gap:6px;justify-content:center;margin-top:12px}.tens i{width:16px;height:16px;border-radius:50%;background:var(--berry)}.tens i.b{background:var(--teal)}
 .count{text-align:center;font-weight:900;font-size:18px}
 .trophy{display:grid;place-items:center;margin:4px 0 10px}
 .score{font-size:64px;font-weight:900;line-height:1;text-align:center;color:var(--tang)}
@@ -266,6 +267,16 @@ const flashcards=[
  {cat:"numbers",n:8,wordEN:"Eight",wordTH:"แปด"},
  {cat:"numbers",n:9,wordEN:"Nine",wordTH:"เก้า"},
  {cat:"numbers",n:10,wordEN:"Ten",wordTH:"สิบ"},
+ {cat:"numbers",n:11,wordEN:"Eleven",wordTH:"สิบเอ็ด"},
+ {cat:"numbers",n:12,wordEN:"Twelve",wordTH:"สิบสอง"},
+ {cat:"numbers",n:13,wordEN:"Thirteen",wordTH:"สิบสาม"},
+ {cat:"numbers",n:14,wordEN:"Fourteen",wordTH:"สิบสี่"},
+ {cat:"numbers",n:15,wordEN:"Fifteen",wordTH:"สิบห้า"},
+ {cat:"numbers",n:16,wordEN:"Sixteen",wordTH:"สิบหก"},
+ {cat:"numbers",n:17,wordEN:"Seventeen",wordTH:"สิบเจ็ด"},
+ {cat:"numbers",n:18,wordEN:"Eighteen",wordTH:"สิบแปด"},
+ {cat:"numbers",n:19,wordEN:"Nineteen",wordTH:"สิบเก้า"},
+ {cat:"numbers",n:20,wordEN:"Twenty",wordTH:"ยี่สิบ"},
  {cat:"shapes",shape:"circle",wordEN:"Circle",wordTH:"วงกลม"},
  {cat:"shapes",shape:"square",wordEN:"Square",wordTH:"สี่เหลี่ยมจัตุรัส"},
  {cat:"shapes",shape:"triangle",wordEN:"Triangle",wordTH:"สามเหลี่ยม"},
@@ -612,16 +623,42 @@ document.addEventListener("click",e=>{const b=e.target.closest("button,.chip,lab
 /* ===== SPEECH ===== */
 const synth=window.speechSynthesis;
 let hasThai=false;
-function checkVoices(){try{hasThai=synth.getVoices().some(v=>/^th/i.test(v.lang))}catch(e){}}
+/* pick the best-sounding voice the device has: natural/neural voices first, old robotic ones last.
+   A grown-up can override it in Voice settings (S.voice.th / S.voice.en = voice name). */
+const GOOD=/natural|neural|premwadee|niwat|achara|google|kanya|narisa|siri|enhanced|premium/i,POOR=/pattara|espeak|compact/i;
+const voicesFor=code=>{try{return synth.getVoices().filter(v=>v.lang.replace("_","-").toLowerCase().startsWith(code))}catch(e){return[]}};
+const rankV=v=>(GOOD.test(v.name)?4:0)+(/online|natural|neural/i.test(v.name)?2:0)+(v.localService?0:1)-(POOR.test(v.name)?5:0);
+function bestVoice(code){const list=voicesFor(code),want=(S.voice||{})[code];
+ return list.find(v=>v.name===want)||list.slice().sort((a,b)=>rankV(b)-rankV(a))[0]||null}
+function checkVoices(){hasThai=voicesFor("th").length>0}
 if(synth){checkVoices();synth.onvoiceschanged=checkVoices}
 function speak(en,th){
  if(!synth)return false;
- try{synth.cancel();
-  const say=(txt,lang,rate)=>{const u=new SpeechSynthesisUtterance(txt);u.lang=lang;u.rate=rate;
-   const v=synth.getVoices().find(v=>v.lang.replace("_","-").toLowerCase().startsWith(lang.slice(0,2)));if(v)u.voice=v;synth.speak(u)};
-  if(S.lang!=="th"&&en)say(en,"en-US",.85);
-  if(S.lang!=="en"&&th)say(th,"th-TH",.8);
+ try{synth.cancel();const sp=S.speed||1;
+  /* short phrases sound more natural and avoid Chrome cutting long text off */
+  const say=(txt,code,lang,rate)=>{const v=bestVoice(code);
+   const parts=code==="th"?String(txt).split(/\s+/).filter(Boolean):String(txt).split(/(?<=[.!?])\s+/);
+   parts.forEach(pt=>{const u=new SpeechSynthesisUtterance(pt);u.lang=lang;u.rate=rate*sp;if(v)u.voice=v;synth.speak(u)})};
+  if(S.lang!=="th"&&en)say(en,"en","en-US",.9);
+  if(S.lang!=="en"&&th)say(th,"th","th-TH",.95);
   return true}catch(e){return false}
+}
+/* grown-up screen: choose voices and speed, and hear a sample */
+function voiceSettings(){
+ const opt=code=>{const list=voicesFor(code),cur=bestVoice(code);
+  return list.length?list.map(v=>`<option value="${esc(v.name)}"${cur&&v.name===cur.name?" selected":""}>${esc(v.name)}${GOOD.test(v.name)?" ★":""}</option>`).join(""):`<option value="">${S.lang==="th"?"ไม่มีเสียงในเครื่องนี้":"None on this device"}</option>`};
+ openModal(`<h2>${t("Voice settings","ตั้งค่าเสียงอ่าน")}</h2>
+  <p class="small">${t("Voices marked ★ usually sound the most natural.","เสียงที่มี ★ มักฟังเป็นธรรมชาติที่สุด")}</p>
+  <label class="small" for="vTh">${t("Thai voice","เสียงภาษาไทย")}</label><select id="vTh" class="sel">${opt("th")}</select>
+  <label class="small" for="vEn">${t("English voice","เสียงภาษาอังกฤษ")}</label><select id="vEn" class="sel">${opt("en")}</select>
+  <label class="small" for="vSp">${t("Speed","ความเร็ว")}</label>
+  <div class="pers" id="vSp">${[[.8,"Slow","ช้า"],[1,"Normal","ปกติ"],[1.15,"Fast","เร็ว"]].map(([v,e,h])=>`<button type="button" data-sp="${v}" aria-pressed="${(S.speed||1)===v}">${t(e,h)}</button>`).join("")}</div>
+  ${hasThai?"":`<p class="note">${t("No Thai voice found. On Android: Settings → Text-to-speech → Google → install Thai. On iPhone: Settings → Accessibility → Spoken Content → Voices → Thai (Kanya, Enhanced).","ไม่พบเสียงภาษาไทย Android: ตั้งค่า → แปลงข้อความเป็นเสียง → Google → ติดตั้งภาษาไทย iPhone: ตั้งค่า → การช่วยการเข้าถึง → เนื้อหาที่อ่านออกเสียง → เสียง → ไทย (Kanya แบบปรับปรุง)")}</p>`}
+  <div class="row"><button type="button" class="big teal" id="vTest">🔊 ${t("Test","ทดลองฟัง")}</button><button type="button" class="big ghost" data-close>${t("Done","เสร็จ")}</button></div>`);
+ const keep=()=>{S.voice={th:$("#vTh").value,en:$("#vEn").value};save()};
+ $("#vTh").onchange=keep;$("#vEn").onchange=keep;
+ modal.querySelectorAll("[data-sp]").forEach(b=>b.onclick=()=>{S.speed=+b.dataset.sp;save();modal.querySelectorAll("[data-sp]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+ $("#vTest").onclick=()=>{keep();speak("Mali has a red ball. She plays with her dog in the park.","มะลิมีลูกบอลสีแดง เธอเล่นกับสุนัขที่สวนสาธารณะ")};
 }
 const speakBtn=(id)=>`<button class="chip" id="${id}">🔊 ${t("Listen","ฟังเสียง")}</button>`;
 
@@ -642,15 +679,15 @@ function openModal(html){modal.innerHTML=html;overlay.hidden=false;const f=modal
 function closeModal(){overlay.hidden=true;modal.innerHTML=""}
 overlay.addEventListener("click",e=>{if(e.target===overlay||e.target.closest("[data-close]"))closeModal()});
 function parentGate(next){
- const a=3+Math.floor(Math.random()*7),b=3+Math.floor(Math.random()*7);
+ const a=12+Math.floor(Math.random()*48),b=12+Math.floor(Math.random()*48); // two-digit addition: easy for adults, hard for young kids
  openModal(`<h2>${t("Grown-ups only","สำหรับผู้ปกครอง")}</h2>
   <p class="small">${t("Please answer to continue:","กรุณาตอบคำถามเพื่อดำเนินการต่อ:")}</p>
-  <form class="gate" id="gateF"><label for="gateIn" class="q" style="display:block;text-align:center">${a} × ${b} = ?</label>
+  <form class="gate" id="gateF"><label for="gateIn" class="q" style="display:block;text-align:center">${a} + ${b} = ?</label>
   <input id="gateIn" type="number" inputmode="numeric" autocomplete="off" aria-label="Answer">
   <p class="msg" id="gateMsg"></p>
   <div class="row"><button type="button" class="big ghost" data-close>${t("Back","กลับ")}</button><button class="big teal">${t("OK","ตกลง")}</button></div></form>`);
  $("#gateF").addEventListener("submit",e=>{e.preventDefault();
-  if(+$("#gateIn").value===a*b){closeModal();next()}else{sfx("wrong");$("#gateMsg").innerHTML=t("Not quite — try again","ยังไม่ถูก ลองอีกครั้ง");$("#gateIn").value=""}});
+  if(+$("#gateIn").value===a+b){closeModal();next()}else{sfx("wrong");$("#gateMsg").innerHTML=t("Not quite — try again","ยังไม่ถูก ลองอีกครั้ง");$("#gateIn").value=""}});
 }
 function supportModal(){
  const tiers=[[1,"Sprout","ต้นกล้า"],[3,"Helper","ผู้ช่วย"],[5,"Star","ดาวเด่น"],[10,"Gold","ทองคำ"]];
@@ -677,9 +714,9 @@ function home(){
   <button class="lane l1" data-go="memory">${art.memory}<div><div class="t">${t("Memory Master","นักจำตัวน้อย")}</div><div class="s">${t("5 new stories every day","นิทานใหม่ 5 เรื่องทุกวัน")}</div><div class="today">⭐ ${fmt(dayParts(P(),today()).m)} / 5 ${t("today","วันนี้")}</div></div></button>
   <button class="lane l3" data-go="flash">${art.flash}<div><div class="t">${t("Flashcards","การ์ดคำศัพท์")}</div><div class="s">${t("Look, flip and listen","ดู พลิก และฟังเสียง")}</div></div></button>
   <button class="lane board" id="boardBtn"><span class="trophy-s">🏆</span><div><div class="t">${t("Star Leaderboard","กระดานดาว")}</div><div class="s">${P().av} ${esc(P().name)} · ⭐ ${fmt(starsOf(P()))} · ${seasonName(seasonOf(today()))}</div></div></button>
-  <div class="support"><button class="link" id="sndBtn">${S.mute?"🔇":"🔊"} ${S.mute?t("Sound off","ปิดเสียง"):t("Sound on","เปิดเสียง")}</button><button class="link" id="supBtn">♥ ${t("Support Kid Lane (grown-ups)","สนับสนุนคิดเล่น (ผู้ปกครอง)")}</button></div>`;
+  <div class="support"><button class="link" id="vcBtn">🗣️ ${t("Voice","เสียงอ่าน")}</button><button class="link" id="sndBtn">${S.mute?"🔇":"🔊"} ${S.mute?t("Sound off","ปิดเสียง"):t("Sound on","เปิดเสียง")}</button><button class="link" id="supBtn">♥ ${t("Support Kid Lane (grown-ups)","สนับสนุนคิดเล่น (ผู้ปกครอง)")}</button></div>`;
  view.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>({memory:memoryGame,color:colorGame,flash:flashGame})[b.dataset.go]());
- $("#supBtn").onclick=()=>parentGate(supportModal);$("#sndBtn").onclick=()=>{S.mute=!S.mute;save();sfx("tap");home()};$("#boardBtn").onclick=()=>board();
+ $("#supBtn").onclick=()=>parentGate(supportModal);$("#vcBtn").onclick=voiceSettings;$("#sndBtn").onclick=()=>{S.mute=!S.mute;save();sfx("tap");home()};$("#boardBtn").onclick=()=>board();
  view.scrollTop=0;
 }
 /* leaving a screen stops any reading voice (e.g. Home while a story is being read) */
@@ -920,7 +957,7 @@ function colorGame(){
    <div class="see" id="see">${t("Looking…","กำลังดู…")}</div>
    <button class="torch" id="torch" hidden aria-label="Light">🔦</button></div>
    <div class="meter"><i id="mbar" style="background:${C.hex}"></i><b id="mark" style="left:${th()}%"></b></div>
-   <p class="note" style="text-align:center">${t("Fill the circle with the colour and hold still for 2 seconds.","ให้สีเต็มวงกลม แล้วถือนิ่ง ๆ ๒ วินาที")}</p>`;
+   <p class="note" style="text-align:center">${t("Fill the circle with the colour and hold still for 2 seconds.","ให้สีเต็มวงกลม แล้วถือนิ่ง ๆ 2 วินาที")}</p>`;
   const v=$("#vid");
   try{
    if(!window.isSecureContext)throw{name:"Insecure"};
@@ -1007,7 +1044,9 @@ const SHAPES={circle:'<circle cx="50" cy="50" r="38"/>',square:'<rect x="14" y="
 function flashGame(){
  setHome(false);let cat=S.fcat||"all",deck;
  if(!cats[cat])cat="all";
- const dots=n=>`<div style="display:grid;grid-template-columns:repeat(${Math.min(n,5)},22px);gap:8px;justify-content:center;margin-top:10px">${"<i style='width:22px;height:22px;border-radius:50%;background:var(--berry)'></i>".repeat(n)}</div>`;
+ /* up to 10: one row of 5 per line; 11-20: ten-frames (a full row of 10, then the rest in a second colour) */
+ const dots=n=>n<=10?`<div style="display:grid;grid-template-columns:repeat(${Math.min(n,5)},22px);gap:8px;justify-content:center;margin-top:10px">${"<i style='width:22px;height:22px;border-radius:50%;background:var(--berry)'></i>".repeat(n)}</div>`
+  :`<div class="tens">${"<i></i>".repeat(10)}${"<i class='b'></i>".repeat(n-10)}</div>`;
  const pic=c=>c.letter?`<div class="abc"><b>${c.letter}${c.letter.toLowerCase()}</b><span class="pic">${c.pic}</span></div>`
   :c.pic?`<div class="pic">${c.pic}</div>`
   :c.shape?`<svg width="160" height="160" viewBox="0 0 100 100" fill="var(--teal)" stroke="var(--teal)" stroke-width="2">${SHAPES[c.shape]}</svg>`
