@@ -1,16 +1,18 @@
 # Kid Lane · คิดเล่น
 
-A bilingual (English / Thai) learning app for children aged about 4–8.
+A learning app in English, Thai and Chinese (中文, Mandarin) for children aged about 4–8.
 The app is `index.html` plus two pictures in `art/`: no build step, works offline, ready to wrap with Capacitor.
 
 ## Games
-- **Color Hunter (นักล่าสี):** find today's 5 colours with the live camera (at least 30% of the ring, held for 2 seconds),
-  a photo, or by tapping. 1 ★ per colour per day.
+- **Color Hunter (นักล่าสี):** find today's 10 colours (from 12) with the live camera (at least 30% of the ring, held for 2 seconds),
+  a photo, or by tapping. 0.5 ★ per colour per day. Each colour is read aloud when it appears. A 🔦 Light button
+  turns on the phone's flashlight; it goes off when you leave Color Hunter.
 - **Memory Master (นักจำตัวน้อย):** 5 daily stories (the same for everyone, Thailand date), each with 2 questions.
   0.5 ★ per right answer. 1000 stories are generated from 10 story templates; extra practice gives no stars.
 - **Flashcards (การ์ดคำศัพท์):** 117 cards in 10 categories (ABC, animals, fruits, colours, numbers 1–20, shapes,
-  vehicles, my body, family) with speech. Practice only: no score, no stars.
-- **Voice (เสียงอ่าน):** picks the best Thai and English voice on the device (you can change it and the speed on the Home screen).
+  vehicles, my body, family) with speech, and Chinese characters with pinyin. Practice only: no score, no stars.
+- **Languages:** EN / ไทย / 中文 at the top. Everything, including the 1000 stories, is shown and read aloud in the chosen language.
+- **Settings (gear on Home):** sound on/off, and the reading voice and speed for each language (the best voice on the phone is picked automatically).
 
 ## Stars and leaderboard
 - Up to 10 ★ a day per player. Stars add up over a 3-month season (Jan–Mar, Apr–Jun, Jul–Sep, Oct–Dec).

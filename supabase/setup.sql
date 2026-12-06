@@ -4,7 +4,8 @@
 -- How scoring works (matches the app):
 --   Every day (Thailand time) a kid can earn up to 10 stars:
 --     Memory Master: item 'm:<story>:<question>'  = 0.5 star each, max 10 items a day (5 stars)
---     Color Hunter:  item 'c:<colour>'            = 1 star each,   max 5 items a day  (5 stars)
+--     Color Hunter:  item 'c:<colour>'            = 0.5 star each, max 10 items a day (5 stars)
+--                    (before 2026-12-06 it was 1 star each, max 5 a day; old days keep that rule)
 --   The leaderboard adds up all days in the season: Jan–Mar, Apr–Jun, Jul–Sep, Oct–Dec.
 --   Nothing is deleted at season end; each season is simply counted on its own.
 
@@ -31,11 +32,16 @@ create index if not exists kids_place_idx  on public.kids(country, province);
 create table if not exists public.kid_points (
   kid_id    uuid not null references public.kids(id) on delete cascade,
   day       date not null,
-  item      text not null check (item ~ '^(m:[0-9]{1,5}:[01]|c:(red|orange|yellow|green|blue|purple|pink))$'),
+  item      text not null,
   earned_at timestamptz not null default now(),
   primary key (kid_id, day, item)
 );
 create index if not exists kid_points_day_idx on public.kid_points(day);
+
+-- allowed items (re-created so running this file again adds the new colours)
+alter table public.kid_points drop constraint if exists kid_points_item_check;
+alter table public.kid_points add constraint kid_points_item_check
+  check (item ~ '^(m:[0-9]{1,5}:[01]|c:(red|orange|yellow|green|blue|purple|pink|brown|beige|white|grey|black))$');
 
 -- Thailand "today", used for the daily rules
 create or replace function public.bkk_today() returns date
@@ -90,7 +96,9 @@ language sql stable security definer set search_path = public as $$
   d as (                       -- stars per kid per day, with the daily caps
     select kp.kid_id,
            least(count(*) filter (where kp.item like 'm:%'), 10) * 0.5
-         + least(count(*) filter (where kp.item like 'c:%'), 5) as pts,
+         + case when kp.day < date '2026-12-06'
+                then least(count(*) filter (where kp.item like 'c:%'), 5)
+                else least(count(*) filter (where kp.item like 'c:%'), 10) * 0.5 end as pts,
            max(kp.earned_at) as last_at
     from public.kid_points kp, b
     where kp.day >= b.s and kp.day < b.e

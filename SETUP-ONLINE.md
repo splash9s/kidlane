@@ -39,7 +39,8 @@ Nothing online works inside the Claude preview, because it blocks outside connec
   "Delete all online data" is under Leaderboard → Edit or remove players (grown-ups).
   Describe all of this in your privacy policy, which both stores and Thailand's PDPA require.
 - **Scoring rules live in two places, so change both together:** the app (`DAY_MAX`, `dayParts` in `index.html`)
-  and the `least(…, 10) * 0.5` and `least(…, 5)` lines in `supabase/setup.sql`.
+  (`HALF_COLORS`) and the `least(…)` lines in `supabase/setup.sql`.
+- **Colour scoring changed on 2026-12-06** (10 colours a day at 0.5 ★). Run the new `setup.sql` once so the online boards count it the same way.
 - **Leaderboard periods:** the app asks for the last 3, 7 or 30 days (`p_days`) or the whole season.
 - **Seasons** follow Thailand time: Jan–Mar, Apr–Jun, Jul–Sep, Oct–Dec. Old points stay in the database,
   so you can show past seasons' winners later with `leaderboard(null, null, '2026-Q4')`.

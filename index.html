@@ -22,9 +22,9 @@
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.45 Nunito,Prompt,system-ui,sans-serif;overflow:hidden}
 .th{font-family:Prompt,Nunito,system-ui,sans-serif}
-body[data-lang=en] .th{display:none}body[data-lang=th] .en{display:none}
-body[data-lang=both] .th{display:block;font-size:.82em;opacity:.85}
-body[data-lang=both] .en{display:block}
+.zh{font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei",Nunito,system-ui,sans-serif}
+body[data-lang=en] .th,body[data-lang=en] .zh,body[data-lang=th] .en,body[data-lang=th] .zh,body[data-lang=zh] .en,body[data-lang=zh] .th{display:none}
+.py{font-size:22px;font-weight:700;color:inherit;opacity:.85;margin-top:6px;letter-spacing:.02em}body:not([data-lang=zh]) .py{display:none}
 .app{max-width:480px;height:100%;margin:0 auto;background:var(--frame) url(art/bg.webp) center/cover no-repeat;display:flex;flex-direction:column;position:relative;box-shadow:0 0 0 1px var(--line)}
 header{display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) 14px 10px;border-bottom:3px dashed var(--line)}
 .logo{font-weight:900;font-size:22px;line-height:1;letter-spacing:-.02em;flex:1;overflow:hidden;display:flex;align-items:center;gap:8px;white-space:nowrap}
@@ -57,7 +57,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:4px solid var(-
 .link{background:none;border:0;color:var(--soft);font:800 15px Nunito,Prompt,sans-serif;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .card{background:var(--card);border-radius:26px;padding:20px;box-shadow:0 6px 0 var(--line)}
 .story{font-size:22px;line-height:1.5;font-weight:700}
-body[data-lang=both] .story .th{margin-top:10px}
+
 .progress{display:flex;gap:6px;margin:0 0 14px}
 .progress i{flex:1;height:10px;border-radius:9px;background:var(--line)}
 .progress i.ok{background:var(--leaf)}.progress i.no{background:var(--berry)}.progress i.now{background:var(--sun)}
@@ -82,8 +82,8 @@ body[data-lang=both] .story .th{margin-top:10px}
 .ring.on{transform:translate(-50%,-50%) rotate(-90deg) scale(1.06)}
 .see{position:absolute;left:12px;right:12px;top:12px;width:max-content;max-width:calc(100% - 24px);background:rgba(0,0,0,.6);color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px;display:flex;gap:8px;align-items:center}
 .see i{width:18px;height:18px;border-radius:50%;flex:none;border:2px solid #fff}
-body[data-lang=both] .see .th{display:none}
-.torch{position:absolute;right:12px;bottom:12px;width:52px;height:52px;border-radius:50%;border:0;background:rgba(0,0,0,.6);font-size:24px;cursor:pointer}.torch[hidden]{display:none}.torch[aria-pressed=true]{background:var(--sun)}
+
+.torch{position:absolute;right:10px;bottom:10px;min-width:64px;height:64px;border-radius:20px;border:3px solid #fff;background:rgba(0,0,0,.6);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:4px 6px}.torch small{font:800 12px Nunito,Prompt,"PingFang SC",sans-serif}.torch[hidden]{display:none}.torch[aria-pressed=true]{background:var(--sun)}
 .found{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.5);animation:pop .5s}
 .found b{color:#fff;font-size:30px;font-weight:900;text-shadow:0 2px 6px rgba(0,0,0,.6);margin-top:-30px}.found{align-content:center;gap:14px}
 .found img{width:62%;aspect-ratio:1;border-radius:50%;border:10px solid;object-fit:cover}
@@ -110,7 +110,7 @@ body[data-lang=both] .see .th{display:none}
 .pic{font-size:min(38vw,150px);line-height:1}
 .cat{font-weight:800;color:var(--soft);font-size:15px}
 .word{font-size:46px;font-weight:900;line-height:1.1;text-align:center}
-body[data-lang=both] .word .th{font-size:36px;opacity:1}
+
 .hint{font-size:14px;opacity:.75}
 .navrow{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;gap:12px;align-items:center}
 .navrow .iconbtn{width:64px;height:64px;border-radius:20px;font-size:28px}
@@ -121,20 +121,20 @@ body[data-lang=both] .word .th{font-size:36px;opacity:1}
 .fc.done .tick{display:grid}
 .learn{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;font-weight:800;margin-bottom:6px}
 .lmeter{height:14px;border-radius:9px;background:var(--line);overflow:hidden}.lmeter i{display:block;height:100%;width:0;background:var(--leaf);border-radius:9px;transition:width .3s}
-body[data-lang=both] .learn .th{display:none}
+
 .stars.bump{animation:pop .5s}
 button.stars{border:0;cursor:pointer;font:900 17px Nunito,sans-serif;min-height:44px}.stars.bump{animation:pop .5s}
 .av{font-size:20px;line-height:1}
 .toast{position:absolute;top:70px;left:50%;transform:translateX(-50%);background:var(--sun);color:#3b2600;font-weight:900;padding:8px 16px;border-radius:999px;display:flex;gap:6px;align-items:center;z-index:40;box-shadow:0 4px 0 #c99a00;animation:rise 1.6s forwards;white-space:nowrap}
 @keyframes rise{0%{opacity:0;transform:translate(-50%,10px)}15%,75%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-14px)}}
 .swatch{position:relative}.new{position:absolute;top:-10px;right:-14px;background:var(--berry);color:#fff;font-size:12px;font-weight:900;padding:3px 8px;border-radius:999px;white-space:nowrap}
-body[data-lang=both] .new .th{display:none}
+
 .board{background:var(--sun);color:#3b2600;grid-template-columns:72px minmax(0,1fr)}.board .t{font-size:22px}.trophy-s{font-size:52px;text-align:center}
 .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:10px;margin-bottom:16px}
 .pod{text-align:center}.pav{font-size:44px;line-height:1.1}.pname{font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pstars{display:flex;gap:4px;justify-content:center;align-items:center;font-weight:900}
 .block{margin-top:6px;border-radius:16px 16px 6px 6px;color:#fff;font-weight:900;font-size:30px;display:grid;place-items:center}
 .p1 .block{height:110px;background:var(--tang)}.p2 .block{height:80px;background:var(--teal)}.p3 .block{height:58px;background:var(--berry)}
-body[data-lang=both] .rank .th{display:none}
+
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.tabs .chip{padding:0 4px;font-size:14px}
 .acct{margin-bottom:14px;display:grid;gap:12px}.acct .link{justify-self:center}
 .gbtn{gap:12px;font-size:18px}
@@ -143,13 +143,13 @@ body[data-lang=both] .rank .th{display:none}
 .nickbox b{flex:1}
 [hidden]{display:none!important}
 .today{display:inline-block;margin-top:8px;background:rgba(255,255,255,.25);border-radius:999px;padding:2px 10px;font-weight:900;font-size:14px}
-.today .en,.today .th{display:inline!important}body[data-lang=both] .today .th{display:none!important}
+
 .season{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--ink);color:var(--frame);border-radius:16px;padding:10px 14px;margin-top:10px}
-body[data-lang=both] .season .th{display:none}
+
 .pers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-radius:14px;padding:4px;gap:4px;margin:0 0 14px;box-shadow:0 3px 0 var(--line)}
 .pers button{border:0;background:none;color:var(--ink);font:800 14px Nunito,Prompt,sans-serif;min-height:40px;border-radius:10px;cursor:pointer;padding:2px}
 .pers button[aria-pressed=true]{background:var(--tang);color:#fff}
-body[data-lang=both] .pers .th{font-size:12px}
+
 .ranks{display:grid;gap:10px}
 .rank{display:grid;grid-template-columns:28px 44px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;border:0;background:var(--card);color:var(--ink);border-radius:20px;padding:12px;box-shadow:0 4px 0 var(--line);cursor:pointer;font:inherit}
 .rank.me{outline:3px solid var(--tang)}.rn{font-weight:900;font-size:20px;text-align:center}.rav{font-size:34px}.rmain{display:grid;gap:4px}.rs{display:flex;gap:4px;align-items:center;font-weight:900;font-size:20px;white-space:nowrap}
@@ -177,14 +177,14 @@ details.parent a{display:block;color:var(--teal);font-weight:800;padding:10px 0;
 @media (max-width:370px){.lane{grid-template-columns:84px minmax(0,1fr)}.lane svg{width:84px;height:84px}.seg button{padding:0 6px}.logo i{display:none}}
 </style>
 </head>
-<body data-lang="both">
+<body data-lang="en">
 <div class="app" id="app">
   <header>
     <button class="iconbtn" id="homeBtn" aria-label="Home" hidden><svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="currentColor"/></svg></button>
     <div class="logo"><span><b>Kid</b> Lane</span><i>คิดเล่น</i></div>
     <button class="stars" id="who" aria-label="Player and stars"><span id="av" class="av"></span><svg width="18" height="18" viewBox="0 0 100 100"><polygon points="50,6 63,36 95,38 70,59 78,92 50,74 22,92 30,59 5,38 37,36" fill="#e65c00"/></svg><span id="starCount">0</span></button>
     <div class="seg" role="group" aria-label="Language">
-      <button data-l="en">EN</button><button data-l="th">ไทย</button><button data-l="both" aria-label="Both languages">A+ก</button>
+      <button data-l="en">EN</button><button data-l="th">ไทย</button><button data-l="zh" lang="zh">中文</button>
     </div>
   </header>
   <main id="view"></main>
@@ -323,9 +323,15 @@ const colors=[
  {id:"green",en:"GREEN",th:"สีเขียว",hex:"#2fa84f"},
  {id:"blue",en:"BLUE",th:"สีน้ำเงิน",hex:"#1e63d6"},
  {id:"purple",en:"PURPLE",th:"สีม่วง",hex:"#8e44c9"},
- {id:"pink",en:"PINK",th:"สีชมพู",hex:"#ff6fae"}
+ {id:"pink",en:"PINK",th:"สีชมพู",hex:"#ff6fae"},
+ {id:"brown",en:"BROWN",th:"สีน้ำตาล",hex:"#8a5a32"},
+ {id:"beige",en:"CREAM",th:"สีครีม",hex:"#e8cfae"},
+ {id:"white",en:"WHITE",th:"สีขาว",hex:"#f4f4f4"},
+ {id:"grey",en:"GREY",th:"สีเทา",hex:"#9a9a9a"},
+ {id:"black",en:"BLACK",th:"สีดำ",hex:"#222222"}
 ];
-const extra={brown:{id:"brown",en:"BROWN",th:"สีน้ำตาล",hex:"#8a5a32"},beige:{en:"BEIGE",th:"สีครีม",hex:"#e8cfae"},white:{en:"WHITE",th:"สีขาว",hex:"#f4f4f4"},grey:{en:"GREY",th:"สีเทา",hex:"#9a9a9a"},black:{en:"BLACK",th:"สีดำ",hex:"#222222"}};
+const extra={};
+{const CZ={red:"红色",orange:"橙色",yellow:"黄色",green:"绿色",blue:"蓝色",purple:"紫色",pink:"粉色",brown:"棕色",beige:"米色",white:"白色",grey:"灰色",black:"黑色"};colors.forEach(c=>c.zh=CZ[c.id])}
 const picks=[
  {en:"Picture books in Thai & English",th:"หนังสือนิทานสองภาษา",url:"https://shopee.co.th/search?keyword=%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B8%99%E0%B8%B4%E0%B8%97%E0%B8%B2%E0%B8%99%E0%B8%AA%E0%B8%AD%E0%B8%87%E0%B8%A0%E0%B8%B2%E0%B8%A9%E0%B8%B2"},
  {en:"Color sorting toys",th:"ของเล่นแยกสี",url:"https://www.amazon.com/s?k=color+sorting+toys+toddlers"},
@@ -334,14 +340,23 @@ const picks=[
 
 /* ===== STATE ===== */
 const KEY="kidlane.v1";
-let S={stars:0,lang:"both",supporter:null,best:{}};
+let S={stars:0,lang:"",supporter:null,best:{}};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* 3 languages. First visit (or the old "both" setting): follow the phone, Thai by default */
+if(!["en","th","zh"].includes(S.lang)){const n=(navigator.language||"").toLowerCase();S.lang=n.startsWith("zh")?"zh":n.startsWith("en")?"en":"th"}
 const $=s=>document.querySelector(s);
 let run=0;const later=(fn,ms)=>{const id=run;setTimeout(()=>{if(id===run)fn()},ms)};
 const view=$("#view"),overlay=$("#overlay"),modal=$("#modal");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const t=(en,th)=>`<span class="en">${esc(en)}</span><span class="th">${esc(th)}</span>`;
+const ZH={"Light":"手电筒","Fast":"快","Normal":"正常","Slow":"慢","(playing)": "（正在玩）", "5 new stories every day": "每天5个新故事", "Again": "再来一次", "Amazing!": "太棒了！", "Back": "返回", "Can't reach the online board. Check the internet and try again.": "连不上在线排行榜。请检查网络后再试。", "Close": "关闭", "Color Hunter": "颜色猎人", "Copied! Paste it anywhere.": "已复制！可以粘贴到任何地方。", "Couldn't open that photo.": "打不开这张照片。", "Couldn't save. Check the internet and try again.": "保存失败。请检查网络后再试。", "Country": "国家", "Delete all online data": "删除所有在线数据", "Demo only: no payment is taken. Store builds must use Apple / Google in-app purchase.": "仅为演示，不会收费。应用商店版本须使用 Apple / Google 应用内购买。", "Done": "完成", "Edit": "编辑", "Edit or remove players (grown-ups)": "编辑或删除玩家（家长）", "Edit player": "编辑玩家", "English voice": "英语语音", "Fill the circle with the colour and hold still for 2 seconds.": "让颜色填满圆圈，保持不动2秒。", "Fill the middle of the photo with the colour.": "让颜色填满照片的中间。", "Flashcards": "单词卡", "Good try!": "做得不错！", "Grown-ups only": "仅限家长", "Home": "首页", "I'm ready!": "我准备好了！", "Join online board": "加入在线排行榜", "Kid Lane is free with no ads. A tip helps us add new stories and words.": "Kid Lane 免费且无广告。您的打赏能帮助我们增加新的故事和单词。", "Last season": "上一季", "Leaderboard": "排行榜", "Learning picks (opens a shop):": "学习好物（会打开商店）：", "Let's play!": "一起玩吧！", "Listen": "听一听", "Live": "实时", "Live camera is off": "实时相机没有打开", "Loading…": "加载中…", "Look, flip and listen": "看一看、翻一翻、听一听", "Looking…": "正在看…", "Memory Master": "记忆大师", "More stories (practice)": "更多故事（练习）", "Name": "名字", "New name": "新名字", "New player": "新玩家", "No new stars: you already got these today. New ones tomorrow!": "没有新的星星：今天已经拿过了。明天再来！", "No stars here yet. Be the first!": "这里还没有星星。快来当第一名！", "Not on the online board yet": "还没有加入在线排行榜", "Not quite — try again": "差一点——再试一次", "OK": "好的", "Off": "关", "On": "开", "Online board": "在线排行榜", "Online board is coming soon": "在线排行榜即将推出", "Parent corner": "家长专区", "Photo": "拍照", "Pick an animal": "选一个动物", "Play again": "再玩一次", "Play every day to collect stars! Up to 10 a day: Memory Master 0.5 per right answer, Color Hunter 0.5 per colour. Stars reset every 3 months.": "每天玩，收集星星！每天最多10颗：记忆大师每答对一题0.5颗，颜色猎人每找到一种颜色0.5颗。星星每3个月重新计算。", "Players": "玩家", "Please answer to continue:": "请回答后继续：", "Practice round: no stars. Great reading!": "练习回合：没有星星。读得真好！", "Practice · no stars": "练习 · 没有星星", "Province": "府（泰国）", "Read carefully. The story will hide, then 2 questions! No peeking!": "认真读哦。故事会藏起来，然后有2个问题！不许偷看！", "Reading voice": "朗读语音", "Remove": "删除", "Save": "保存", "Saving…": "保存中…", "Settings": "设置", "Share achievement": "分享成就", "Share your child's progress:": "分享孩子的进步：", "Sign in with Google": "用 Google 登录", "Sign out": "退出登录", "Skip": "跳过", "Sound effects": "音效", "Speed": "语速", "Star Leaderboard": "星星排行榜", "Support Kid Lane": "支持 Kid Lane", "Support Kid Lane (grown-ups)": "支持 Kid Lane（家长）", "Take a photo of something": "拍一个东西，颜色是", "Take photo": "拍照", "Tap": "点选", "Tap a name to play as that player.": "点一个名字，用这个玩家来玩。", "Tap again to remove": "再点一次删除", "Tap again: removes names and stars from the online board": "再点一次：从在线排行榜删除名字和星星", "Tap to flip": "点一下翻卡", "Test": "试听", "Thai voice": "泰语语音", "Chinese voice": "中文语音", "The app owner hasn't connected the online database yet.": "应用还没有连接在线数据库。", "This browser can't speak words aloud.": "这个浏览器不能朗读。", "Today's stories": "今天的故事", "Try again": "再试一次", "Try another one!": "换一个试试！", "Type a name first": "请先输入名字", "Up to 8 players": "最多8个玩家", "Use photo": "改用拍照", "Use the camera to hunt for colours!": "用相机去寻找颜色吧！", "Voices marked ★ usually sound the most natural.": "带 ★ 的语音通常最自然。", "Want your stars on the world board? A grown-up can sign in. It's optional.": "想让星星登上世界排行榜吗？请家长登录（不是必须的）。", "Well done!": "做得好！", "Your finds": "你找到的", "fo-X ends with X": "fox 的最后一个字母是 X", "is for": "代表", "star!": "颗星！", "today": "今天", "All": "全部", "ABC": "ABC", "Animals": "动物", "Fruits": "水果", "Colors": "颜色", "Numbers": "数字", "Shapes": "形状", "Vehicles": "交通工具", "My body": "身体", "Family": "家人", "Sprout": "小苗", "Helper": "小帮手", "Star": "明星", "Gold": "金牌", "3 days": "3天", "7 days": "7天", "1 month": "1个月", "Season": "本季", "This device": "本设备", "World": "世界", "Picture books in Thai & English": "泰英双语图画书", "Color sorting toys": "颜色分类玩具", "Picture flashcards": "图片单词卡", "The Claude preview blocks the camera. Open Kid Lane from its own web link (https) or the installed app.": "Claude 预览不能使用相机。请用 Kid Lane 自己的网址（https）或安装的应用打开。", "The camera only works on a secure https:// link.": "相机只能在安全的 https:// 网址上使用。", "This browser can't open a live camera. Try Chrome or Safari.": "这个浏览器打不开实时相机。请试试 Chrome 或 Safari。", "Camera permission is off. Allow the camera for this site in the browser settings, then tap Try again.": "相机权限没有打开。请在浏览器设置里允许这个网站使用相机，然后点“再试一次”。", "The camera is blocked on this page.": "这个页面不能使用相机。", "No camera was found on this device.": "这台设备上没有找到相机。", "Another app is using the camera. Close it and tap Try again.": "另一个应用正在使用相机。请关闭它，然后点“再试一次”。"};
+const t=(en,th,zh)=>`<span class="en">${esc(en)}</span><span class="th">${esc(th)}</span><span class="zh">${esc(zh??ZH[en]??en)}</span>`;
+/* one string in the current language (for places where HTML is not used) */
+const L3=(en,th,zh)=>S.lang==="th"?th:S.lang==="zh"?(zh??ZH[en]??en):en;
+/* Chinese word|pinyin for each flashcard (colour cards say 色) */
+const FC_ZH={"Apple": "苹果|píng guǒ", "Ball": "球|qiú", "Cat": "猫|māo", "Dog": "狗|gǒu", "Egg": "鸡蛋|jī dàn", "Fish": "鱼|yú", "Grapes": "葡萄|pú tao", "Hat": "帽子|mào zi", "Ice cream": "冰淇淋|bīng qí lín", "Juice": "果汁|guǒ zhī", "Kite": "风筝|fēng zheng", "Lion": "狮子|shī zi", "Moon": "月亮|yuè liang", "Nose": "鼻子|bí zi", "Orange": "橙子|chéng zi", "Pig": "猪|zhū", "Queen": "女王|nǚ wáng", "Rabbit": "兔子|tù zi", "Sun": "太阳|tài yáng", "Tree": "树|shù", "Umbrella": "雨伞|yǔ sǎn", "Violin": "小提琴|xiǎo tí qín", "Watch": "手表|shǒu biǎo", "Fox": "狐狸|hú li", "Yo-yo": "悠悠球|yōu yōu qiú", "Zebra": "斑马|bān mǎ", "Elephant": "大象|dà xiàng", "Bird": "鸟|niǎo", "Cow": "奶牛|nǎi niú", "Chicken": "鸡|jī", "Duck": "鸭子|yā zi", "Horse": "马|mǎ", "Monkey": "猴子|hóu zi", "Tiger": "老虎|lǎo hǔ", "Frog": "青蛙|qīng wā", "Turtle": "乌龟|wū guī", "Banana": "香蕉|xiāng jiāo", "Mango": "芒果|máng guǒ", "Watermelon": "西瓜|xī guā", "Pineapple": "菠萝|bō luó", "Strawberry": "草莓|cǎo méi", "Coconut": "椰子|yē zi", "Lemon": "柠檬|níng méng", "Red": "红色|hóng sè", "Blue": "蓝色|lán sè", "Green": "绿色|lǜ sè", "Yellow": "黄色|huáng sè", "Purple": "紫色|zǐ sè", "Pink": "粉色|fěn sè", "Brown": "棕色|zōng sè", "Black": "黑色|hēi sè", "White": "白色|bái sè", "One": "一|yī", "Two": "二|èr", "Three": "三|sān", "Four": "四|sì", "Five": "五|wǔ", "Six": "六|liù", "Seven": "七|qī", "Eight": "八|bā", "Nine": "九|jiǔ", "Ten": "十|shí", "Eleven": "十一|shí yī", "Twelve": "十二|shí èr", "Thirteen": "十三|shí sān", "Fourteen": "十四|shí sì", "Fifteen": "十五|shí wǔ", "Sixteen": "十六|shí liù", "Seventeen": "十七|shí qī", "Eighteen": "十八|shí bā", "Nineteen": "十九|shí jiǔ", "Twenty": "二十|èr shí", "Circle": "圆形|yuán xíng", "Square": "正方形|zhèng fāng xíng", "Triangle": "三角形|sān jiǎo xíng", "Rectangle": "长方形|cháng fāng xíng", "Oval": "椭圆形|tuǒ yuán xíng", "Star": "星形|xīng xíng", "Heart": "心形|xīn xíng", "Diamond": "菱形|líng xíng", "Car": "汽车|qì chē", "Bus": "公交车|gōng jiāo chē", "Train": "火车|huǒ chē", "Airplane": "飞机|fēi jī", "Boat": "船|chuán", "Bicycle": "自行车|zì xíng chē", "Motorcycle": "摩托车|mó tuō chē", "Truck": "卡车|kǎ chē", "Helicopter": "直升机|zhí shēng jī", "Tuk-tuk": "嘟嘟车|dū dū chē", "Eye": "眼睛|yǎn jing", "Ear": "耳朵|ěr duo", "Mouth": "嘴巴|zuǐ ba", "Tongue": "舌头|shé tou", "Tooth": "牙齿|yá chǐ", "Hand": "手|shǒu", "Arm": "手臂|shǒu bì", "Leg": "腿|tuǐ", "Foot": "脚|jiǎo", "Mother": "妈妈|mā ma", "Father": "爸爸|bà ba", "Baby": "宝宝|bǎo bao", "Grandma": "奶奶|nǎi nai", "Grandpa": "爷爷|yé ye", "Boy": "男孩|nán hái", "Girl": "女孩|nǚ hái"};
+flashcards.forEach(c=>{const v=(c.cat==="colors"&&c.wordEN==="Orange"?"橙色|chéng sè":FC_ZH[c.wordEN]||c.wordEN+"|").split("|");c.wordZH=v[0];c.py=v[1]});
+
 const thNum=n=>String(n);
 const star=(sz=22,c="#ffb400")=>`<svg width="${sz}" height="${sz}" viewBox="0 0 100 100"><polygon points="50,6 63,36 95,38 70,59 78,92 50,74 22,92 30,59 5,38 37,36" fill="${c}" stroke="#c77700" stroke-width="5" stroke-linejoin="round"/></svg>`;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -359,38 +374,39 @@ const pickR=(r,a)=>a[Math.floor(r()*a.length)];
 const shufR=(r,a)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const aan=w=>/^[aeiou]/i.test(w)?"an":"a";
+const NUM_ZH=["零","一","两","三","四","五","六","七","八"];
 const NUM_EN=["zero","one","two","three","four","five","six","seven","eight"],NUM_TH=["ศูนย์","หนึ่ง","สอง","สาม","สี่","ห้า","หก","เจ็ด","แปด"];
 // [English, Thai, 0 girl / 1 boy]
-const KIDS=[["Mali","มะลิ",0],["Ton","ต้น",1],["Fah","ฟ้า",0],["Pim","พิม",0],["Beam","บีม",1],["Mint","มิ้นท์",0],["Tan","แทน",1],["Ploy","พลอย",0],["Nam","น้ำ",0],["Pete","พีท",1],["June","จูน",0],["Kla","กล้า",1],["Bow","โบว์",0],["Win","วิน",1]];
-const PR=[{s:"she",o:"her",p:"her",th:"เธอ"},{s:"he",o:"him",p:"his",th:"เขา"}];
-const RELS=[["Mom","แม่"],["Dad","พ่อ"],["Grandma","คุณยาย"],["Grandpa","คุณตา"],["her big sister","พี่สาว"],["his big brother","พี่ชาย"],["a friend","เพื่อน"],["the teacher","คุณครู"]];
+const KIDS=[["Mali","มะลิ",0,"玛丽"],["Ton","ต้น",1,"阿通"],["Fah","ฟ้า",0,"阿花"],["Pim","พิม",0,"小萍"],["Beam","บีม",1,"阿宾"],["Mint","มิ้นท์",0,"明明"],["Tan","แทน",1,"阿坦"],["Ploy","พลอย",0,"波伊"],["Nam","น้ำ",0,"小南"],["Pete","พีท",1,"皮特"],["June","จูน",0,"朱恩"],["Kla","กล้า",1,"阿嘉"],["Bow","โบว์",0,"宝宝"],["Win","วิน",1,"阿文"]];
+const PR=[{s:"she",o:"her",p:"her",th:"เธอ",zh:"她"},{s:"he",o:"him",p:"his",th:"เขา",zh:"他"}];
+const RELS=[["Mom","แม่","妈妈"],["Dad","พ่อ","爸爸"],["Grandma","คุณยาย","外婆"],["Grandpa","คุณตา","外公"],["her big sister","พี่สาว","姐姐"],["his big brother","พี่ชาย","哥哥"],["a friend","เพื่อน","朋友"],["the teacher","คุณครู","老师"]];
 const relEN=(rel,g)=>rel[0].replace(/^(her|his) /,PR[g].p+" ");
 const relAns=rel=>cap(rel[0].replace(/^(her|his) /,""));
-const PLACES=[{to:"the park",at:"at the park",th:"สวนสาธารณะ"},{to:"the beach",at:"at the beach",th:"ทะเล"},{to:"the zoo",at:"at the zoo",th:"สวนสัตว์"},{to:"the farm",at:"on the farm",th:"ฟาร์ม"},{to:"the river",at:"by the river",th:"แม่น้ำ"},{to:"Grandma's house",at:"at Grandma's house",th:"บ้านคุณยาย"},{to:"school",at:"at school",th:"โรงเรียน"}];
+const PLACES=[{to:"the park",at:"at the park",th:"สวนสาธารณะ",zh:"公园"},{to:"the beach",at:"at the beach",th:"ทะเล",zh:"海边"},{to:"the zoo",at:"at the zoo",th:"สวนสัตว์",zh:"动物园"},{to:"the farm",at:"on the farm",th:"ฟาร์ม",zh:"农场"},{to:"the river",at:"by the river",th:"แม่น้ำ",zh:"河边"},{to:"Grandma's house",at:"at Grandma's house",th:"บ้านคุณยาย",zh:"外婆家"},{to:"school",at:"at school",th:"โรงเรียน",zh:"学校"}];
 const OUT=PLACES.slice(0,5);
 const placeAns=p=>cap(p.to);
-const ANIMALS=[["dog","dogs","สุนัข"],["cat","cats","แมว"],["rabbit","rabbits","กระต่าย"],["bird","birds","นก"],["duck","ducks","เป็ด"],["turtle","turtles","เต่า"],["chicken","chickens","ไก่"],["fish","fish","ปลา"],["frog","frogs","กบ"],["goat","goats","แพะ"]];
+const ANIMALS=[["dog","dogs","สุนัข","狗","只"],["cat","cats","แมว","猫","只"],["rabbit","rabbits","กระต่าย","兔子","只"],["bird","birds","นก","鸟","只"],["duck","ducks","เป็ด","鸭子","只"],["turtle","turtles","เต่า","乌龟","只"],["chicken","chickens","ไก่","鸡","只"],["fish","fish","ปลา","鱼","条"],["frog","frogs","กบ","青蛙","只"],["goat","goats","แพะ","山羊","只"]];
 const PETS=ANIMALS.filter(a=>["dog","cat","rabbit","duck","chicken","goat"].includes(a[0]));
-const COLS=[["red","แดง"],["blue","น้ำเงิน"],["green","เขียว"],["yellow","เหลือง"],["pink","ชมพู"],["orange","ส้ม"],["purple","ม่วง"],["white","ขาว"],["brown","น้ำตาล"]];
-const OBJS=[["hat","หมวก","ใบ"],["bag","กระเป๋า","ใบ"],["umbrella","ร่ม","คัน"],["kite","ว่าว","ตัว"],["ball","ลูกบอล","ลูก"],["cup","แก้ว","ใบ"],["shirt","เสื้อ","ตัว"],["bucket","ถัง","ใบ"]];
-const FOODS=[["apple","apples","แอปเปิล","ลูก"],["banana","bananas","กล้วย","ลูก"],["mango","mangoes","มะม่วง","ลูก"],["cookie","cookies","คุกกี้","ชิ้น"],["egg","eggs","ไข่","ฟอง"],["orange","oranges","ส้ม","ลูก"],["cupcake","cupcakes","คัพเค้ก","ชิ้น"],["sandwich","sandwiches","แซนด์วิช","ชิ้น"]];
-const DRINKS=[["milk","นม"],["water","น้ำเปล่า"],["orange juice","น้ำส้ม"],["coconut water","น้ำมะพร้าว"]];
-const GAMES=[["football","ฟุตบอล"],["hide-and-seek","ซ่อนหา"],["tag","วิ่งไล่จับ"],["jump rope","กระโดดเชือก"]];
-const DAYS=[["Monday","จันทร์"],["Tuesday","อังคาร"],["Wednesday","พุธ"],["Thursday","พฤหัสบดี"],["Friday","ศุกร์"],["Saturday","เสาร์"],["Sunday","อาทิตย์"]];
-const WEATHER=[["sunny","แดดออก"],["rainy","ฝนตก"],["windy","ลมแรง"],["cloudy","มีเมฆมาก"]];
-const TIMES=[["morning","เช้า","ตอนเช้า","In the morning"],["afternoon","บ่าย","ตอนบ่าย","In the afternoon"],["evening","เย็น","ตอนเย็น","In the evening"],["night","คืน","ตอนกลางคืน","At night"]];
-const DISHES=[["fried rice","ข้าวผัด","Fried rice"],["soup","ซุป","Soup"],["noodles","ก๋วยเตี๋ยว","Noodles"],["a fruit salad","สลัดผลไม้","Fruit salad"],["pancakes","แพนเค้ก","Pancakes"]];
+const COLS=[["red","แดง","红"],["blue","น้ำเงิน","蓝"],["green","เขียว","绿"],["yellow","เหลือง","黄"],["pink","ชมพู","粉"],["orange","ส้ม","橙"],["purple","ม่วง","紫"],["white","ขาว","白"],["brown","น้ำตาล","棕"]];
+const OBJS=[["hat","หมวก","ใบ","帽子","顶"],["bag","กระเป๋า","ใบ","包","个"],["umbrella","ร่ม","คัน","雨伞","把"],["kite","ว่าว","ตัว","风筝","只"],["ball","ลูกบอล","ลูก","球","个"],["cup","แก้ว","ใบ","杯子","个"],["shirt","เสื้อ","ตัว","衬衫","件"],["bucket","ถัง","ใบ","水桶","个"]];
+const FOODS=[["apple","apples","แอปเปิล","ลูก","苹果","个"],["banana","bananas","กล้วย","ลูก","香蕉","根"],["mango","mangoes","มะม่วง","ลูก","芒果","个"],["cookie","cookies","คุกกี้","ชิ้น","饼干","块"],["egg","eggs","ไข่","ฟอง","鸡蛋","个"],["orange","oranges","ส้ม","ลูก","橙子","个"],["cupcake","cupcakes","คัพเค้ก","ชิ้น","纸杯蛋糕","个"],["sandwich","sandwiches","แซนด์วิช","ชิ้น","三明治","个"]];
+const DRINKS=[["milk","นม","牛奶"],["water","น้ำเปล่า","水"],["orange juice","น้ำส้ม","橙汁"],["coconut water","น้ำมะพร้าว","椰子水"]];
+const GAMES=[["football","ฟุตบอล","踢足球","足球"],["hide-and-seek","ซ่อนหา","玩捉迷藏","捉迷藏"],["tag","วิ่งไล่จับ","玩抓人游戏","抓人游戏"],["jump rope","กระโดดเชือก","跳绳","跳绳"]];
+const DAYS=[["Monday","จันทร์","星期一"],["Tuesday","อังคาร","星期二"],["Wednesday","พุธ","星期三"],["Thursday","พฤหัสบดี","星期四"],["Friday","ศุกร์","星期五"],["Saturday","เสาร์","星期六"],["Sunday","อาทิตย์","星期日"]];
+const WEATHER=[["sunny","แดดออก","晴天"],["rainy","ฝนตก","雨天"],["windy","ลมแรง","大风天"],["cloudy","มีเมฆมาก","阴天"]];
+const TIMES=[["morning","เช้า","ตอนเช้า","In the morning","早上"],["afternoon","บ่าย","ตอนบ่าย","In the afternoon","下午"],["evening","เย็น","ตอนเย็น","In the evening","傍晚"],["night","คืน","ตอนกลางคืน","At night","晚上"]];
+const DISHES=[["fried rice","ข้าวผัด","Fried rice","炒饭"],["soup","ซุป","Soup","汤"],["noodles","ก๋วยเตี๋ยว","Noodles","面条"],["a fruit salad","สลัดผลไม้","Fruit salad","水果沙拉"],["pancakes","แพนเค้ก","Pancakes","松饼"]];
 const FRUITS=FOODS.filter(f=>["apple","banana","mango","orange"].includes(f[0]));
-const VISITORS=[["butterfly","ผีเสื้อ"],["bee","ผึ้ง"],["bird","นก"],["ladybug","เต่าทอง"],["snail","หอยทาก"]];
-const GIFTS=[["teddy bear","ตุ๊กตาหมี"],["toy car","รถของเล่น"],["book","หนังสือ"],["kite","ว่าว"],["ball","ลูกบอล"],["robot","หุ่นยนต์"]];
-const CAKES=[["chocolate","ช็อกโกแลต"],["strawberry","สตรอว์เบอร์รี"],["vanilla","วานิลลา"],["banana","กล้วย"]];
-const VEHICLES=[["bus","รถบัส"],["train","รถไฟ"],["boat","เรือ"],["car","รถยนต์"],["bike","จักรยาน"]];
-const SIGHTS=[["rainbow","รุ้งกินน้ำ"],["windmill","กังหันลม"],["temple","วัด"],["mountain","ภูเขา"],["lighthouse","ประภาคาร"],["waterfall","น้ำตก"]];
+const VISITORS=[["butterfly","ผีเสื้อ","蝴蝶"],["bee","ผึ้ง","蜜蜂"],["bird","นก","小鸟"],["ladybug","เต่าทอง","瓢虫"],["snail","หอยทาก","蜗牛"]];
+const GIFTS=[["teddy bear","ตุ๊กตาหมี","玩具熊","只"],["toy car","รถของเล่น","玩具车","辆"],["book","หนังสือ","书","本"],["kite","ว่าว","风筝","只"],["ball","ลูกบอล","球","个"],["robot","หุ่นยนต์","机器人","个"]];
+const CAKES=[["chocolate","ช็อกโกแลต","巧克力"],["strawberry","สตรอว์เบอร์รี","草莓"],["vanilla","วานิลลา","香草"],["banana","กล้วย","香蕉"]];
+const VEHICLES=[["bus","รถบัส","公交车","坐"],["train","รถไฟ","火车","坐"],["boat","เรือ","船","坐"],["car","รถยนต์","汽车","坐"],["bike","จักรยาน","自行车","骑"]];
+const SIGHTS=[["rainbow","รุ้งกินน้ำ","彩虹"],["windmill","กังหันลม","风车"],["temple","วัด","寺庙"],["mountain","ภูเขา","大山"],["lighthouse","ประภาคาร","灯塔"],["waterfall","น้ำตก","瀑布"]];
 /* one multiple-choice question: correct answer + 3 others from the same list */
-function mkQ(r,qEN,qTH,correct,pool,fe,ft){
+function mkQ(r,qEN,qTH,correct,pool,fe,ft,qZH,fz){
  const opts=shufR(r,[correct,...shufR(r,pool.filter(x=>x!==correct)).slice(0,3)]);
- return{questionEN:qEN,questionTH:qTH,optionsEN:opts.map(fe),optionsTH:opts.map(ft),correctIndex:opts.indexOf(correct)}}
-const cEN=c=>cap(c[0]),cTH=c=>"สี"+c[1];
+ return{questionEN:qEN,questionTH:qTH,questionZH:qZH,optionsEN:opts.map(fe),optionsTH:opts.map(ft),optionsZH:opts.map(fz),correctIndex:opts.indexOf(correct)}}
+const cEN=c=>cap(c[0]),cTH=c=>"สี"+c[1],cZH=c=>c[2]+"色";
 /* all 1000 are built once; if one repeats an earlier story it is re-rolled, so every story is different */
 let BANK=null;
 function makeStory(id){
@@ -398,90 +414,100 @@ function makeStory(id){
  if(!BANK){BANK=[];const seen=new Set();for(let i=0;i<STORIES;i++){let s,salt=0;do{s=buildStory(i,salt++)}while(seen.has(s.storyEN));seen.add(s.storyEN);BANK.push(s)}}
  return BANK[id]}
 function buildStory(id,salt){
- const r=rng(id*7919+101+salt*1000003),T=id%10,K=pickR(r,KIDS),N=K[0],NT=K[1],g=K[2],pr=PR[g],Q=[];
- let en,th;
+ const r=rng(id*7919+101+salt*1000003),T=id%10,K=pickR(r,KIDS),N=K[0],NT=K[1],NZ=K[3],g=K[2],pr=PR[g],Q=[];
+ let en,th,zh;
  if(T===0){const day=pickR(r,DAYS),pl=pickR(r,OUT),rel=pickR(r,RELS),an=pickR(r,ANIMALS),k=2+Math.floor(r()*4),c=pickR(r,COLS);
   en=`On ${day[0]}, ${N} goes to ${pl.to} with ${relEN(rel,g)}. ${N} sees ${NUM_EN[k]} ${an[1]} there. ${cap(pr.s)} wears ${aan(c[0])} ${c[0]} hat.`;
   th=`วัน${day[1]} ${NT}ไป${pl.th}กับ${rel[1]} ${NT}เห็น${an[2]}${NUM_TH[k]}ตัวที่นั่น ${pr.th}ใส่หมวกสี${c[1]}`;
-  Q.push(()=>mkQ(r,`Where does ${N} go?`,`${NT}ไปที่ไหน`,pl,OUT,placeAns,p=>p.th),
-   ()=>mkQ(r,`Who goes with ${N}?`,`ใครไปกับ${NT}`,rel,RELS,relAns,x=>x[1]),
-   ()=>mkQ(r,`How many ${an[1]} does ${N} see?`,`${NT}เห็น${an[2]}กี่ตัว`,k,[2,3,4,5],String,n=>n+" ตัว"),
-   ()=>mkQ(r,`What animal does ${N} see?`,`${NT}เห็นสัตว์อะไร`,an,ANIMALS,a=>cap(a[0]),a=>a[2]),
-   ()=>mkQ(r,`What color is ${N}'s hat?`,`หมวกของ${NT}สีอะไร`,c,COLS,cEN,cTH),
-   ()=>mkQ(r,`What day is it?`,`เป็นวันอะไร`,day,DAYS,d=>d[0],d=>"วัน"+d[1]))}
+  zh=`${day[2]}，${NZ}和${rel[2]}去${pl.zh}。${NZ}在那里看见${NUM_ZH[k]}${an[4]}${an[3]}。${pr.zh}戴着一顶${c[2]}色的帽子。`;
+  Q.push(()=>mkQ(r,`Where does ${N} go?`,`${NT}ไปที่ไหน`,pl,OUT,placeAns,p=>p.th,`${NZ}去哪里？`,p=>p.zh),
+   ()=>mkQ(r,`Who goes with ${N}?`,`ใครไปกับ${NT}`,rel,RELS,relAns,x=>x[1],`谁和${NZ}一起去？`,x=>x[2]),
+   ()=>mkQ(r,`How many ${an[1]} does ${N} see?`,`${NT}เห็น${an[2]}กี่ตัว`,k,[2,3,4,5],String,n=>n+" ตัว",`${NZ}看见几${an[4]}${an[3]}？`,n=>n+an[4]),
+   ()=>mkQ(r,`What animal does ${N} see?`,`${NT}เห็นสัตว์อะไร`,an,ANIMALS,a=>cap(a[0]),a=>a[2],`${NZ}看见什么动物？`,a=>a[3]),
+   ()=>mkQ(r,`What color is ${N}'s hat?`,`หมวกของ${NT}สีอะไร`,c,COLS,cEN,cTH,`${NZ}的帽子是什么颜色？`,cZH),
+   ()=>mkQ(r,`What day is it?`,`เป็นวันอะไร`,day,DAYS,d=>d[0],d=>"วัน"+d[1],`今天星期几？`,d=>d[2]))}
  else if(T===1){const gm=pickR(r,GAMES),pl=pickR(r,PLACES.slice(0,1).concat(PLACES.slice(1,2),PLACES.slice(5))),rel=pickR(r,RELS),f=pickR(r,FOODS),k=2+Math.floor(r()*4),dr=pickR(r,DRINKS);
   en=`${N} plays ${gm[0]} ${pl.at}. Then ${relEN(rel,g)} gives ${pr.o} ${NUM_EN[k]} ${f[1]}. ${N} drinks a glass of ${dr[0]}.`;
   th=`${NT}เล่น${gm[1]}ที่${pl.th} จากนั้น${rel[1]}เอา${f[2]}มาให้${NT}${NUM_TH[k]}${f[3]} ${NT}ดื่ม${dr[1]}หนึ่งแก้ว`;
-  Q.push(()=>mkQ(r,`What game does ${N} play?`,`${NT}เล่นอะไร`,gm,GAMES,x=>cap(x[0]),x=>x[1]),
-   ()=>mkQ(r,`Who gives ${N} the ${f[1]}?`,`ใครเอา${f[2]}มาให้${NT}`,rel,RELS,relAns,x=>x[1]),
-   ()=>mkQ(r,`How many ${f[1]} does ${N} get?`,`${NT}ได้${f[2]}กี่${f[3]}`,k,[2,3,4,5],String,n=>n+" "+f[3]),
-   ()=>mkQ(r,`What food does ${N} get?`,`${NT}ได้อะไรมากิน`,f,FOODS,x=>cap(x[1]),x=>x[2]),
-   ()=>mkQ(r,`What does ${N} drink?`,`${NT}ดื่มอะไร`,dr,DRINKS,x=>cap(x[0]),x=>x[1]))}
+  zh=`${NZ}在${pl.zh}${gm[2]}。然后${rel[2]}给${pr.zh}${NUM_ZH[k]}${f[5]}${f[4]}。${NZ}喝了一杯${dr[2]}。`;
+  Q.push(()=>mkQ(r,`What game does ${N} play?`,`${NT}เล่นอะไร`,gm,GAMES,x=>cap(x[0]),x=>x[1],`${NZ}玩什么游戏？`,x=>x[3]),
+   ()=>mkQ(r,`Who gives ${N} the ${f[1]}?`,`ใครเอา${f[2]}มาให้${NT}`,rel,RELS,relAns,x=>x[1],`谁给${NZ}${f[4]}？`,x=>x[2]),
+   ()=>mkQ(r,`How many ${f[1]} does ${N} get?`,`${NT}ได้${f[2]}กี่${f[3]}`,k,[2,3,4,5],String,n=>n+" "+f[3],`${NZ}得到几${f[5]}${f[4]}？`,n=>n+f[5]),
+   ()=>mkQ(r,`What food does ${N} get?`,`${NT}ได้อะไรมากิน`,f,FOODS,x=>cap(x[1]),x=>x[2],`${NZ}得到什么吃的？`,x=>x[4]),
+   ()=>mkQ(r,`What does ${N} drink?`,`${NT}ดื่มอะไร`,dr,DRINKS,x=>cap(x[0]),x=>x[1],`${NZ}喝什么？`,x=>x[2]))}
  else if(T===2){const an=pickR(r,PETS),c=pickR(r,COLS),tm=pickR(r,TIMES),ob=pickR(r,OBJS),c2=pickR(r,COLS.filter(x=>x!==c));
   en=`${N} has ${aan(c[0])} ${c[0]} ${an[0]}. Every ${tm[0]}, they play together in the garden. Today the ${an[0]} finds ${aan(c2[0])} ${c2[0]} ${ob[0]} under a tree.`;
   th=`${NT}มี${an[2]}สี${c[1]}หนึ่งตัว ทุก${tm[1]} ${NT}กับ${an[2]}เล่นด้วยกันในสวน วันนี้${an[2]}เจอ${ob[1]}สี${c2[1]}ใต้ต้นไม้`;
-  Q.push(()=>mkQ(r,`What pet does ${N} have?`,`${NT}เลี้ยงสัตว์อะไร`,an,PETS,a=>cap(a[0]),a=>a[2]),
-   ()=>mkQ(r,`What color is ${N}'s ${an[0]}?`,`${an[2]}ของ${NT}สีอะไร`,c,COLS,cEN,cTH),
-   ()=>mkQ(r,`When do they play together?`,`${NT}กับ${an[2]}เล่นด้วยกันตอนไหน`,tm,TIMES,x=>x[3],x=>x[2]),
-   ()=>mkQ(r,`What does the ${an[0]} find?`,`${an[2]}เจออะไร`,ob,OBJS,x=>cap(x[0]),x=>x[1]),
-   ()=>mkQ(r,`What color is the ${ob[0]}?`,`${ob[1]}ที่เจอสีอะไร`,c2,COLS,cEN,cTH))}
+  zh=`${NZ}有一${an[4]}${c[2]}色的${an[3]}。每天${tm[4]}，他们一起在花园里玩。今天，${an[3]}在树下找到了一${ob[4]}${c2[2]}色的${ob[3]}。`;
+  Q.push(()=>mkQ(r,`What pet does ${N} have?`,`${NT}เลี้ยงสัตว์อะไร`,an,PETS,a=>cap(a[0]),a=>a[2],`${NZ}养了什么宠物？`,a=>a[3]),
+   ()=>mkQ(r,`What color is ${N}'s ${an[0]}?`,`${an[2]}ของ${NT}สีอะไร`,c,COLS,cEN,cTH,`${NZ}的${an[3]}是什么颜色？`,cZH),
+   ()=>mkQ(r,`When do they play together?`,`${NT}กับ${an[2]}เล่นด้วยกันตอนไหน`,tm,TIMES,x=>x[3],x=>x[2],`他们什么时候一起玩？`,x=>x[4]),
+   ()=>mkQ(r,`What does the ${an[0]} find?`,`${an[2]}เจออะไร`,ob,OBJS,x=>cap(x[0]),x=>x[1],`${an[3]}找到了什么？`,x=>x[3]),
+   ()=>mkQ(r,`What color is the ${ob[0]}?`,`${ob[1]}ที่เจอสีอะไร`,c2,COLS,cEN,cTH,`${ob[3]}是什么颜色？`,cZH))}
  else if(T===3){const day=pickR(r,DAYS),w=pickR(r,WEATHER),rel=pickR(r,RELS),f=pickR(r,FOODS),k=2+Math.floor(r()*4),ob=pickR(r,OBJS),c=pickR(r,COLS);
   en=`It is ${w[0]} on ${day[0]}. ${N} goes to the market with ${relEN(rel,g)}. They buy ${NUM_EN[k]} ${f[1]} and ${aan(c[0])} ${c[0]} ${ob[0]}.`;
   th=`วัน${day[1]}${w[1]} ${NT}ไปตลาดกับ${rel[1]} พวกเขาซื้อ${f[2]}${NUM_TH[k]}${f[3]} และ${ob[1]}สี${c[1]}หนึ่ง${ob[2]}`;
-  Q.push(()=>mkQ(r,`What is the weather like?`,`วันนั้นอากาศเป็นอย่างไร`,w,WEATHER,x=>cap(x[0]),x=>x[1]),
-   ()=>mkQ(r,`Who goes to the market with ${N}?`,`ใครไปตลาดกับ${NT}`,rel,RELS,relAns,x=>x[1]),
-   ()=>mkQ(r,`How many ${f[1]} do they buy?`,`พวกเขาซื้อ${f[2]}กี่${f[3]}`,k,[2,3,4,5],String,n=>n+" "+f[3]),
-   ()=>mkQ(r,`What food do they buy?`,`พวกเขาซื้ออะไรกิน`,f,FOODS,x=>cap(x[1]),x=>x[2]),
-   ()=>mkQ(r,`What else do they buy?`,`พวกเขาซื้ออะไรอีก`,ob,OBJS,x=>cap(x[0]),x=>x[1]),
-   ()=>mkQ(r,`What color is the ${ob[0]}?`,`${ob[1]}สีอะไร`,c,COLS,cEN,cTH))}
+  zh=`${day[2]}是${w[2]}。${NZ}和${rel[2]}去市场。他们买了${NUM_ZH[k]}${f[5]}${f[4]}和一${ob[4]}${c[2]}色的${ob[3]}。`;
+  Q.push(()=>mkQ(r,`What is the weather like?`,`วันนั้นอากาศเป็นอย่างไร`,w,WEATHER,x=>cap(x[0]),x=>x[1],`那天天气怎么样？`,x=>x[2]),
+   ()=>mkQ(r,`Who goes to the market with ${N}?`,`ใครไปตลาดกับ${NT}`,rel,RELS,relAns,x=>x[1],`谁和${NZ}一起去市场？`,x=>x[2]),
+   ()=>mkQ(r,`How many ${f[1]} do they buy?`,`พวกเขาซื้อ${f[2]}กี่${f[3]}`,k,[2,3,4,5],String,n=>n+" "+f[3],`他们买了几${f[5]}${f[4]}？`,n=>n+f[5]),
+   ()=>mkQ(r,`What food do they buy?`,`พวกเขาซื้ออะไรกิน`,f,FOODS,x=>cap(x[1]),x=>x[2],`他们买了什么吃的？`,x=>x[4]),
+   ()=>mkQ(r,`What else do they buy?`,`พวกเขาซื้ออะไรอีก`,ob,OBJS,x=>cap(x[0]),x=>x[1],`他们还买了什么？`,x=>x[3]),
+   ()=>mkQ(r,`What color is the ${ob[0]}?`,`${ob[1]}สีอะไร`,c,COLS,cEN,cTH,`${ob[3]}是什么颜色？`,cZH))}
  else if(T===4){const k=3+Math.floor(r()*3),j=1+Math.floor(r()*2),c=pickR(r,COLS),rel=pickR(r,RELS),f=pickR(r,FOODS);
   en=`${N} has ${NUM_EN[k]} ${c[0]} balloons. The wind blows ${NUM_EN[j]} of them away. ${cap(relEN(rel,g))} gives ${pr.o} ${aan(f[0])} ${f[0]} to make ${pr.o} happy again.`;
   th=`${NT}มีลูกโป่งสี${c[1]}${NUM_TH[k]}ลูก ลมพัดลูกโป่งลอยไป${NUM_TH[j]}ลูก ${rel[1]}จึงเอา${f[2]}มาให้${NT}หนึ่ง${f[3]} เพื่อให้${NT}ยิ้มได้อีกครั้ง`;
-  Q.push(()=>mkQ(r,`What color are the balloons?`,`ลูกโป่งสีอะไร`,c,COLS,cEN,cTH),
-   ()=>mkQ(r,`How many balloons does ${N} have now?`,`ตอนนี้${NT}เหลือลูกโป่งกี่ลูก`,k-j,[1,2,3,4],String,n=>n+" ลูก"),
-   ()=>mkQ(r,`How many balloons did ${N} have at first?`,`ตอนแรก${NT}มีลูกโป่งกี่ลูก`,k,[2,3,4,5],String,n=>n+" ลูก"),
-   ()=>mkQ(r,`Who gives ${N} something to eat?`,`ใครเอาของกินมาให้${NT}`,rel,RELS,relAns,x=>x[1]),
-   ()=>mkQ(r,`What food does ${N} get?`,`${NT}ได้อะไรมากิน`,f,FOODS,x=>cap(x[0]),x=>x[2]))}
+  zh=`${NZ}有${NUM_ZH[k]}个${c[2]}色的气球。风吹走了${NUM_ZH[j]}个。${rel[2]}给${pr.zh}一${f[5]}${f[4]}，让${pr.zh}重新开心起来。`;
+  Q.push(()=>mkQ(r,`What color are the balloons?`,`ลูกโป่งสีอะไร`,c,COLS,cEN,cTH,`气球是什么颜色？`,cZH),
+   ()=>mkQ(r,`How many balloons does ${N} have now?`,`ตอนนี้${NT}เหลือลูกโป่งกี่ลูก`,k-j,[1,2,3,4],String,n=>n+" ลูก",`${NZ}现在还有几个气球？`,n=>n+"个"),
+   ()=>mkQ(r,`How many balloons did ${N} have at first?`,`ตอนแรก${NT}มีลูกโป่งกี่ลูก`,k,[2,3,4,5],String,n=>n+" ลูก",`${NZ}一开始有几个气球？`,n=>n+"个"),
+   ()=>mkQ(r,`Who gives ${N} something to eat?`,`ใครเอาของกินมาให้${NT}`,rel,RELS,relAns,x=>x[1],`谁给${NZ}东西吃？`,x=>x[2]),
+   ()=>mkQ(r,`What food does ${N} get?`,`${NT}ได้อะไรมากิน`,f,FOODS,x=>cap(x[0]),x=>x[2],`${NZ}得到什么吃的？`,x=>x[4]))}
  else if(T===6){const rel=pickR(r,RELS),di=pickR(r,DISHES),f=pickR(r,FRUITS),k=2+Math.floor(r()*4),c=pickR(r,COLS);
   en=`${N} helps ${relEN(rel,g)} in the kitchen. They make ${di[0]}. ${N} washes ${NUM_EN[k]} ${f[1]} and puts them in ${aan(c[0])} ${c[0]} bowl.`;
   th=`${NT}ช่วย${rel[1]}ทำอาหารในครัว พวกเขาทำ${di[1]} ${NT}ล้าง${f[2]}${NUM_TH[k]}${f[3]} แล้วใส่ในชามสี${c[1]}`;
-  Q.push(()=>mkQ(r,`Who does ${N} help?`,`${NT}ช่วยใครทำอาหาร`,rel,RELS,relAns,x=>x[1]),
-   ()=>mkQ(r,`What do they make?`,`พวกเขาทำอะไร`,di,DISHES,x=>x[2],x=>x[1]),
-   ()=>mkQ(r,`How many ${f[1]} does ${N} wash?`,`${NT}ล้าง${f[2]}กี่${f[3]}`,k,[2,3,4,5],String,n=>n+" "+f[3]),
-   ()=>mkQ(r,`What fruit does ${N} wash?`,`${NT}ล้างผลไม้อะไร`,f,FRUITS,x=>cap(x[1]),x=>x[2]),
-   ()=>mkQ(r,`What color is the bowl?`,`ชามสีอะไร`,c,COLS,cEN,cTH))}
+  zh=`${NZ}在厨房帮${rel[2]}做饭。他们做了${di[3]}。${NZ}洗了${NUM_ZH[k]}${f[5]}${f[4]}，把它们放进一个${c[2]}色的碗里。`;
+  Q.push(()=>mkQ(r,`Who does ${N} help?`,`${NT}ช่วยใครทำอาหาร`,rel,RELS,relAns,x=>x[1],`${NZ}帮谁做饭？`,x=>x[2]),
+   ()=>mkQ(r,`What do they make?`,`พวกเขาทำอะไร`,di,DISHES,x=>x[2],x=>x[1],`他们做了什么？`,x=>x[3]),
+   ()=>mkQ(r,`How many ${f[1]} does ${N} wash?`,`${NT}ล้าง${f[2]}กี่${f[3]}`,k,[2,3,4,5],String,n=>n+" "+f[3],`${NZ}洗了几${f[5]}${f[4]}？`,n=>n+f[5]),
+   ()=>mkQ(r,`What fruit does ${N} wash?`,`${NT}ล้างผลไม้อะไร`,f,FRUITS,x=>cap(x[1]),x=>x[2],`${NZ}洗了什么水果？`,x=>x[4]),
+   ()=>mkQ(r,`What color is the bowl?`,`ชามสีอะไร`,c,COLS,cEN,cTH,`碗是什么颜色？`,cZH))}
  else if(T===7){const c=pickR(r,COLS.filter(x=>x[0]!=="brown")),k=2+Math.floor(r()*4),tm=pickR(r,TIMES.slice(0,3)),v=pickR(r,VISITORS);
   en=`${N} plants ${NUM_EN[k]} ${c[0]} flowers in the garden. ${N} waters them every ${tm[0]}. One day, ${aan(v[0])} ${v[0]} comes to visit the flowers.`;
   th=`${NT}ปลูกดอกไม้สี${c[1]}${NUM_TH[k]}ต้นในสวน ${NT}รดน้ำดอกไม้ทุก${tm[1]} วันหนึ่ง มี${v[1]}มาเยี่ยมดอกไม้`;
-  Q.push(()=>mkQ(r,`What color are the flowers?`,`ดอกไม้สีอะไร`,c,COLS.filter(x=>x[0]!=="brown"),cEN,cTH),
-   ()=>mkQ(r,`How many flowers does ${N} plant?`,`${NT}ปลูกดอกไม้กี่ต้น`,k,[2,3,4,5],String,n=>n+" ต้น"),
-   ()=>mkQ(r,`When does ${N} water the flowers?`,`${NT}รดน้ำดอกไม้ตอนไหน`,tm,TIMES.slice(0,3).concat([TIMES[3]]),x=>x[3],x=>x[2]),
-   ()=>mkQ(r,`Who comes to visit the flowers?`,`ใครมาเยี่ยมดอกไม้`,v,VISITORS,x=>"A "+x[0],x=>x[1]))}
+  zh=`${NZ}在花园里种了${NUM_ZH[k]}朵${c[2]}色的花。${NZ}每天${tm[4]}给花浇水。有一天，一只${v[2]}来看花。`;
+  Q.push(()=>mkQ(r,`What color are the flowers?`,`ดอกไม้สีอะไร`,c,COLS.filter(x=>x[0]!=="brown"),cEN,cTH,`花是什么颜色？`,cZH),
+   ()=>mkQ(r,`How many flowers does ${N} plant?`,`${NT}ปลูกดอกไม้กี่ต้น`,k,[2,3,4,5],String,n=>n+" ต้น",`${NZ}种了几朵花？`,n=>n+"朵"),
+   ()=>mkQ(r,`When does ${N} water the flowers?`,`${NT}รดน้ำดอกไม้ตอนไหน`,tm,TIMES.slice(0,3).concat([TIMES[3]]),x=>x[3],x=>x[2],`${NZ}什么时候给花浇水？`,x=>x[4]),
+   ()=>mkQ(r,`Who comes to visit the flowers?`,`ใครมาเยี่ยมดอกไม้`,v,VISITORS,x=>"A "+x[0],x=>x[1],`谁来看花？`,x=>x[2]))}
  else if(T===8){const age=5+Math.floor(r()*4),fr=pickR(r,KIDS.filter(x=>x!==K)),gf=pickR(r,GIFTS),c=pickR(r,COLS),ck=pickR(r,CAKES);
   en=`Today is ${N}'s birthday. ${cap(pr.s)} is ${NUM_EN[age]} years old. ${fr[0]} gives ${pr.o} ${aan(c[0])} ${c[0]} ${gf[0]}. They eat ${ck[0]} cake together.`;
   th=`วันนี้เป็นวันเกิดของ${NT} ${NT}อายุ${NUM_TH[age]}ขวบ ${fr[1]}ให้${gf[1]}สี${c[1]}กับ${NT} พวกเขากินเค้ก${ck[1]}ด้วยกัน`;
-  Q.push(()=>mkQ(r,`How old is ${N}?`,`${NT}อายุกี่ขวบ`,age,[5,6,7,8],String,n=>n+" ขวบ"),
-   ()=>mkQ(r,`Who gives ${N} a present?`,`ใครให้ของขวัญ${NT}`,fr,KIDS.filter(x=>x!==K),x=>x[0],x=>x[1]),
-   ()=>mkQ(r,`What present does ${N} get?`,`${NT}ได้ของขวัญอะไร`,gf,GIFTS,x=>cap(x[0]),x=>x[1]),
-   ()=>mkQ(r,`What color is the ${gf[0]}?`,`${gf[1]}สีอะไร`,c,COLS,cEN,cTH),
-   ()=>mkQ(r,`What cake do they eat?`,`พวกเขากินเค้กรสอะไร`,ck,CAKES,x=>cap(x[0]),x=>x[1]))}
+  zh=`今天是${NZ}的生日。${pr.zh}${NUM_ZH[age]}岁了。${fr[3]}送给${pr.zh}一${gf[3]}${c[2]}色的${gf[2]}。他们一起吃${ck[2]}蛋糕。`;
+  Q.push(()=>mkQ(r,`How old is ${N}?`,`${NT}อายุกี่ขวบ`,age,[5,6,7,8],String,n=>n+" ขวบ",`${NZ}几岁？`,n=>n+"岁"),
+   ()=>mkQ(r,`Who gives ${N} a present?`,`ใครให้ของขวัญ${NT}`,fr,KIDS.filter(x=>x!==K),x=>x[0],x=>x[1],`谁送${NZ}礼物？`,x=>x[3]),
+   ()=>mkQ(r,`What present does ${N} get?`,`${NT}ได้ของขวัญอะไร`,gf,GIFTS,x=>cap(x[0]),x=>x[1],`${NZ}收到什么礼物？`,x=>x[2]),
+   ()=>mkQ(r,`What color is the ${gf[0]}?`,`${gf[1]}สีอะไร`,c,COLS,cEN,cTH,`${gf[2]}是什么颜色？`,cZH),
+   ()=>mkQ(r,`What cake do they eat?`,`พวกเขากินเค้กรสอะไร`,ck,CAKES,x=>cap(x[0]),x=>x[1],`他们吃什么蛋糕？`,x=>x[2]+"蛋糕"))}
  else if(T===9){const rel=pickR(r,RELS),pl=pickR(r,PLACES.slice(0,6)),vh=pickR(r,VEHICLES),k=1+Math.floor(r()*4),sg=pickR(r,SIGHTS);
   en=`${N} and ${relEN(rel,g)} go to ${pl.to} by ${vh[0]}. The trip takes ${NUM_EN[k]} hour${k>1?"s":""}. On the way, ${N} sees ${aan(sg[0])} ${sg[0]}.`;
   th=`${NT}กับ${rel[1]}ไป${pl.th}โดย${vh[1]} ใช้เวลาเดินทาง${NUM_TH[k]}ชั่วโมง ระหว่างทาง ${NT}เห็น${sg[1]}`;
-  Q.push(()=>mkQ(r,`How do they travel?`,`พวกเขาเดินทางด้วยอะไร`,vh,VEHICLES,x=>"By "+x[0],x=>x[1]),
-   ()=>mkQ(r,`Where do they go?`,`พวกเขาไปที่ไหน`,pl,PLACES.slice(0,6),placeAns,p=>p.th),
-   ()=>mkQ(r,`How long is the trip?`,`ใช้เวลาเดินทางนานเท่าไร`,k,[1,2,3,4],n=>n+(n>1?" hours":" hour"),n=>n+" ชั่วโมง"),
-   ()=>mkQ(r,`What does ${N} see on the way?`,`ระหว่างทาง${NT}เห็นอะไร`,sg,SIGHTS,x=>cap(x[0]),x=>x[1]),
-   ()=>mkQ(r,`Who goes with ${N}?`,`ใครไปกับ${NT}`,rel,RELS,relAns,x=>x[1]))}
+  zh=`${NZ}和${rel[2]}${vh[3]}${vh[2]}去${pl.zh}。路上花了${NUM_ZH[k]}个小时。在路上，${NZ}看见了${sg[2]}。`;
+  Q.push(()=>mkQ(r,`How do they travel?`,`พวกเขาเดินทางด้วยอะไร`,vh,VEHICLES,x=>"By "+x[0],x=>x[1],`他们怎么去？`,x=>x[3]+x[2]),
+   ()=>mkQ(r,`Where do they go?`,`พวกเขาไปที่ไหน`,pl,PLACES.slice(0,6),placeAns,p=>p.th,`他们去哪里？`,p=>p.zh),
+   ()=>mkQ(r,`How long is the trip?`,`ใช้เวลาเดินทางนานเท่าไร`,k,[1,2,3,4],n=>n+(n>1?" hours":" hour"),n=>n+" ชั่วโมง",`路上花了多长时间？`,n=>n+"个小时"),
+   ()=>mkQ(r,`What does ${N} see on the way?`,`ระหว่างทาง${NT}เห็นอะไร`,sg,SIGHTS,x=>cap(x[0]),x=>x[1],`${NZ}在路上看见了什么？`,x=>x[2]),
+   ()=>mkQ(r,`Who goes with ${N}?`,`ใครไปกับ${NT}`,rel,RELS,relAns,x=>x[1],`谁和${NZ}一起去？`,x=>x[2]))}
  else{const c=pickR(r,COLS),an=pickR(r,ANIMALS),f=pickR(r,FOODS),fr=pickR(r,KIDS.filter(x=>x!==K));
   en=`${N} rides ${aan(c[0])} ${c[0]} bus to school. In class, ${N} draws ${aan(an[0])} ${an[0]}. At lunch, ${N} eats ${aan(f[0])} ${f[0]} with ${fr[0]}.`;
   th=`${NT}นั่งรถบัสสี${c[1]}ไปโรงเรียน ในห้องเรียน ${NT}วาดรูป${an[2]} ตอนกลางวัน ${NT}กิน${f[2]}กับ${fr[1]}`;
-  Q.push(()=>mkQ(r,`What color is the bus?`,`รถบัสสีอะไร`,c,COLS,cEN,cTH),
-   ()=>mkQ(r,`What does ${N} draw?`,`${NT}วาดรูปอะไร`,an,ANIMALS,a=>cap(a[0]),a=>a[2]),
-   ()=>mkQ(r,`What does ${N} eat at lunch?`,`${NT}กินอะไรตอนกลางวัน`,f,FOODS,x=>cap(x[0]),x=>x[2]),
-   ()=>mkQ(r,`Who eats lunch with ${N}?`,`ใครกินข้าวกลางวันกับ${NT}`,fr,KIDS.filter(x=>x!==K),x=>x[0],x=>x[1]))}
+  zh=`${NZ}坐${c[2]}色的公交车去学校。上课时，${NZ}画了一${an[4]}${an[3]}。午饭时，${NZ}和${fr[3]}一起吃${f[4]}。`;
+  Q.push(()=>mkQ(r,`What color is the bus?`,`รถบัสสีอะไร`,c,COLS,cEN,cTH,`公交车是什么颜色？`,cZH),
+   ()=>mkQ(r,`What does ${N} draw?`,`${NT}วาดรูปอะไร`,an,ANIMALS,a=>cap(a[0]),a=>a[2],`${NZ}画了什么？`,a=>a[3]),
+   ()=>mkQ(r,`What does ${N} eat at lunch?`,`${NT}กินอะไรตอนกลางวัน`,f,FOODS,x=>cap(x[0]),x=>x[2],`${NZ}午饭吃什么？`,x=>x[4]),
+   ()=>mkQ(r,`Who eats lunch with ${N}?`,`ใครกินข้าวกลางวันกับ${NT}`,fr,KIDS.filter(x=>x!==K),x=>x[0],x=>x[1],`谁和${NZ}一起吃午饭？`,x=>x[3]))}
  const qs=shufR(r,Q).slice(0,2).map(f=>f());
- return{storyEN:en,storyTH:th,qs};
+ return{storyEN:en,storyTH:th,storyZH:zh,qs};
 }
 /* ===== DAILY SETS + SEASONS (Thailand time, same for everyone) ===== */
 const today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Bangkok"}).format(new Date());
@@ -490,15 +516,15 @@ const TOTAL_STORIES=()=>STORIES+EXTRA_STORIES.length;
 let PERM=null;
 const dailyStories=d=>{if(!PERM||PERM.length!==TOTAL_STORIES())PERM=shufR(rng(20260101),[...Array(TOTAL_STORIES()).keys()]);
  const n=dayNum(d),L=PERM.length;return Array.from({length:5},(_,i)=>PERM[(((n*5+i)%L)+L)%L])};
-const dailyColors=d=>shufR(rng(dayNum(d)*31+7),colors).slice(0,5);
+const COLOR_DAY=10;const dailyColors=d=>shufR(rng(dayNum(d)*31+7),colors).slice(0,COLOR_DAY);
 const seasonOf=d=>`${d.slice(0,4)}-Q${Math.floor((+d.slice(5,7)-1)/3)+1}`;
 const seasonEnd=d=>{const y=+d.slice(0,4),q=Math.floor((+d.slice(5,7)-1)/3);return q===3?`${y+1}-01-01`:`${y}-${String(q*3+4).padStart(2,"0")}-01`};
 const prevSeason=s=>{let [y,q]=[+s.slice(0,4),+s.slice(6)];q--;if(!q){q=4;y--}return `${y}-Q${q}`};
-const seasonName=s=>t(`Season ${s.slice(6)} · ${s.slice(0,4)}`,`ฤดูกาลที่ ${s.slice(6)} · ${+s.slice(0,4)+543}`);
+const seasonName=s=>t(`Season ${s.slice(6)} · ${s.slice(0,4)}`,`ฤดูกาลที่ ${s.slice(6)} · ${+s.slice(0,4)+543}`,`${s.slice(0,4)}年第${s.slice(6)}季`);
 
 /* ===== PLAYERS + SEASON STARS =====
    Stars add up every day and the season resets every 3 months (Thailand time).
-   Each day: Memory Master 0.5 star per right answer (10 answers = 5 stars), Color Hunter 1 star per colour (5).
+   Each day: Memory Master 0.5 star per right answer (10 answers = 5 stars), Color Hunter 0.5 star per colour (10 colours = 5 stars; 1 star each before 2026-12-06).
    p.log["YYYY-MM-DD"] = { "m:<story>:<q>":1, "c:<colour>":1 } — each item counts once per day. */
 const AV=["🐯","🐼","🐰","🦊","🐸","🐨","🦁","🐵","🐧","🦄"];
 const DAY_MAX=10;
@@ -510,7 +536,8 @@ if(!S.players){S.players=[{id:"p1",name:"Player 1",av:"🐯",finds:S.finds||[]}]
 save();
 const P=()=>S.players.find(p=>p.id===S.cur)||S.players[0];
 const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(1);
-const dayParts=(p,d)=>{const L=p.log[d]||{};let m=0,c=0;for(const k in L)k.startsWith("m:")?m++:c++;return{m:Math.min(m,10)*.5,c:Math.min(c,5)}};
+const HALF_COLORS="2026-12-06"; // from this day: 10 colours a day, 0.5 star each
+const dayParts=(p,d)=>{const L=p.log[d]||{};let m=0,c=0;for(const k in L)k.startsWith("m:")?m++:c++;return{m:Math.min(m,10)*.5,c:d<HALF_COLORS?Math.min(c,5):Math.min(c,10)*.5}};
 const dayStars=(p,d)=>{const x=dayParts(p,d);return x.m+x.c};
 const starsOf=(p,season=seasonOf(today()))=>Object.keys(p.log).filter(d=>seasonOf(d)===season).reduce((a,d)=>a+dayStars(p,d),0);
 const daysPlayed=(p,season=seasonOf(today()))=>Object.keys(p.log).filter(d=>seasonOf(d)===season&&dayStars(p,d)>0).length;
@@ -532,10 +559,10 @@ const ADJ=[["Happy","ร่าเริง"],["Brave","กล้าหาญ"],[
 const ANIMAL=[["Tiger","เสือ"],["Panda","แพนด้า"],["Bunny","กระต่าย"],["Fox","จิ้งจอก"],["Frog","กบ"],["Koala","โคอาล่า"],["Lion","สิงโต"],["Monkey","ลิง"],["Penguin","เพนกวิน"],["Unicorn","ยูนิคอร์น"]];
 const COUNTRIES=["TH","LA","KH","MM","MY","VN","SG","ID","PH","CN","JP","KR","IN","AU","GB","US","ZZ"];
 const PROVINCES=[["Bangkok","กรุงเทพมหานคร"],["Amnat Charoen","อำนาจเจริญ"],["Ang Thong","อ่างทอง"],["Bueng Kan","บึงกาฬ"],["Buriram","บุรีรัมย์"],["Chachoengsao","ฉะเชิงเทรา"],["Chai Nat","ชัยนาท"],["Chaiyaphum","ชัยภูมิ"],["Chanthaburi","จันทบุรี"],["Chiang Mai","เชียงใหม่"],["Chiang Rai","เชียงราย"],["Chonburi","ชลบุรี"],["Chumphon","ชุมพร"],["Kalasin","กาฬสินธุ์"],["Kamphaeng Phet","กำแพงเพชร"],["Kanchanaburi","กาญจนบุรี"],["Khon Kaen","ขอนแก่น"],["Krabi","กระบี่"],["Lampang","ลำปาง"],["Lamphun","ลำพูน"],["Loei","เลย"],["Lopburi","ลพบุรี"],["Mae Hong Son","แม่ฮ่องสอน"],["Maha Sarakham","มหาสารคาม"],["Mukdahan","มุกดาหาร"],["Nakhon Nayok","นครนายก"],["Nakhon Pathom","นครปฐม"],["Nakhon Phanom","นครพนม"],["Nakhon Ratchasima","นครราชสีมา"],["Nakhon Sawan","นครสวรรค์"],["Nakhon Si Thammarat","นครศรีธรรมราช"],["Nan","น่าน"],["Narathiwat","นราธิวาส"],["Nong Bua Lamphu","หนองบัวลำภู"],["Nong Khai","หนองคาย"],["Nonthaburi","นนทบุรี"],["Pathum Thani","ปทุมธานี"],["Pattani","ปัตตานี"],["Phang Nga","พังงา"],["Phatthalung","พัทลุง"],["Phayao","พะเยา"],["Phetchabun","เพชรบูรณ์"],["Phetchaburi","เพชรบุรี"],["Phichit","พิจิตร"],["Phitsanulok","พิษณุโลก"],["Phra Nakhon Si Ayutthaya","พระนครศรีอยุธยา"],["Phrae","แพร่"],["Phuket","ภูเก็ต"],["Prachinburi","ปราจีนบุรี"],["Prachuap Khiri Khan","ประจวบคีรีขันธ์"],["Ranong","ระนอง"],["Ratchaburi","ราชบุรี"],["Rayong","ระยอง"],["Roi Et","ร้อยเอ็ด"],["Sa Kaeo","สระแก้ว"],["Sakon Nakhon","สกลนคร"],["Samut Prakan","สมุทรปราการ"],["Samut Sakhon","สมุทรสาคร"],["Samut Songkhram","สมุทรสงคราม"],["Saraburi","สระบุรี"],["Satun","สตูล"],["Sing Buri","สิงห์บุรี"],["Sisaket","ศรีสะเกษ"],["Songkhla","สงขลา"],["Sukhothai","สุโขทัย"],["Suphan Buri","สุพรรณบุรี"],["Surat Thani","สุราษฎร์ธานี"],["Surin","สุรินทร์"],["Tak","ตาก"],["Trang","ตรัง"],["Trat","ตราด"],["Ubon Ratchathani","อุบลราชธานี"],["Udon Thani","อุดรธานี"],["Uthai Thani","อุทัยธานี"],["Uttaradit","อุตรดิตถ์"],["Yala","ยะลา"],["Yasothon","ยโสธร"]];
-const nick=(code,av)=>{const [a,n]=String(code||"0-0").split("-"),A=ADJ[+a]||ADJ[0],B=ANIMAL[+av]||ANIMAL[0];return t(`${A[0]} ${B[0]} ${n}`,`${B[1]}${A[1]} ${n}`)};
+const nick=(code,av)=>{const [a,n]=String(code||"0-0").split("-"),A=ADJ[+a]||ADJ[0],B=ANIMAL[+av]||ANIMAL[0];return t(`${A[0]} ${B[0]} ${n}`,`${B[1]}${A[1]} ${n}`,`${A[2]}${B[2]} ${n}`)};
 const newNick=()=>`${Math.random()*ADJ.length|0}-${1+Math.random()*99|0}`;
-const provTxt=en=>{const p=PROVINCES.find(x=>x[0]===en);return p?(S.lang==="th"?p[1]:S.lang==="both"?`${p[1]} (${p[0]})`:p[0]):""};
-const ctryTxt=c=>{if(c==="ZZ")return S.lang==="th"?"อื่น ๆ":"Other";try{return new Intl.DisplayNames([S.lang==="th"?"th":"en"],{type:"region"}).of(c)}catch(e){return c}};
+const provTxt=en=>{const p=PROVINCES.find(x=>x[0]===en);return p?(S.lang==="th"?p[1]:p[0]):""};
+const ctryTxt=c=>{if(c==="ZZ")return L3("Other","อื่น ๆ","其他");try{return new Intl.DisplayNames([S.lang],{type:"region"}).of(c)}catch(e){return c}};
 const placeTxt=(c,pv)=>esc(c==="TH"&&pv?provTxt(pv):ctryTxt(c));
 const onlineOn=()=>!!(SUPABASE_URL&&SUPABASE_ANON_KEY);
 let sb=null,session=null;
@@ -569,7 +596,7 @@ async function fetchBoard(scope,country,province){const c=await cloud();
 function onlineForm(p){
  let code=p.nick||newNick(),country=p.country||(/TH/i.test(navigator.language)?"TH":"TH"),prov=p.province||"Bangkok";
  const draw=()=>{openModal(`<h2>${t("Online board","กระดานออนไลน์")}</h2>
-  <p class="small">${t(`How ${p.name} will appear to everyone. Real names are never shown.`,`ชื่อที่ทุกคนจะเห็นสำหรับ ${p.name} (ไม่แสดงชื่อจริง)`)}</p>
+  <p class="small">${t(`How ${p.name} will appear to everyone. Real names are never shown.`,`ชื่อที่ทุกคนจะเห็นสำหรับ ${p.name} (ไม่แสดงชื่อจริง)`,`大家会看到${p.name}的这个名字，不会显示真名。`)}</p>
   <div class="nickbox"><span style="font-size:40px">${p.av}</span><b id="nk">${nick(code,AV.indexOf(p.av))}</b><button type="button" class="chip" id="roll">🎲 ${t("New name","สุ่มชื่อใหม่")}</button></div>
   <form id="of" class="gate"><label class="small" for="oc">${t("Country","ประเทศ")}</label>
   <select id="oc" class="sel">${COUNTRIES.map(c=>`<option value="${c}"${c===country?" selected":""}>${esc(ctryTxt(c))}</option>`).join("")}</select>
@@ -626,28 +653,28 @@ const synth=window.speechSynthesis;
 let hasThai=false;
 /* pick the best-sounding voice the device has: natural/neural voices first, old robotic ones last.
    A grown-up can override it in Voice settings (S.voice.th / S.voice.en = voice name). */
-const GOOD=/natural|neural|premwadee|niwat|achara|google|kanya|narisa|siri|enhanced|premium/i,POOR=/pattara|espeak|compact/i;
+const GOOD=/natural|neural|premwadee|niwat|achara|google|kanya|narisa|siri|enhanced|premium|xiaoxiao|yunxi|xiaoyi|tingting|lili|huihui|yaoyao|普通话|mandarin/i,POOR=/pattara|espeak|compact/i;
 const voicesFor=code=>{try{return synth.getVoices().filter(v=>v.lang.replace("_","-").toLowerCase().startsWith(code))}catch(e){return[]}};
-const rankV=v=>(GOOD.test(v.name)?4:0)+(/online|natural|neural/i.test(v.name)?2:0)+(v.localService?0:1)-(POOR.test(v.name)?5:0);
+const rankV=v=>(/^zh[-_]cn/i.test(v.lang)?3:0)+(GOOD.test(v.name)?4:0)+(/online|natural|neural/i.test(v.name)?2:0)+(v.localService?0:1)-(POOR.test(v.name)?5:0);
 function bestVoice(code){const list=voicesFor(code),want=(S.voice||{})[code];
  return list.find(v=>v.name===want)||list.slice().sort((a,b)=>rankV(b)-rankV(a))[0]||null}
 function checkVoices(){hasThai=voicesFor("th").length>0}
 if(synth){checkVoices();synth.onvoiceschanged=checkVoices}
-function speak(en,th){
+function speak(en,th,zh){
  if(!synth)return false;
  try{synth.cancel();const sp=S.speed||1;
-  /* short phrases sound more natural and avoid Chrome cutting long text off */
   const say=(txt,code,lang,rate)=>{const v=bestVoice(code);
-   const parts=code==="th"?String(txt).split(/\s+/).filter(Boolean):String(txt).split(/(?<=[.!?])\s+/);
+   const parts=code==="th"?String(txt).split(/\s+/).filter(Boolean):code==="zh"?String(txt).split(/(?<=[。！？])/).filter(x=>x.trim()):String(txt).split(/(?<=[.!?])\s+/);
    parts.forEach(pt=>{const u=new SpeechSynthesisUtterance(pt);u.lang=lang;u.rate=rate*sp;if(v)u.voice=v;synth.speak(u)})};
-  if(S.lang!=="th"&&en)say(en,"en","en-US",.9);
-  if(S.lang!=="en"&&th)say(th,"th","th-TH",.95);
+  if(S.lang==="th"){if(th)say(th,"th","th-TH",.95)}
+  else if(S.lang==="zh"){const z=zh??ZH[en]??en;if(z)say(z,"zh","zh-CN",.9)}
+  else if(en)say(en,"en","en-US",.9);
   return true}catch(e){return false}
 }
 /* grown-up screen: choose voices and speed, and hear a sample */
 function voiceSettings(){
  const opt=code=>{const list=voicesFor(code),cur=bestVoice(code);
-  return list.length?list.map(v=>`<option value="${esc(v.name)}"${cur&&v.name===cur.name?" selected":""}>${esc(v.name)}${GOOD.test(v.name)?" ★":""}</option>`).join(""):`<option value="">${S.lang==="th"?"ไม่มีเสียงในเครื่องนี้":"None on this device"}</option>`};
+  return list.length?list.map(v=>`<option value="${esc(v.name)}"${cur&&v.name===cur.name?" selected":""}>${esc(v.name)}${GOOD.test(v.name)?" ★":""}</option>`).join(""):`<option value="">${S.lang==="zh"?"这台设备上没有":S.lang==="th"?"ไม่มีเสียงในเครื่องนี้":"None on this device"}</option>`};
  openModal(`<h2>${t("Settings","ตั้งค่า")}</h2>
   <label class="small">${t("Sound effects","เสียงประกอบ")}</label>
   <div class="pers" id="vSnd"><button type="button" data-snd="0" aria-pressed="${!S.mute}">🔊 ${t("On","เปิด")}</button><button type="button" data-snd="1" aria-pressed="${!!S.mute}">🔇 ${t("Off","ปิด")}</button></div>
@@ -655,15 +682,16 @@ function voiceSettings(){
   <p class="small">${t("Voices marked ★ usually sound the most natural.","เสียงที่มี ★ มักฟังเป็นธรรมชาติที่สุด")}</p>
   <label class="small" for="vTh">${t("Thai voice","เสียงภาษาไทย")}</label><select id="vTh" class="sel">${opt("th")}</select>
   <label class="small" for="vEn">${t("English voice","เสียงภาษาอังกฤษ")}</label><select id="vEn" class="sel">${opt("en")}</select>
+  <label class="small" for="vZh">${t("Chinese voice","เสียงภาษาจีน")}</label><select id="vZh" class="sel">${opt("zh")}</select>
   <label class="small" for="vSp">${t("Speed","ความเร็ว")}</label>
   <div class="pers" id="vSp">${[[.8,"Slow","ช้า"],[1,"Normal","ปกติ"],[1.15,"Fast","เร็ว"]].map(([v,e,h])=>`<button type="button" data-sp="${v}" aria-pressed="${(S.speed||1)===v}">${t(e,h)}</button>`).join("")}</div>
-  ${hasThai?"":`<p class="note">${t("No Thai voice found. On Android: Settings → Text-to-speech → Google → install Thai. On iPhone: Settings → Accessibility → Spoken Content → Voices → Thai (Kanya, Enhanced).","ไม่พบเสียงภาษาไทย Android: ตั้งค่า → แปลงข้อความเป็นเสียง → Google → ติดตั้งภาษาไทย iPhone: ตั้งค่า → การช่วยการเข้าถึง → เนื้อหาที่อ่านออกเสียง → เสียง → ไทย (Kanya แบบปรับปรุง)")}</p>`}
+  ${S.lang==="th"&&!voicesFor("th").length?`<p class="note">${t("No Thai voice found. On Android: Settings → Text-to-speech → Google → install Thai. On iPhone: Settings → Accessibility → Spoken Content → Voices → Thai (Kanya, Enhanced).","ไม่พบเสียงภาษาไทย Android: ตั้งค่า → แปลงข้อความเป็นเสียง → Google → ติดตั้งภาษาไทย iPhone: ตั้งค่า → การช่วยการเข้าถึง → เนื้อหาที่อ่านออกเสียง → เสียง → ไทย (Kanya แบบปรับปรุง)")}</p>`:""}${S.lang==="zh"&&!voicesFor("zh").length?`<p class="note">${t("","","没有找到中文语音。Android：设置 → 文字转语音 → Google → 安装中文（普通话）。iPhone：设置 → 辅助功能 → 朗读内容 → 声音 → 中文（如 Tingting 增强版）。")}</p>`:""}
   <div class="row"><button type="button" class="big teal" id="vTest">🔊 ${t("Test","ทดลองฟัง")}</button><button type="button" class="big ghost" data-close>${t("Done","เสร็จ")}</button></div>`);
- const keep=()=>{S.voice={th:$("#vTh").value,en:$("#vEn").value};save()};
- $("#vTh").onchange=keep;$("#vEn").onchange=keep;
+ const keep=()=>{S.voice={th:$("#vTh").value,en:$("#vEn").value,zh:$("#vZh").value};save()};
+ $("#vTh").onchange=keep;$("#vEn").onchange=keep;$("#vZh").onchange=keep;
  modal.querySelectorAll("[data-snd]").forEach(b=>b.onclick=()=>{S.mute=b.dataset.snd==="1";save();sfx("tap");modal.querySelectorAll("[data-snd]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
  modal.querySelectorAll("[data-sp]").forEach(b=>b.onclick=()=>{S.speed=+b.dataset.sp;save();modal.querySelectorAll("[data-sp]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
- $("#vTest").onclick=()=>{keep();speak("Mali has a red ball. She plays with her dog in the park.","มะลิมีลูกบอลสีแดง เธอเล่นกับสุนัขที่สวนสาธารณะ")};
+ $("#vTest").onclick=()=>{keep();speak("Mali has a red ball. She plays with her dog in the park.","มะลิมีลูกบอลสีแดง เธอเล่นกับสุนัขที่สวนสาธารณะ","玛丽有一个红色的球。她和小狗在公园里玩。")};
 }
 const speakBtn=(id)=>`<button class="chip" id="${id}">🔊 ${t("Listen","ฟังเสียง")}</button>`;
 
@@ -714,8 +742,8 @@ function home(){
  stopCam();setHome(true);
  const tierName={1:["Sprout","ต้นกล้า"],3:["Helper","ผู้ช่วย"],5:["Star","ดาวเด่น"],10:["Gold","ทองคำ"]}[S.supporter];
  view.innerHTML=`<div class="hello"><h1>${t("Let's play!","มาเล่นกัน!")}</h1>
-  ${tierName?`<span class="badge">${star(16,"#fff4c2")}${t(tierName[0]+" supporter","ผู้สนับสนุน"+tierName[1])}</span>`:""}
-  <button class="iconbtn gear" id="setBtn" aria-label="${S.lang==="th"?"ตั้งค่า":"Settings"}"><img src="art/ic-settings.webp" alt=""></button></div>
+  ${tierName?`<span class="badge">${star(16,"#fff4c2")}${t(tierName[0]+" supporter","ผู้สนับสนุน"+tierName[1],ZH[tierName[0]]+"支持者")}</span>`:""}
+  <button class="iconbtn gear" id="setBtn" aria-label="${L3("Settings","ตั้งค่า")}"><img src="art/ic-settings.webp" alt=""></button></div>
   <button class="lane l2 hero" data-go="color">${art.color}<div><div class="t">${t("Color Hunter","นักล่าสี")}</div><div class="s">${t("Use the camera to hunt for colours!","ใช้กล้องออกล่าหาสี!")}</div><div class="today">⭐ ${fmt(dayParts(P(),today()).c)} / 5 ${t("today","วันนี้")}</div>${(P().finds||[]).length?`<div class="strip">${P().finds.slice(0,5).map(f=>`<img alt="" src="${f.img}">`).join("")}</div>`:""}</div></button>
   <button class="lane l1" data-go="memory">${art.memory}<div><div class="t">${t("Memory Master","นักจำตัวน้อย")}</div><div class="s">${t("5 new stories every day","นิทานใหม่ 5 เรื่องทุกวัน")}</div><div class="today">⭐ ${fmt(dayParts(P(),today()).m)} / 5 ${t("today","วันนี้")}</div></div></button>
   <button class="lane l3" data-go="flash">${art.flash}<div><div class="t">${t("Flashcards","การ์ดคำศัพท์")}</div><div class="s">${t("Look, flip and listen","ดู พลิก และฟังเสียง")}</div></div></button>
@@ -742,8 +770,8 @@ function board(tab){
  stopCam();setHome(false);
  tab=tab||S.btab||"device";S.btab=tab;const per=S.bper||"season";save();
  view.innerHTML=`<h1>${t("Star Leaderboard","กระดานดาว")}</h1>
-  <div class="season"><b>${seasonName(seasonOf(today()))}</b><span>${t(`Ends in ${dayNum(seasonEnd(today()))-dayNum(today())} days`,`เหลืออีก ${dayNum(seasonEnd(today()))-dayNum(today())} วัน`)}</span></div>
-  <p class="small" style="margin:8px 0 12px">${t("Play every day to collect stars! Up to 10 a day: Memory Master 0.5 per right answer, Color Hunter 1 per colour. Stars reset every 3 months.","เล่นทุกวันเพื่อสะสมดาว! ได้สูงสุดวันละ 10 ดวง: นักจำตัวน้อยตอบถูกข้อละ 0.5 ดวง นักล่าสีสีละ 1 ดวง ดาวจะเริ่มใหม่ทุก 3 เดือน")}</p>
+  <div class="season"><b>${seasonName(seasonOf(today()))}</b><span>${t(`Ends in ${dayNum(seasonEnd(today()))-dayNum(today())} days`,`เหลืออีก ${dayNum(seasonEnd(today()))-dayNum(today())} วัน`,`还剩${dayNum(seasonEnd(today()))-dayNum(today())}天`)}</span></div>
+  <p class="small" style="margin:8px 0 12px">${t("Play every day to collect stars! Up to 10 a day: Memory Master 0.5 per right answer, Color Hunter 0.5 per colour. Stars reset every 3 months.","เล่นทุกวันเพื่อสะสมดาว! ได้สูงสุดวันละ 10 ดวง: นักจำตัวน้อยตอบถูกข้อละ 0.5 ดวง นักล่าสีสีละ 0.5 ดวง ดาวจะเริ่มใหม่ทุก 3 เดือน")}</p>
   <div class="mini cats tabs" style="margin:0 0 8px">${TABS.map(([k,en,th])=>`<button class="chip" data-tab="${k}" aria-pressed="${k===tab}">${t(en,th)}</button>`).join("")}</div>
   <div class="pers" role="group" aria-label="Period">${PERIODS.map(([k,en,th])=>`<button data-per="${k}" aria-pressed="${k===per}">${t(en,th)}</button>`).join("")}</div>
   <div id="bbody"></div>`;
@@ -760,7 +788,7 @@ function boardLocal(){
  `<div class="ranks">${list.map((p,k)=>`<button class="rank${p.id===S.cur?" me":""}" data-p="${p.id}">
    <span class="rn">${k+1}</span><span class="rav">${p.av}</span>
    <span class="rmain"><b>${esc(p.name)}${p.id===S.cur?` <span class="small">${t("(playing)","(กำลังเล่น)")}</span>`:""}</b>
-    <span class="small">${t(`Played ${daysIn(p,per)} day${daysIn(p,per)===1?"":"s"} · Today ${fmt(dayStars(p,today()))}/${DAY_MAX}`,`เล่นแล้ว ${daysIn(p,per)} วัน · วันนี้ ${fmt(dayStars(p,today()))}/${DAY_MAX}`)}${starsOf(p,prevSeason(seasonOf(today())))?` · ${t("Last season","ฤดูกาลก่อน")} ⭐ ${fmt(starsOf(p,prevSeason(seasonOf(today()))))}`:""}</span></span>
+    <span class="small">${t(`Played ${daysIn(p,per)} day${daysIn(p,per)===1?"":"s"} · Today ${fmt(dayStars(p,today()))}/${DAY_MAX}`,`เล่นแล้ว ${daysIn(p,per)} วัน · วันนี้ ${fmt(dayStars(p,today()))}/${DAY_MAX}`,`玩了${daysIn(p,per)}天 · 今天 ${fmt(dayStars(p,today()))}/${DAY_MAX}`)}${starsOf(p,prevSeason(seasonOf(today())))?` · ${t("Last season","ฤดูกาลก่อน")} ⭐ ${fmt(starsOf(p,prevSeason(seasonOf(today()))))}`:""}</span></span>
    <span class="rs">${star(18)} ${fmt(starsIn(p,per))}</span></button>`).join("")}</div>
   <p class="note" style="text-align:center">${t("Tap a name to play as that player.","แตะชื่อเพื่อเล่นเป็นคนนั้น")}</p>
   <div class="stack" style="margin-top:12px"><button class="big" id="addP">＋ ${t("New player","เพิ่มผู้เล่น")}</button>
@@ -834,8 +862,8 @@ function summary(game,score,total,replay,o={}){
   <p class="small">${t(names[0],names[1])}</p>
   <div class="score">${score} / ${total}</div>
   <div class="lmeter" style="margin:14px 0 16px"><i style="width:${Math.round(100*score/total)}%"></i></div>
-  ${o.noStars?`<p style="font-weight:800">${t(`You have learned ${score} of ${total} words here!`,`หนูเรียนคำศัพท์ไปแล้ว ${score} จาก ${total} คำ!`)}</p>`:`<p style="font-weight:800">${o.practice?t("Practice round: no stars. Great reading!","รอบฝึก: ไม่มีดาว แต่อ่านเก่งมาก!"):earned?t(`+${fmt(earned)} stars for ${P().name}!`,`${P().name} ได้ดาว ${fmt(earned)} ดวง!`):t("No new stars: you already got these today. New ones tomorrow!","ไม่มีดาวใหม่ เพราะวันนี้ได้ไปแล้ว พรุ่งนี้มีชุดใหม่นะ!")}</p>
-  <p class="small">${t(`Today ${fmt(dayStars(P(),today()))} / ${DAY_MAX} · This season ⭐ ${fmt(starsOf(P()))}`,`วันนี้ ${fmt(dayStars(P(),today()))} / ${DAY_MAX} · ฤดูกาลนี้ ⭐ ${fmt(starsOf(P()))}`)}</p>`}
+  ${o.noStars?`<p style="font-weight:800">${t(`You have learned ${score} of ${total} words here!`,`หนูเรียนคำศัพท์ไปแล้ว ${score} จาก ${total} คำ!`,`你在这里学会了${score}个词（共${total}个）！`)}</p>`:`<p style="font-weight:800">${o.practice?t("Practice round: no stars. Great reading!","รอบฝึก: ไม่มีดาว แต่อ่านเก่งมาก!"):earned?t(`+${fmt(earned)} stars for ${P().name}!`,`${P().name} ได้ดาว ${fmt(earned)} ดวง!`,`${P().name}得到${fmt(earned)}颗星星！`):t("No new stars: you already got these today. New ones tomorrow!","ไม่มีดาวใหม่ เพราะวันนี้ได้ไปแล้ว พรุ่งนี้มีชุดใหม่นะ!")}</p>
+  <p class="small">${t(`Today ${fmt(dayStars(P(),today()))} / ${DAY_MAX} · This season ⭐ ${fmt(starsOf(P()))}`,`วันนี้ ${fmt(dayStars(P(),today()))} / ${DAY_MAX} · ฤดูกาลนี้ ⭐ ${fmt(starsOf(P()))}`,`今天 ${fmt(dayStars(P(),today()))} / ${DAY_MAX} · 本季 ⭐ ${fmt(starsOf(P()))}`)}</p>`}
   ${finds&&finds.length?`<p class="small">${t("Your finds","สิ่งที่หนูเจอ")}</p><div class="finds">${finds.map(f=>`<img alt="" src="${f.img}" style="border-color:${named(f.id).hex}">`).join("")}</div><br>`:""}
   <div class="stack"><button class="big" id="again">${t("Play again","เล่นอีกครั้ง")}</button>${game==="memory"?`<button class="big berry" id="practice">📚 ${t("More stories (practice)","อ่านนิทานเพิ่ม (ฝึก)")}</button>`:""}<button class="big teal" id="toBoard">🏆 ${t("Leaderboard","กระดานดาว")}</button><button class="big ghost" id="toHome">${t("Home","หน้าแรก")}</button></div></div>
   <details class="parent" id="pc"><summary>${t("Parent corner","มุมผู้ปกครอง")}</summary><div id="pcBody"></div></details>`;
@@ -865,18 +893,18 @@ function memoryGame(practice){
  const set=ids.map(id=>({id,...makeStory(id)}));
  let i=0,qi=0,score=0,earned=0;const res=[];
  const bar=()=>`<div class="progress">${Array.from({length:10},(_,k)=>`<i class="${res[k]===true?"ok":res[k]===false?"no":k===i*2+qi?"now":""}"></i>`).join("")}</div>`;
- const head=()=>`<p class="small">${practice?t("Practice · no stars","ฝึกเล่น · ไม่มีดาว"):t("Today's stories","นิทานวันนี้")} · ${t(`Story ${i+1} of 5`,`นิทานที่ ${i+1} จาก 5`)} · #${set[i].id+1}</p>`;
+ const head=()=>`<p class="small">${practice?t("Practice · no stars","ฝึกเล่น · ไม่มีดาว"):t("Today's stories","นิทานวันนี้")} · ${t(`Story ${i+1} of 5`,`นิทานที่ ${i+1} จาก 5`,`第${i+1}个故事（共5个）`)} · #${set[i].id+1}</p>`;
  function story(){const L=set[i];
-  view.innerHTML=`${bar()}<div class="card">${head()}<div class="story">${t(L.storyEN,L.storyTH)}</div><div class="mini">${speakBtn("say")}</div></div>
+  view.innerHTML=`${bar()}<div class="card">${head()}<div class="story">${t(L.storyEN,L.storyTH,L.storyZH)}</div><div class="mini">${speakBtn("say")}</div></div>
    <p class="note" style="text-align:center">${t("Read carefully. The story will hide, then 2 questions! No peeking!","อ่านให้ดีนะ นิทานจะถูกซ่อน แล้วมีคำถาม 2 ข้อ ดูซ้ำไม่ได้นะ!")}</p>
    <button class="big" id="ready" style="margin-top:10px">${t("I'm ready!","พร้อมแล้ว!")}</button>`;
-  $("#say").onclick=()=>speak(L.storyEN,L.storyTH);$("#ready").onclick=()=>{hush();sfx("hide");question()}}
+  $("#say").onclick=()=>speak(L.storyEN,L.storyTH,L.storyZH);$("#ready").onclick=()=>{hush();sfx("hide");question()}}
  function question(){const L=set[i],Q=L.qs[qi];let done=false;const item=`m:${L.id}:${qi}`;
-  view.innerHTML=`${bar()}<div class="card">${head()}<p class="small" style="margin:0">${t(`Question ${qi+1} of 2`,`คำถามที่ ${qi+1} จาก 2`)}${!practice&&!earnedToday(item)?` · <b style="color:var(--tang)">+0.5 ⭐</b>`:""}</p>
-   <div class="q">${t(Q.questionEN,Q.questionTH)}</div>
+  view.innerHTML=`${bar()}<div class="card">${head()}<p class="small" style="margin:0">${t(`Question ${qi+1} of 2`,`คำถามที่ ${qi+1} จาก 2`,`第${qi+1}题（共2题）`)}${!practice&&!earnedToday(item)?` · <b style="color:var(--tang)">+0.5 ⭐</b>`:""}</p>
+   <div class="q">${t(Q.questionEN,Q.questionTH,Q.questionZH)}</div>
    <div class="mini">${speakBtn("sayQ")}</div></div>
-   <div class="grid2">${Q.optionsEN.map((o,k)=>`<button class="ans" data-k="${k}">${t(o,Q.optionsTH[k])}</button>`).join("")}</div>`;
-  $("#sayQ").onclick=()=>speak(Q.questionEN,Q.questionTH);
+   <div class="grid2">${Q.optionsEN.map((o,k)=>`<button class="ans" data-k="${k}">${t(o,Q.optionsTH[k],Q.optionsZH[k])}</button>`).join("")}</div>`;
+  $("#sayQ").onclick=()=>speak(Q.questionEN,Q.questionTH,Q.questionZH);
   view.querySelectorAll(".ans").forEach(b=>b.onclick=()=>{if(done)return;done=true;const k=+b.dataset.k,ok=k===Q.correctIndex;
    b.classList.add(ok?"right":"wrong");sfx(ok?"correct":"wrong");if(!ok)view.querySelector(`[data-k="${Q.correctIndex}"]`).classList.add("right");
    res[i*2+qi]=ok;if(ok){score++;if(!practice)earned+=award(item)}
@@ -914,7 +942,7 @@ function measure(data,n){const cnt={};let tot=0;const c=n/2,r2=c*c;
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const dx=x-c+.5,dy=y-c+.5;if(dx*dx+dy*dy>r2)continue;
   const k=(y*n+x)*4,id=classify(data[k],data[k+1],data[k+2]);cnt[id]=(cnt[id]||0)+1;tot++}
  let top=null;for(const id in cnt)if(!top||cnt[id]>cnt[top])top=id;return{cnt,tot,top}}
-const named=id=>colors.find(c=>c.id===id)||extra[id]||{en:"?",th:"?",hex:"#888"};
+const named=id=>colors.find(c=>c.id===id)||extra[id]||{en:"?",th:"?",zh:"?",hex:"#888"};
 const MATCH=30; // % of the ring that must be the target colour (one level for everyone)
 const HOLD=2000,N=48;
 function thumbFrom(src,sx,sy,sw){const c=document.createElement("canvas");c.width=c.height=160;
@@ -923,13 +951,13 @@ function keepFind(id,img){if(!img)return;const p=P();p.finds=[{id,img},...(p.fin
 
 function colorGame(){
  setHome(false);stopCam();const myRun=run;
- /* today's 5 colours: the same for everyone */
+ /* today's 10 colours: the same for everyone */
  const rounds=dailyColors(today());let r=0,score=0,found=[],newNow=0;
  const can=true;let mode=S.mode||"cam";
- const th=()=>MATCH;
+ const th=()=>MATCH;let saidR=-1,torchOn=false;
  function render(){const C=rounds[r];stopCam();
   view.innerHTML=`<div class="progress">${rounds.map((_,k)=>`<i class="${k<r?"ok":k===r?"now":""}"></i>`).join("")}</div>
-   <div class="target"><div class="swatch" style="background:${C.hex}">${earnedToday("c:"+C.id)?"":`<span class="new">+1 ⭐</span>`}</div><div><h2>${t(`Find something ${C.en}!`,`หาสิ่งของ${C.th}!`)}</h2>
+   <div class="target"><div class="swatch" style="background:${C.hex}">${earnedToday("c:"+C.id)?"":`<span class="new">+0.5 ⭐</span>`}</div><div><h2>${t(`Find something ${C.en}!`,`หาสิ่งของ${C.th}!`,`找一个${C.zh}的东西！`)}</h2>
    <div class="mini" style="margin-top:8px">${speakBtn("sayC")}</div></div></div>
    <div id="stage"></div><p class="msg" id="cmsg" aria-live="polite"></p>
    <div class="mini" style="justify-content:center">
@@ -937,7 +965,8 @@ function colorGame(){
     <button class="chip" data-m="photo" aria-pressed="${mode==="photo"}">🖼️ ${t("Photo","ถ่ายรูป")}</button>
     <button class="chip" data-m="tap" aria-pressed="${mode==="tap"}">👆 ${t("Tap","แตะ")}</button>
     <button class="chip" id="skip">${t("Skip","ข้าม")} ›</button></div>`;
-  $("#sayC").onclick=()=>speak(`Find something ${C.en.toLowerCase()}!`,`หาสิ่งของ${C.th}`);
+  const sayC=()=>speak(`Find something ${C.en.toLowerCase()}!`,`หาสิ่งของ${C.th}`,`找一个${C.zh}的东西！`);
+  $("#sayC").onclick=sayC;if(saidR!==r){saidR=r;later(sayC,350)}
   view.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;S.mode=mode;save();render()});
   $("#skip").onclick=()=>next(false);
   ({cam:camStage,photo:photoStage,tap:tapStage})[mode](C);
@@ -948,9 +977,9 @@ function colorGame(){
  function win(C,img){
   keepFind(C.id,img);if(img)found.push({id:C.id,img});newNow+=award("c:"+C.id);
   try{navigator.vibrate&&navigator.vibrate([60,40,120])}catch(e){}
-  confetti();sfx("found");setTimeout(()=>speak(`You found ${C.en.toLowerCase()}!`,`เจอ${C.th}แล้ว!`),650);
-  $("#cmsg").innerHTML=t(`You found ${C.en}!`,`เจอ${C.th}แล้ว!`);
-  const st=$("#stage .cam");if(st&&img)st.insertAdjacentHTML("beforeend",`<div class="found"><img alt="" src="${img}" style="border-color:${C.hex}"><b>${t(`${C.en}!`,`${C.th}!`)}</b></div>`);
+  confetti();sfx("found");setTimeout(()=>speak(`You found ${C.en.toLowerCase()}!`,`เจอ${C.th}แล้ว!`,`找到${C.zh}了！`),650);
+  $("#cmsg").innerHTML=t(`You found ${C.en}!`,`เจอ${C.th}แล้ว!`,`找到${C.zh}了！`);
+  const st=$("#stage .cam");if(st&&img)st.insertAdjacentHTML("beforeend",`<div class="found"><img alt="" src="${img}" style="border-color:${C.hex}"><b>${t(`${C.en}!`,`${C.th}!`,`${C.zh}！`)}</b></div>`);
   next(true)}
 
  /* LIVE: analyse the ring ~10×/s, fill the ring while ≥ threshold, win after 2 s */
@@ -958,7 +987,7 @@ function colorGame(){
   $("#stage").innerHTML=`<div class="cam"><video id="vid" playsinline muted autoplay></video>
    <svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#fff" stroke-width="5" opacity=".9"/><circle id="hold" cx="50" cy="50" r="44" fill="none" stroke="${C.hex}" stroke-width="9" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5"/></svg>
    <div class="see" id="see">${t("Looking…","กำลังดู…")}</div>
-   <button class="torch" id="torch" hidden aria-label="Light">🔦</button></div>
+   <button class="torch" id="torch" aria-label="Flashlight" aria-pressed="false">🔦<small>${t("Light","ไฟฉาย")}</small></button></div>
    <div class="meter"><i id="mbar" style="background:${C.hex}"></i><b id="mark" style="left:${th()}%"></b></div>
    <p class="note" style="text-align:center">${t("Fill the circle with the colour and hold still for 2 seconds.","ให้สีเต็มวงกลม แล้วถือนิ่ง ๆ 2 วินาที")}</p>`;
   const v=$("#vid");
@@ -986,8 +1015,10 @@ function colorGame(){
    $("#retry").onclick=render;
    $("#usePhoto").onclick=()=>{mode="photo";render()};return}
   const track=stream.getVideoTracks()[0];
-  try{if(track.getCapabilities&&track.getCapabilities().torch){const tb=$("#torch");let on=false;tb.hidden=false;
-   tb.onclick=()=>{on=!on;track.applyConstraints({advanced:[{torch:on}]}).catch(()=>{});tb.setAttribute("aria-pressed",on)}}}catch(e){}
+  {const tb=$("#torch");let ok=false;try{ok=!!(track.getCapabilities&&track.getCapabilities().torch)}catch(e){}
+   const setT=on=>track.applyConstraints({advanced:[{torch:on}]}).then(()=>{torchOn=on;tb.setAttribute("aria-pressed",on)}).catch(()=>{});
+   if(ok&&torchOn)setT(true);
+   tb.onclick=()=>{sfx("tap");if(!ok){$("#cmsg").innerHTML=t("This phone's flashlight can't be used here. Try more light in the room!","ไฟฉายของเครื่องนี้ใช้ในแอปไม่ได้ ลองเปิดไฟในห้องให้สว่างขึ้นนะ","这台手机的手电筒在这里用不了。试试把房间的灯打开！");return}setT(!torchOn)}}
   const cv=document.createElement("canvas");cv.width=cv.height=N;const cx=cv.getContext("2d",{willReadFrequently:true});
   const ringEl=$("#stage .ring"),cam=$("#stage .cam");
   let last=0,hold=0,done=false;
@@ -1001,7 +1032,7 @@ function colorGame(){
    const m=measure(cx.getImageData(0,0,N,N).data,N),pct=Math.round(100*(m.cnt[C.id]||0)/m.tot);
    $("#mbar").style.width=pct+"%";
    const top=named(m.top);
-   $("#see").innerHTML=`<i style="background:${top.hex}"></i>${t(`I see ${top.en} · ${pct}% ${C.en}`,`เห็น${top.th} · ตรง ${pct}%`)}`;
+   $("#see").innerHTML=`<i style="background:${top.hex}"></i>${t(`I see ${top.en} · ${pct}% ${C.en}`,`เห็น${top.th} · ตรง ${pct}%`,`看到${top.zh} · 匹配 ${pct}%`)}`;
    const q0=Math.floor(hold/400);hold=pct>=th()?hold+dt:Math.max(0,hold-dt*1.5);if(Math.floor(hold/400)>q0&&hold<HOLD)sfx("tick",hold/HOLD);
    $("#hold").setAttribute("stroke-dashoffset",(276.5*(1-hold/HOLD)).toFixed(1));
    ringEl.classList.toggle("on",pct>=th());
@@ -1012,7 +1043,7 @@ function colorGame(){
 
  /* PHOTO: works where live camera is blocked (Claude preview, old iPhones) */
  function photoStage(C){
-  $("#stage").innerHTML=`<div class="cam photo" id="pbox"><div class="ph">${t("Take a photo of something","ถ่ายรูปสิ่งของ")} <b style="color:${C.hex}">${t(C.en,C.th)}</b></div></div>
+  $("#stage").innerHTML=`<div class="cam photo" id="pbox"><div class="ph">${t("Take a photo of something","ถ่ายรูปสิ่งของ")} <b style="color:${C.hex}">${t(C.en,C.th,C.zh)}</b></div></div>
    <label class="big teal" style="margin-top:14px">📸 ${t("Take photo","ถ่ายรูป")}<input id="pin" type="file" accept="image/*" capture="environment" hidden></label>
    <p class="note" style="text-align:center">${t("Fill the middle of the photo with the colour.","ให้สีอยู่ตรงกลางรูปเต็ม ๆ")}</p>`;
   $("#pin").onchange=async e=>{const f=e.target.files[0];if(!f)return;
@@ -1023,13 +1054,13 @@ function colorGame(){
    $("#pbox").innerHTML=`<img alt="" src="${thumb}"><svg class="ring on" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="${C.hex}" stroke-width="7"/></svg>`;
    URL.revokeObjectURL(img.src);
    if(pct>=th())win(C,thumb);
-   else{sfx("wrong");const top=named(m.top);$("#cmsg").innerHTML=t(`That looks ${top.en} (${pct}% ${C.en}). Get closer and try again!`,`ดูเหมือน${top.th} (ตรง ${pct}%) เข้าไปใกล้ ๆ แล้วลองใหม่!`);$("#pin").value=""}};
+   else{sfx("wrong");const top=named(m.top);$("#cmsg").innerHTML=t(`That looks ${top.en} (${pct}% ${C.en}). Get closer and try again!`,`ดูเหมือน${top.th} (ตรง ${pct}%) เข้าไปใกล้ ๆ แล้วลองใหม่!`,`看起来像${top.zh}（匹配 ${pct}%）。靠近一点再试一次！`);$("#pin").value=""}};
  }
 
  /* TAP: no camera at all (desktop) */
  function tapStage(C){
-  const items=shuffle([...colors,extra.brown]).map(o=>({...o,id:o.id||"brown",sh:Math.random()*shapes.length|0}));
-  $("#stage").innerHTML=`<div class="tiles">${items.map(o=>`<button class="tile" data-id="${o.id}" aria-label="${o.en}"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="94" rx="28" ry="4" fill="rgba(0,0,0,.12)"/>${shapes[o.sh](o.hex)}</svg></button>`).join("")}</div>`;
+  const items=shuffle(colors).map(o=>({...o,sh:Math.random()*shapes.length|0}));
+  $("#stage").innerHTML=`<div class="tiles">${items.map(o=>`<button class="tile" data-id="${o.id}" aria-label="${o.en}"${o.id==="white"?' style="background:#cfd8dc"':""}><svg viewBox="0 0 100 100"><ellipse cx="50" cy="94" rx="28" ry="4" fill="rgba(0,0,0,.12)"/>${shapes[o.sh](o.hex)}</svg></button>`).join("")}</div>`;
   let done=false;
   $("#stage").querySelectorAll(".tile").forEach(b=>b.onclick=()=>{if(done)return;
    if(b.dataset.id===C.id){done=true;b.classList.add("right");win(C,"")}
@@ -1055,9 +1086,9 @@ function flashGame(){
   :c.shape?`<svg width="160" height="160" viewBox="0 0 100 100" fill="var(--teal)" stroke="var(--teal)" stroke-width="2">${SHAPES[c.shape]}</svg>`
   :c.color?`<svg width="150" height="150" viewBox="0 0 100 100"><path d="M50 8c22 0 40 14 40 36 0 14-10 18-20 18-8 0-10 6-6 12 4 7-2 18-14 18C26 92 10 74 10 50S28 8 50 8z" fill="${c.color}" stroke="rgba(0,0,0,.15)" stroke-width="1.5"/><circle cx="32" cy="36" r="8" fill="#fff" opacity=".4"/></svg>`
   :`<div><div class="pic" style="font-weight:900;color:var(--tang)">${c.n}</div>${dots(c.n)}</div>`;
- const back=c=>c.letter?`<div class="cat">${c.letter} ${t("is for","คือ")}</div><div class="word">${t(c.wordEN,c.wordTH)}</div>${c.end?`<div class="hint">${t("fo-X ends with X","fox ลงท้ายด้วย X")}</div>`:""}`
-  :`<div class="cat">${t(cats[c.cat][0],cats[c.cat][1])}</div><div class="word">${t(c.wordEN,c.wordTH)}</div>`;
- const say=c=>c.letter?speak(`${c.letter}. ${c.letter} is for ${c.wordEN}.`,c.wordTH):speak(c.wordEN,c.wordTH);
+ const back=c=>c.letter?`<div class="cat">${c.letter} ${t("is for","คือ")}</div><div class="word">${t(c.wordEN,c.wordTH,c.wordZH)}</div><div class="py">${esc(c.py)}</div>${c.end?`<div class="hint">${t("fo-X ends with X","fox ลงท้ายด้วย X")}</div>`:""}`
+  :`<div class="cat">${t(cats[c.cat][0],cats[c.cat][1])}</div><div class="word">${t(c.wordEN,c.wordTH,c.wordZH)}</div><div class="py">${esc(c.py)}</div>`;
+ const say=c=>c.letter?speak(`${c.letter}. ${c.letter} is for ${c.wordEN}.`,c.wordTH,`${c.letter}，${c.wordZH}`):speak(c.wordEN,c.wordTH,c.wordZH);
  const inCat=k=>k==="all"?flashcards:flashcards.filter(c=>c.cat===k);
  function render(){deck=inCat(cat);
   view.innerHTML=`<div class="mini cats" style="margin:0 0 10px">${Object.entries(cats).map(([k,v])=>`<button class="chip" data-cat="${k}" aria-pressed="${k===cat}">${t(v[0],v[1])}</button>`).join("")}</div>
@@ -1068,14 +1099,14 @@ function flashGame(){
    <button class="big teal" id="listen" style="margin-top:16px">🔊 ${t("Listen","ฟังเสียง")}</button>
    <p class="note" id="voiceNote"></p>`;
   if(!synth)$("#voiceNote").innerHTML=t("This browser can't speak words aloud.","เบราว์เซอร์นี้อ่านออกเสียงไม่ได้");
-  else if(!hasThai&&S.lang!=="en")$("#voiceNote").innerHTML=t("No Thai voice on this device. Parents can add one in phone settings (Text-to-speech).","เครื่องนี้ไม่มีเสียงภาษาไทย ผู้ปกครองเพิ่มได้ในการตั้งค่า (แปลงข้อความเป็นเสียง)");
+  else if(S.lang!=="en"&&!voicesFor(S.lang).length)$("#voiceNote").innerHTML=t("No Thai voice on this device. Parents can add one in phone settings (Text-to-speech).","เครื่องนี้ไม่มีเสียงภาษาไทย ผู้ปกครองเพิ่มได้ในการตั้งค่า (แปลงข้อความเป็นเสียง)","这台设备没有中文语音。家长可以在手机设置（文字转语音）里添加。");
   view.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{cat=b.dataset.cat;S.fcat=cat;save();render()});
   {const on=view.querySelector("[data-cat][aria-pressed=true]"),row=on&&on.parentElement;if(row)row.scrollLeft=on.offsetLeft-row.offsetLeft-16}
   const dk=$("#deck");
   const step=()=>(dk.children[0].offsetWidth+16)||1;
   const cur=()=>Math.max(0,Math.min(deck.length-1,Math.round(dk.scrollLeft/step())));
   const go=k=>{k=Math.max(0,Math.min(deck.length-1,k));dk.scrollTo({left:k*step(),behavior:"smooth"})};
-  const upd=()=>{const k=cur();$("#cnt").innerHTML=t(`Card ${k+1} / ${deck.length}`,`การ์ด ${k+1} / ${deck.length}`);
+  const upd=()=>{const k=cur();$("#cnt").innerHTML=t(`Card ${k+1} / ${deck.length}`,`การ์ด ${k+1} / ${deck.length}`,`第${k+1}张 / 共${deck.length}张`);
    $("#nxt").textContent=k===deck.length-1?"✓":"›";$("#nxt").setAttribute("aria-label",k===deck.length-1?"Finish":"Next")};
   dk.addEventListener("scroll",()=>{clearTimeout(dk._t);dk._t=setTimeout(upd,80)},{passive:true});
   dk.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(cur()+1);if(e.key==="ArrowLeft")go(cur()-1)});
@@ -1090,9 +1121,9 @@ function flashGame(){
  function finish(){confetti();sfx("fanfare");
   const keys=Object.keys(cats),nextCat=keys[(keys.indexOf(cat)+1)%keys.length]||"all";
   openModal(`<div style="text-align:center"><div style="font-size:64px">🎉</div><h2>${t("Well done!","เก่งมาก!")}</h2>
-   <p>${t(`You looked at every ${cats[cat][0].toLowerCase()} card!`,`หนูดูการ์ด${cats[cat][1]}ครบทุกใบแล้ว!`)}</p>
+   <p>${t(`You looked at every ${cats[cat][0].toLowerCase()} card!`,`หนูดูการ์ด${cats[cat][1]}ครบทุกใบแล้ว!`,`你看完了所有“${ZH[cats[cat][0]]}”卡片！`)}</p>
    <div class="stack"><button class="big" id="fAgain">${t("Again","อีกครั้ง")}</button>
-   <button class="big teal" id="fNext">${t(`Next: ${cats[nextCat][0]}`,`ต่อไป: ${cats[nextCat][1]}`)}</button>
+   <button class="big teal" id="fNext">${t(`Next: ${cats[nextCat][0]}`,`ต่อไป: ${cats[nextCat][1]}`,`下一个：${ZH[cats[nextCat][0]]}`)}</button>
    <button class="big ghost" id="fHome">${t("Home","หน้าแรก")}</button></div></div>`);
   $("#fAgain").onclick=()=>{closeModal();render()};
   $("#fNext").onclick=()=>{closeModal();cat=nextCat;S.fcat=cat;save();render()};
