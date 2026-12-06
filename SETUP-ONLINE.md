@@ -5,11 +5,11 @@ The app works fully without this. These steps turn on the World / Country / Prov
 ## 1. Create the database (5 min)
 1. Create a project at supabase.com. Choose the **Singapore** region (closest to Thailand).
 2. Open **SQL Editor → New query**, paste all of `supabase/setup.sql`, and press **Run**.
-3. Open **Project Settings → API** and copy the **Project URL** and the **anon public** key.
+3. Open **Project Settings → API** and copy the **Project URL** (it is your Project ID followed by `.supabase.co`) and the **publishable** key (`sb_publishable_…`; older projects show an **anon public** key instead).
 4. In `index.html`, find these two lines near `ONLINE LEADERBOARD` and paste the values:
    ```js
-   const SUPABASE_URL="https://xxxx.supabase.co";
-   const SUPABASE_ANON_KEY="eyJ...";
+   const SUPABASE_URL="https://xxxx.supabase.co";   // Project ID + .supabase.co
+   const SUPABASE_ANON_KEY="sb_publishable_...";  // or the older anon key "eyJ..."
    ```
    The anon key is meant to be public. The database rules decide what it can do.
    Never put the **service_role** key in the app.

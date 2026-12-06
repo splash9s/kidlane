@@ -534,8 +534,8 @@ function award(item){const p=P(),d=today();p.log[d]=p.log[d]||{};if(p.log[d][ite
 /* ===== ONLINE LEADERBOARD (Supabase) =====
    Fill in these two values to switch it on. The anon key is meant to be public;
    the database rules in supabase/setup.sql decide what it may do. */
-const SUPABASE_URL="";       // e.g. "https://abcdefgh.supabase.co"
-const SUPABASE_ANON_KEY="";  // Supabase → Project Settings → API → anon public
+const SUPABASE_URL="https://gtnlmyajdknrramtokqx.supabase.co";       // e.g. "https://abcdefgh.supabase.co"
+const SUPABASE_ANON_KEY="sb_publishable_lVchwjWWqMmxYLxfwJzusA_FXS8GU4w";  // public key (publishable / anon). Never the secret or service_role key
 const ADJ=[["Happy","ร่าเริง"],["Brave","กล้าหาญ"],["Clever","ฉลาด"],["Speedy","ว่องไว"],["Sunny","สดใส"],["Kind","ใจดี"],["Lucky","โชคดี"],["Super","สุดเจ๋ง"],["Jolly","สนุกสนาน"],["Shiny","เปล่งประกาย"],["Little","ตัวน้อย"],["Mighty","ทรงพลัง"]];
 const ANIMAL=[["Tiger","เสือ"],["Panda","แพนด้า"],["Bunny","กระต่าย"],["Fox","จิ้งจอก"],["Frog","กบ"],["Koala","โคอาล่า"],["Lion","สิงโต"],["Monkey","ลิง"],["Penguin","เพนกวิน"],["Unicorn","ยูนิคอร์น"]];
 const COUNTRIES=["TH","LA","KH","MM","MY","VN","SG","ID","PH","CN","JP","KR","IN","AU","GB","US","ZZ"];
@@ -548,7 +548,7 @@ const placeTxt=(c,pv)=>esc(c==="TH"&&pv?provTxt(pv):ctryTxt(c));
 const onlineOn=()=>!!(SUPABASE_URL&&SUPABASE_ANON_KEY);
 let sb=null,session=null;
 function loadLib(){return window.supabase?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement("script");
- sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";sc.onload=ok;sc.onerror=()=>no(new Error("lib"));document.head.appendChild(sc)})}
+ sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js";sc.onload=ok;sc.onerror=()=>no(new Error("lib"));document.head.appendChild(sc)})}
 async function cloud(){
  if(!onlineOn())throw new Error("off");
  if(!sb){await loadLib();sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,detectSessionInUrl:true}});
