@@ -11,7 +11,7 @@ The app is `index.html` plus two pictures in `art/`: no build step, works offlin
   0.5 ★ per right answer. 1000 stories are generated from 10 story templates; extra practice gives no stars.
 - **Flashcards (การ์ดคำศัพท์):** 117 cards in 10 categories (ABC, animals, fruits, colours, numbers 1–20, shapes,
   vehicles, my body, family) with speech, and Chinese characters with pinyin. Practice only: no score, no stars.
-- **More games** (practice only, no stars; each uses 1 ⚡ like the others; questions and number ranges follow the child's age):
+- **More games** (part of **Kid Lane Plus**; practice only, no stars; each uses 1 ⚡ like the others; questions and number ranges follow the child's age):
   - **Feelings (อารมณ์):** name the face, and choose how someone in a short situation feels.
   - **Number Fun (สนุกกับตัวเลข):** counting, which is more, and simple adding and taking away.
   - **Shape Hunter (นักล่ารูปทรง):** find a circle, square, triangle and rectangle around you with the camera and snap a photo
@@ -34,6 +34,15 @@ The app is `index.html` plus two pictures in `art/`: no build step, works offlin
   flashcard decks finished, and recently missed questions with the right answer.
 - **Talk together:** after Memory Master, a question for the grown-up to ask about one of the stories.
 
+## Free and Kid Lane Plus
+- **Free forever:** Color Hunter, Memory Master and Flashcards, with stars and the leaderboard. No ads.
+- **Free tries:** each of the 8 More games can be played 2 times on a phone (leaving within 10 seconds gives the try back).
+  After that the tile shows 🔒 and the child is asked to fetch a grown-up.
+- **Kid Lane Plus:** a yearly subscription (planned ฿99 / year) that unlocks all 8 games for every player on the phone.
+  Buying is behind the grown-up check, with Restore purchases and the renewal terms shown as the stores require.
+- In a web browser there is no store, so the unlock button is a demo that takes no money (with "Lock again" to test).
+  How to connect the real stores: [`STORE-SETUP.md`](STORE-SETUP.md).
+
 ## Stars and leaderboard
 - Up to 10 ★ a day per player. Stars add up over a 3-month season (Jan–Mar, Apr–Jun, Jul–Sep, Oct–Dec).
 - Leaderboard: the players on this device only, filtered by 3 days, 7 days, 1 month or season.
@@ -50,6 +59,8 @@ Open `index.html` in a browser. The live camera needs an `https://` address
 | File | What it is |
 |---|---|
 | `index.html` | The whole app (HTML, CSS, JS, content) |
-| `art/` | The background and the settings gear. Keep this folder next to `index.html` |
+| `art/` | The background, the settings gear and the fonts (`fonts.css`, `fonts/`, Open Font License). Keep this folder next to `index.html` |
+| `privacy.html` | Privacy policy (English and Thai) for the stores and the Plus screen |
+| `STORE-SETUP.md` | Steps to connect Kid Lane Plus to the App Store and Google Play |
 | `supabase/setup.sql` | Not used now: database for the removed online leaderboard |
 | `SETUP-ONLINE.md` | Not used now: how the removed online leaderboard was set up |

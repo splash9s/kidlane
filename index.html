@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kid Lane คิดเล่น</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Prompt:wght@400;600&display=swap">
+<link rel="stylesheet" href="art/fonts.css">
 <style>
 /* VOICE occasion: a bright, friendly playground for 4–8 year olds, bilingual EN/TH
    IDEA a painted playground track: three coloured lanes, each a game
@@ -33,6 +32,8 @@ header{display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-in
 .iconbtn[hidden]{display:none}
 .moregrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
 .mtile{border:0;border-radius:22px;background:var(--c);color:#fff;font:900 18px Nunito,Prompt,"PingFang SC",sans-serif;padding:14px 8px;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 5px 0 rgba(0,0,0,.2);cursor:pointer;text-align:center}
+.mtile{position:relative}.mtile .lk{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.28);border-radius:99px;padding:2px 8px;font:800 12px Nunito,Prompt,sans-serif}
+.plus-list{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px;font-weight:700}.plus-price{font:900 30px Nunito,Prompt,sans-serif;color:var(--tang);text-align:center;margin:8px 0}.fine{font-size:12px;opacity:.75;line-height:1.45}.fine a{color:inherit}
 .mtile:active{transform:scale(.97)}.mtile .mi{font-size:38px;line-height:1;font-family:Prompt,sans-serif}
 .card.bedtime{background:#1f2350;color:#f3efe0;box-shadow:0 6px 0 #11142e}.card.bedtime .chip{background:#33397a;color:#fff}
 .enp{margin-left:4px;padding-left:6px;border-left:2px solid rgba(59,38,0,.25)}.enp:empty{display:none}
@@ -171,9 +172,6 @@ details.parent a{display:block;color:var(--teal);font-weight:800;padding:10px 0;
 .overlay{position:absolute;inset:0;background:rgba(20,10,40,.55);display:grid;place-items:center;padding:16px;z-index:20}
 .overlay[hidden]{display:none}
 .modal{background:var(--frame);border-radius:28px;padding:22px;width:100%;max-height:100%;overflow:auto}
-.tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
-.tier{border:0;border-radius:20px;background:var(--card);color:var(--ink);padding:14px;box-shadow:0 5px 0 var(--line);cursor:pointer;font:800 15px Nunito,Prompt,sans-serif}
-.tier b{display:block;font-size:28px;color:var(--tang)}
 .gate input{width:100%;height:60px;border-radius:18px;border:3px solid var(--line);background:var(--card);color:var(--ink);font:900 28px Nunito,sans-serif;text-align:center;margin:14px 0}
 .small{font-size:14px;color:var(--soft)}
 #fx{position:absolute;inset:0;pointer-events:none;z-index:30;width:100%;height:100%}
@@ -349,7 +347,7 @@ const picks=[
 
 /* ===== STATE ===== */
 const KEY="kidlane.v1";
-let S={stars:0,lang:"",supporter:null,best:{}};
+let S={stars:0,lang:"",best:{}};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 /* 3 languages. First visit (or the old "both" setting): follow the phone, Thai by default */
@@ -542,7 +540,7 @@ if(!S.players){S.players=[{id:"p1",name:"Player 1",av:"🐯",finds:S.finds||[]}]
 {const keep=[seasonOf(today()),prevSeason(seasonOf(today()))];
  S.players.forEach(p=>{delete p.learned;
   delete p.done;delete p.stars;delete p.cloud;delete p.nick;delete p.country;delete p.province;p.log=p.log||{};for(const d in p.log)if(!keep.includes(seasonOf(d)))delete p.log[d]})}
-for(const k of ["wantOnline","backTo","btab","bc","bp"])delete S[k];
+for(const k of ["wantOnline","backTo","btab","bc","bp","supporter"])delete S[k];
 save();
 const P=()=>S.players.find(p=>p.id===S.cur)||S.players[0];
 /* ===== ENERGY ⚡: how many games a child can start each day (Thailand date).
@@ -561,6 +559,7 @@ function spend(){const p=P();
  enDay(p).n++;H(p).g++;lastCharge={id:p.id,t:Date.now()};save();updStars();return true}
 function refundQuick(){const c=lastCharge;lastCharge=null;
  if(!c||Date.now()-c.t>10000)return;const p=S.players.find(x=>x.id===c.id);if(!p)return;
+ if(c.try&&S.tries&&S.tries[c.try]>0)S.tries[c.try]--;
  const e=enDay(p);if(e.n>0)e.n--;const h=H(p);if(h.g>0)h.g--;save();updStars()}
 /* age group: "3" = 3–4, "5" = 5–6, "7" = 7–8 */
 const AGES=[["3","3–4"],["5","5–6"],["7","7–8"]];
@@ -605,7 +604,7 @@ const sfx=(()=>{let ac=null;
  };
  return(k,arg)=>{if(S.mute)return;try{SOUNDS[k]&&SOUNDS[k](arg)}catch(e){}}})();
 /* soft tap on buttons that have no sound of their own */
-document.addEventListener("click",e=>{const b=e.target.closest("button,.chip,label.big");if(!b||b.closest(".ans,.tile,.fc,#ready,.tier"))return;sfx("tap")},true);
+document.addEventListener("click",e=>{const b=e.target.closest("button,.chip,label.big");if(!b||b.closest(".ans,.tile,.fc,#ready"))return;sfx("tap")},true);
 
 /* ===== SPEECH ===== */
 const synth=window.speechSynthesis;
@@ -686,15 +685,6 @@ function parentGate(next){
  $("#gateF").addEventListener("submit",e=>{e.preventDefault();
   if(+$("#gateIn").value===a+b){closeModal();next()}else{sfx("wrong");$("#gateMsg").innerHTML=t("Not quite — try again","ยังไม่ถูก ลองอีกครั้ง");$("#gateIn").value=""}});
 }
-function supportModal(){
- const tiers=[[1,"Sprout","ต้นกล้า"],[3,"Helper","ผู้ช่วย"],[5,"Star","ดาวเด่น"],[10,"Gold","ทองคำ"]];
- openModal(`<h2>${t("Support Kid Lane","สนับสนุนคิดเล่น")}</h2>
-  <p class="small">${t("Kid Lane is free with no ads. A tip helps us add new stories and words.","คิดเล่นใช้ฟรีและไม่มีโฆษณา การสนับสนุนช่วยให้เราเพิ่มนิทานและคำศัพท์ใหม่")}</p>
-  <div class="tiers">${tiers.map(([p,en,th])=>`<button class="tier" data-tier="${p}"><b>$${p}</b>${t(en,th)}</button>`).join("")}</div>
-  <p class="small">${t("Demo only: no payment is taken. Store builds must use Apple / Google in-app purchase.","ตัวอย่างเท่านั้น ไม่มีการชำระเงินจริง")}</p>
-  <button class="big ghost" data-close>${t("Close","ปิด")}</button>`);
- modal.querySelectorAll("[data-tier]").forEach(b=>b.onclick=()=>{S.supporter=+b.dataset.tier;save();closeModal();confetti();sfx("fanfare");home()});
-}
 
 /* ===== HOME ===== */
 const art={
@@ -717,20 +707,18 @@ function breakScreen(){stopCam();setHome(false);sfx("soft");
 }
 function home(){
  refundQuick();stopCam();setHome(true);
- const tierName={1:["Sprout","ต้นกล้า"],3:["Helper","ผู้ช่วย"],5:["Star","ดาวเด่น"],10:["Gold","ทองคำ"]}[S.supporter];
- view.innerHTML=`<div class="hello"><h1>${t("Let's play!","มาเล่นกัน!")}</h1>
-  ${tierName?`<span class="badge">${star(16,"#fff4c2")}${t(tierName[0]+" supporter","ผู้สนับสนุน"+tierName[1],ZH[tierName[0]]+"支持者")}</span>`:""}
+  view.innerHTML=`<div class="hello"><h1>${t("Let's play!","มาเล่นกัน!")}</h1>
   <button class="iconbtn gear" id="setBtn" aria-label="${L3("Settings","ตั้งค่า")}"><img src="art/ic-settings.webp" alt=""></button></div>
   <button class="lane l2 hero" data-go="color">${art.color}<div><div class="t">${t("Color Hunter","นักล่าสี")}</div><div class="s">${t("Use the camera to hunt for colours!","ใช้กล้องออกล่าหาสี!")}</div><div class="today">⭐ ${fmt(dayParts(P(),today()).c)} / 5 ${t("today","วันนี้")}</div>${(P().finds||[]).length?`<div class="strip">${P().finds.slice(0,5).map(f=>`<img alt="" src="${f.img}">`).join("")}</div>`:""}</div></button>
   <button class="lane l1" data-go="memory">${art.memory}<div><div class="t">${t("Memory Master","นักจำตัวน้อย")}</div><div class="s">${t("5 new stories every day","นิทานใหม่ 5 เรื่องทุกวัน")}</div><div class="today">⭐ ${fmt(dayParts(P(),today()).m)} / 5 ${t("today","วันนี้")}</div></div></button>
   <button class="lane l3" data-go="flash">${art.flash}<div><div class="t">${t("Flashcards","การ์ดคำศัพท์")}</div><div class="s">${t("Look, flip and listen","ดู พลิก และฟังเสียง")}</div></div></button>
   <h2 style="margin:6px 0 10px">${t("More games","เกมอื่น ๆ","更多游戏")}</h2>
-  <div class="moregrid">${MORE.map(m=>`<button class="mtile" data-more="${m.id}" style="--c:${m.bg}"><span class="mi">${m.ic}</span>${T(m.n)}</button>`).join("")}</div>
+  <div class="moregrid">${MORE.map(m=>`<button class="mtile" data-more="${m.id}" style="--c:${m.bg}"><span class="mi">${m.ic}</span>${T(m.n)}${lockBadge(m.id)}</button>`).join("")}</div>
   <button class="lane board" id="boardBtn"><span class="trophy-s">🏆</span><div><div class="t">${t("Star Leaderboard","กระดานดาว")}</div><div class="s">${P().av} ${esc(P().name)} · ⭐ ${fmt(starsOf(P()))} · ${seasonName(seasonOf(today()))}</div></div></button>
-  <div class="support"><button class="link" id="supBtn">♥ ${t("Support Kid Lane (grown-ups)","สนับสนุนคิดเล่น (ผู้ปกครอง)")}</button></div>`;
+  <div class="support"><button class="link" id="supBtn">${hasPlus()?"✓ "+t("Kid Lane Plus: all games unlocked","คิดเล่นพลัส: ปลดล็อกทุกเกมแล้ว","奇乐Plus：已解锁全部游戏"):"🔓 "+t("Unlock all games (grown-ups)","ปลดล็อกทุกเกม (ผู้ปกครอง)","解锁全部游戏（家长）")}</button></div>`;
  view.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>({memory:()=>memoryGame(),color:colorGame,flash:()=>flashGame()})[b.dataset.go]());
  view.querySelectorAll("[data-more]").forEach(b=>b.onclick=()=>playMore(b.dataset.more));
- $("#supBtn").onclick=()=>parentGate(supportModal);$("#setBtn").onclick=voiceSettings;$("#boardBtn").onclick=()=>board();
+ $("#supBtn").onclick=()=>parentGate(plusModal);$("#setBtn").onclick=voiceSettings;$("#boardBtn").onclick=()=>board();
  view.scrollTop=0;
 }
 /* ===== GROWN-UPS: daily games, age, and a 7-day report for one child ===== */
@@ -1072,8 +1060,9 @@ const SHAPES={circle:'<circle cx="50" cy="50" r="38"/>',square:'<rect x="14" y="
  triangle:'<polygon points="50,10 92,86 8,86" stroke-linejoin="round"/>',rectangle:'<rect x="6" y="26" width="88" height="48" rx="4"/>',
  oval:'<ellipse cx="50" cy="50" rx="44" ry="30"/>',star:'<polygon points="50,6 62,38 96,38 68,58 79,92 50,72 21,92 32,58 4,38 38,38"/>',
  heart:'<path d="M50 88C18 64 6 46 19 28c11-15 28-9 31 5 3-14 20-20 31-5 13 18 1 36-31 60z"/>',diamond:'<polygon points="50,6 88,50 50,94 12,50"/>'};
-function flashGame(kind){
- if(!spend())return;
+let flashKind;
+function flashGame(kind,again){
+ if(!again&&!spend())return;flashKind=kind;
  const ALPHA=kind==="alpha",CAT=ALPHA?ACATS:cats,POOL=ALPHA?ALPHABET:flashcards,KEY=ALPHA?"acat":"fcat";
  setHome(false);let cat=S[KEY]||Object.keys(CAT)[0],deck;
  if(!CAT[cat])cat=Object.keys(CAT)[0];
@@ -1134,7 +1123,7 @@ function flashGame(kind){
 }
 
 /* ===== BOOT ===== */
-document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{setLang(b.dataset.l);if(view.querySelector("#voiceNote"))flashGame()});
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{setLang(b.dataset.l);if(view.querySelector("#voiceNote"))flashGame(flashKind,1)});
 $("#homeBtn").onclick=home;$("#who").onclick=()=>board();
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!overlay.hidden)closeModal()});
 /* ===================== MORE GAMES (no stars; each costs ⚡1) =====================
@@ -1152,7 +1141,12 @@ const MORE=[
  {id:"bed",ic:"🌙",n:{en:"Bedtime Story",th:"นิทานก่อนนอน",zh:"睡前故事"},bg:"#3b3f8f"}
 ];
 const moreName=id=>MORE.find(m=>m.id===id).n;
-function playMore(id){({feel:feelGame,num:numGame,shape:shapeGame,alpha:()=>flashGame("alpha"),kind:kindGame,trace:traceGame,pat:patGame,bed:bedGame})[id]()}
+function playMore(id){
+ const plus=hasPlus(),used=(S.tries||{})[id]||0;
+ if(!plus&&used>=FREE_TRIES)return lockedScreen(id);
+ const before=lastCharge;
+ ({feel:feelGame,num:numGame,shape:shapeGame,alpha:()=>flashGame("alpha"),kind:kindGame,trace:traceGame,pat:patGame,bed:bedGame})[id]();
+ if(!plus&&lastCharge!==before&&lastCharge){S.tries=S.tries||{};S.tries[id]=used+1;lastCharge.try=id;save()}}
 const nOptAge=()=>({"3":2,"5":3,"7":4})[ageOf()];
 const kidName=()=>{const k=KIDS[Math.random()*KIDS.length|0];return{en:k[0],th:k[1],zh:k[3]}};
 const fill=(o,N)=>({en:o.en.replace(/\{N\}/g,N.en),th:o.th.replace(/\{N\}/g,N.th),zh:o.zh.replace(/\{N\}/g,N.zh)});
@@ -1168,7 +1162,7 @@ function endScreen(id,score,total,again,extra=""){
   ${total?`<div class="score">${score} / ${total}</div>`:""}${extra}
   <div class="stack" style="margin-top:14px"><button class="big" id="eAgain">${t("Play again","เล่นอีกครั้ง")}</button>
   <button class="big ghost" id="eHome">${t("Home","หน้าแรก")}</button></div></div>`;
- $("#eAgain").onclick=again;$("#eHome").onclick=home;
+ $("#eAgain").onclick=()=>playMore(id);$("#eHome").onclick=home;
 }
 
 /* shared quiz engine: rounds = [{q:{en,th,zh}, show:html, opts:[{html,key}], right:key, why?:{en,th,zh}}] */
@@ -1400,6 +1394,85 @@ function bedGame(){if(!spend())return;
  const read=()=>speak(st.en,st.th,st.zh,.8);$("#sayB").onclick=read;later(read,500);
  $("#bDone").onclick=()=>{hush();const h=H();h.og=h.og||[];if(!h.og.includes("bed"))h.og.push("bed");save();sfx("soft");home()};
 }
+
+/* ===== KID LANE PLUS: unlock all games, yearly =====
+   Free forever: Color Hunter, Memory Master, Flashcards (stars and leaderboard).
+   The 8 "More games" can each be tried FREE_TRIES times on this phone; after that they need Plus.
+   Store builds: Capacitor + RevenueCat (npm i @revenuecat/purchases-capacitor). Make a yearly subscription
+   (฿99) in App Store Connect and Google Play, attach it to the entitlement "plus" in RevenueCat, and put the
+   PUBLIC SDK keys (appl_… / goog_…) below. Public keys only, never a secret key.
+   In a web browser there is no store, so the unlock button is a demo that takes no money. */
+const RC_KEYS={ios:"",android:""};
+const ENTITLEMENT="plus",FREE_TRIES=2;
+const PRIVACY_URL="https://splash9s.github.io/kidlane/privacy.html";
+const TERMS_URL="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/";
+const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const PLATFORM=NATIVE?window.Capacitor.getPlatform():"web";
+let rc=null;
+function store(){
+ if(rc)return rc;
+ const key=RC_KEYS[PLATFORM],C=window.Capacitor;
+ const plug=NATIVE&&((C.Plugins&&C.Plugins.Purchases)||(C.registerPlugin&&C.registerPlugin("Purchases")));
+ if(!key||!plug)return Promise.reject(new Error("nostore"));
+ return rc=Promise.resolve(plug.configure({apiKey:key})).then(()=>plug).catch(e=>{rc=null;throw e})}
+const hasPlus=()=>!!(S.plus&&Date.now()<S.plus.until);
+/* save what the store says; RevenueCat gives the expiry date of a yearly plan */
+function applyInfo(info){
+ const e=info&&info.entitlements&&info.entitlements.active&&info.entitlements.active[ENTITLEMENT];
+ S.plus=e?{until:e.expirationDate?Date.parse(e.expirationDate):Date.now()+400*864e5,src:"store"}:null;save();return !!e}
+const triesLeft=id=>Math.max(0,FREE_TRIES-((S.tries||{})[id]||0));
+const lockBadge=id=>hasPlus()?"":triesLeft(id)?`<span class="lk">${t(`Try ${triesLeft(id)}`,`ลอง ${triesLeft(id)}`,`试玩 ${triesLeft(id)}`)}</span>`:`<span class="lk">🔒</span>`;
+const plusGames=()=>MORE.map(m=>m.ic+" "+L3(m.n.en,m.n.th,m.n.zh)).join(" · ");
+function lockedScreen(id){
+ stopCam();setHome(false);const m=MORE.find(x=>x.id===id);
+ view.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:64px">${m.ic}🔒</div>
+  <h2>${t(`You tried ${m.n.en}!`,`ลองเล่น${m.n.th}แล้ว!`,`你已经试玩了${m.n.zh}！`)}</h2>
+  <p>${t("Ask a grown-up to unlock all the games.","ขอให้ผู้ปกครองช่วยปลดล็อกทุกเกมนะ","请爸爸妈妈帮你解锁全部游戏吧。")}</p>
+  <p class="small">${t("Color Hunter, Memory Master and Flashcards are always free.","นักล่าสี นักจำตัวน้อย และการ์ดคำศัพท์ เล่นฟรีเสมอ","寻色猎人、记忆大师和识字卡永远免费。")}</p>
+  <div class="stack" style="margin-top:14px"><button class="big teal" id="lkUn">🔓 ${t("Grown-ups: unlock","ผู้ปกครอง: ปลดล็อก","家长：解锁")}</button>
+  <button class="big ghost" id="lkHome">${t("Home","หน้าแรก")}</button></div></div>`;
+ speak(`You tried ${m.n.en}! Ask a grown-up to unlock all the games.`,`ลองเล่น${m.n.th}แล้ว! ขอให้ผู้ปกครองช่วยปลดล็อกทุกเกมนะ`,`你已经试玩了${m.n.zh}！请爸爸妈妈帮你解锁全部游戏吧。`);
+ $("#lkUn").onclick=()=>parentGate(plusModal);$("#lkHome").onclick=home}
+function plusModal(){
+ const on=hasPlus(),until=on?new Date(S.plus.until).toLocaleDateString(S.lang==="zh"?"zh-CN":S.lang==="th"?"th-TH-u-ca-gregory-nu-latn":"en-GB",{day:"numeric",month:"long",year:"numeric"}):"";
+ const storeName=PLATFORM==="ios"?"App Store":"Google Play";
+ openModal(`<h2>${t("Kid Lane Plus","คิดเล่นพลัส","奇乐Plus")}</h2>
+  <ul class="plus-list"><li>🎮 ${t("All 8 extra games","ปลดล็อกเกมเพิ่มทั้ง 8 เกม","解锁全部8个额外游戏")}<div class="small" style="font-weight:600">${plusGames()}</div></li>
+  <li>👨‍👩‍👧 ${t("For every child on this phone","ใช้ได้กับเด็กทุกคนในเครื่องนี้","本机所有孩子都能用")}</li>
+  <li>🚫 ${t("No ads, ever","ไม่มีโฆษณาเลย","永远没有广告")}</li>
+  <li>⭐ ${t("Color Hunter, Memory Master and Flashcards stay free","นักล่าสี นักจำตัวน้อย และการ์ดคำศัพท์ ยังฟรีเหมือนเดิม","寻色猎人、记忆大师和识字卡仍然免费")}</li></ul>
+  ${on?`<p class="msg" style="text-align:center">✓ ${t(`Unlocked until ${until}`,`ปลดล็อกถึง ${until}`,`已解锁至 ${until}`)}</p>`
+   :`<div class="plus-price" id="plPrice">${t("฿99 / year","฿99 / ปี","฿99 / 年")}</div>`}
+  <p class="msg" id="plMsg"></p>
+  <div class="stack">
+  ${on?(NATIVE?`<button class="big" id="plManage">${t(`Manage in ${storeName}`,`จัดการใน ${storeName}`,`在${storeName}中管理`)}</button>`:`<button class="big ghost" id="plDemoOff">${t("Lock again (demo)","ล็อกอีกครั้ง (ทดลอง)","重新锁定（演示）")}</button>`)
+   :`<button class="big teal" id="plBuy">${NATIVE?t("Unlock all games","ปลดล็อกทุกเกม","解锁全部游戏"):t("Unlock (demo, no payment)","ปลดล็อก (ทดลอง ไม่เสียเงิน)","解锁（演示，不付款）")}</button>`}
+  <button class="link" id="plRestore">${t("Restore purchases","กู้คืนการซื้อ","恢复购买")}</button>
+  <button class="big ghost" data-close>${t("Close","ปิด")}</button></div>
+  <p class="fine">${t(`A yearly subscription. It renews every year unless you cancel at least 24 hours before the year ends. Payment is charged to your ${NATIVE?storeName:"App Store / Google Play"} account; cancel any time in its settings.`,
+   `สมาชิกรายปี ต่ออายุอัตโนมัติทุกปี เว้นแต่ยกเลิกอย่างน้อย 24 ชั่วโมงก่อนครบปี เรียกเก็บเงินผ่านบัญชี ${NATIVE?storeName:"App Store / Google Play"} ยกเลิกได้ทุกเมื่อในการตั้งค่าบัญชี`,
+   `按年订阅。除非在到期前至少24小时取消，否则每年自动续订。费用从你的${NATIVE?storeName:"App Store / Google Play"}账户扣除，可随时在账户设置中取消。`)}
+   <br><a href="${PRIVACY_URL}" target="_blank" rel="noopener">${t("Privacy policy","นโยบายความเป็นส่วนตัว","隐私政策")}</a> · <a href="${TERMS_URL}" target="_blank" rel="noopener">${t("Terms of use","ข้อกำหนดการใช้งาน","使用条款")}</a></p>`);
+ const msg=h=>{const m=$("#plMsg");if(m)m.innerHTML=h};
+ const done=()=>{closeModal();confetti();sfx("fanfare");home()};
+ const fail=()=>msg(t("The store isn't available right now. Check the internet and try again.","ติดต่อสโตร์ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่","暂时无法连接商店，请检查网络后重试。"));
+ if(!on&&NATIVE)store().then(p=>p.getOfferings()).then(o=>{const pk=o&&o.current&&o.current.availablePackages[0],el=$("#plPrice");
+  if(pk&&el)el.innerHTML=t(`${pk.product.priceString} / year`,`${pk.product.priceString} / ปี`,`${pk.product.priceString} / 年`)}).catch(()=>{});
+ const buy=$("#plBuy");if(buy)buy.onclick=async()=>{
+  if(!NATIVE){S.plus={until:Date.now()+365*864e5,src:"demo"};save();return done()}
+  buy.disabled=true;msg(t("Opening the store…","กำลังเปิดสโตร์…","正在打开商店…"));
+  try{const p=await store(),o=await p.getOfferings(),pk=o&&o.current&&o.current.availablePackages[0];if(!pk)throw new Error("nopkg");
+   const r=await p.purchasePackage({aPackage:pk});if(applyInfo(r.customerInfo))done();else{buy.disabled=false;msg("")}}
+  catch(e){buy.disabled=false;if(e&&(e.userCancelled||e.code==="1"||/cancel/i.test(e.message||"")))msg("");else fail()}};
+ $("#plRestore").onclick=async()=>{
+  if(!NATIVE){msg(t("Restore works in the app from the store.","กู้คืนได้ในแอปที่ติดตั้งจากสโตร์","从商店安装的应用中才能恢复购买。"));return}
+  msg(t("Checking…","กำลังตรวจสอบ…","正在检查…"));
+  try{const p=await store(),r=await p.restorePurchases();if(applyInfo(r.customerInfo))done();else msg(t("No purchase found for this account.","ไม่พบการซื้อในบัญชีนี้","此账户没有找到购买记录。"))}catch(e){fail()}};
+ const mg=$("#plManage");if(mg)mg.onclick=()=>window.open(PLATFORM==="ios"?"https://apps.apple.com/account/subscriptions":"https://play.google.com/store/account/subscriptions","_blank");
+ const off=$("#plDemoOff");if(off)off.onclick=()=>{S.plus=null;save();closeModal();home()};
+}
+/* check the store when the app opens (renewals, cancellations, a new phone) */
+if(NATIVE)store().then(p=>p.getCustomerInfo()).then(r=>{const was=hasPlus();applyInfo(r.customerInfo);if(was!==hasPlus()&&$(".moregrid"))home()}).catch(()=>{});
 
 setLang(S.lang);updStars();home();
 }
