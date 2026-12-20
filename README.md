@@ -14,6 +14,16 @@ The app is `index.html` plus two pictures in `art/`: no build step, works offlin
 - **Languages:** EN / ไทย / 中文 at the top. Everything, including the 1000 stories, is shown and read aloud in the chosen language.
 - **Settings (gear on Home):** sound on/off, and the reading voice and speed for each language (the best voice on the phone is picked automatically).
 
+## For grown-ups (Settings → 🔒 Grown-ups, behind an addition question)
+- **⚡ Games per day:** 5, 10 (default), 15, 20 or no limit. One game = one Memory Master set, one Color Hunter set
+  or one flashcard deck. Leaving within 10 seconds gives the ⚡ back. When ⚡ runs out, a "Time for a break!" screen
+  suggests play away from the screen; a grown-up can add 3 more for today.
+- **Age groups (per player):** 3–4 (2 answer choices, story and questions read aloud, numbers 1–10),
+  5–6 (3 choices, story read aloud), 7–8 (4 choices). Stars are the same for every age.
+- **7-day report (per player):** stars and games per day, days played, Memory right/wrong, colours found,
+  flashcard decks finished, and recently missed questions with the right answer.
+- **Talk together:** after Memory Master, a question for the grown-up to ask about one of the stories.
+
 ## Stars and leaderboard
 - Up to 10 ★ a day per player. Stars add up over a 3-month season (Jan–Mar, Apr–Jun, Jul–Sep, Oct–Dec).
 - Leaderboard: this device, World, Country and Thai Province; filter by 3 days, 7 days, 1 month or season.

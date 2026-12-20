@@ -31,6 +31,12 @@ header{display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-in
 .logo b{color:var(--tang)}.logo i{font-style:normal;font-family:Prompt,sans-serif;font-weight:600;color:var(--teal);font-size:18px}
 .iconbtn{width:44px;height:44px;border-radius:14px;border:0;background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 0 var(--line)}
 .iconbtn[hidden]{display:none}
+.enp{margin-left:4px;padding-left:6px;border-left:2px solid rgba(59,38,0,.25)}.enp:empty{display:none}
+.tipbox{background:var(--card);border:3px dashed var(--teal);border-radius:18px;padding:12px 14px;margin:10px 0 14px;text-align:left}
+.rep{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 12px}.rep th,.rep td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:center}.rep th:first-child,.rep td:first-child{text-align:left}
+.bar{display:inline-block;height:10px;border-radius:5px;background:var(--sun);vertical-align:middle;margin-right:4px}
+.sw{display:inline-block;width:26px;height:26px;border-radius:50%;border:2px solid rgba(0,0,0,.2);margin:2px}
+.miss{background:var(--card);border-radius:14px;padding:8px 12px;margin:6px 0;font-size:15px}
 .stars{display:flex;align-items:center;gap:4px;background:var(--sun);color:#3b2600;font-weight:900;padding:6px 10px;border-radius:999px;white-space:nowrap}
 .seg{display:flex;background:var(--card);border-radius:14px;padding:3px;box-shadow:0 3px 0 var(--line)}
 .seg button{border:0;background:none;color:var(--ink);font:800 14px Nunito,Prompt,sans-serif;padding:0 9px;height:38px;border-radius:11px;cursor:pointer}
@@ -182,7 +188,7 @@ details.parent a{display:block;color:var(--teal);font-weight:800;padding:10px 0;
   <header>
     <button class="iconbtn" id="homeBtn" aria-label="Home" hidden><svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="currentColor"/></svg></button>
     <div class="logo"><span><b>Kid</b> Lane</span><i>คิดเล่น</i></div>
-    <button class="stars" id="who" aria-label="Player and stars"><span id="av" class="av"></span><svg width="18" height="18" viewBox="0 0 100 100"><polygon points="50,6 63,36 95,38 70,59 78,92 50,74 22,92 30,59 5,38 37,36" fill="#e65c00"/></svg><span id="starCount">0</span></button>
+    <button class="stars" id="who" aria-label="Player and stars"><span id="av" class="av"></span><svg width="18" height="18" viewBox="0 0 100 100"><polygon points="50,6 63,36 95,38 70,59 78,92 50,74 22,92 30,59 5,38 37,36" fill="#e65c00"/></svg><span id="starCount">0</span><span id="enPill" class="enp"></span></button>
     <div class="seg" role="group" aria-label="Language">
       <button data-l="en">EN</button><button data-l="th">ไทย</button><button data-l="zh" lang="zh">中文</button>
     </div>
@@ -535,6 +541,26 @@ if(!S.players){S.players=[{id:"p1",name:"Player 1",av:"🐯",finds:S.finds||[]}]
   delete p.done;delete p.stars;p.log=p.log||{};for(const d in p.log)if(!keep.includes(seasonOf(d)))delete p.log[d]})}
 save();
 const P=()=>S.players.find(p=>p.id===S.cur)||S.players[0];
+/* ===== ENERGY ⚡: how many games a child can start each day (Thailand date).
+   A grown-up sets the number (5/10/15/20, or 0 = no limit). One game = one Memory Master set,
+   one Color Hunter set or one flashcard deck. Leaving within 10 seconds gives the energy back. */
+const EN_OPTS=[5,10,15,20,0];
+const enMax=()=>S.enMax??10;
+const enDay=p=>{if(!p.en||p.en.d!==today())p.en={d:today(),n:0,bonus:0};return p.en};
+const enLeft=(p=P())=>enMax()?Math.max(0,enMax()+enDay(p).bonus-enDay(p).n):Infinity;
+/* daily history for the parent report: g games, mr/mw Memory right/wrong, fc flashcard decks finished */
+const H=(p=P(),d=today())=>{p.hist=p.hist||{};return p.hist[d]=p.hist[d]||{g:0,mr:0,mw:0,fc:[]}};
+S.players.forEach(p=>{if(p.hist)for(const d in p.hist)if(dayNum(today())-dayNum(d)>60)delete p.hist[d]});
+let lastCharge=null;
+function spend(){const p=P();
+ if(enMax()&&enLeft(p)<=0){breakScreen();return false}
+ enDay(p).n++;H(p).g++;lastCharge={id:p.id,t:Date.now()};save();updStars();return true}
+function refundQuick(){const c=lastCharge;lastCharge=null;
+ if(!c||Date.now()-c.t>10000)return;const p=S.players.find(x=>x.id===c.id);if(!p)return;
+ const e=enDay(p);if(e.n>0)e.n--;const h=H(p);if(h.g>0)h.g--;save();updStars()}
+/* age group: "3" = 3–4, "5" = 5–6, "7" = 7–8 */
+const AGES=[["3","3–4"],["5","5–6"],["7","7–8"]];
+const ageOf=(p=P())=>p.age||"5";
 const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(1);
 const HALF_COLORS="2026-12-06"; // from this day: 10 colours a day, 0.5 star each
 const dayParts=(p,d)=>{const L=p.log[d]||{};let m=0,c=0;for(const k in L)k.startsWith("m:")?m++:c++;return{m:Math.min(m,10)*.5,c:d<HALF_COLORS?Math.min(c,5):Math.min(c,10)*.5}};
@@ -542,7 +568,7 @@ const dayStars=(p,d)=>{const x=dayParts(p,d);return x.m+x.c};
 const starsOf=(p,season=seasonOf(today()))=>Object.keys(p.log).filter(d=>seasonOf(d)===season).reduce((a,d)=>a+dayStars(p,d),0);
 const daysPlayed=(p,season=seasonOf(today()))=>Object.keys(p.log).filter(d=>seasonOf(d)===season&&dayStars(p,d)>0).length;
 const earnedToday=item=>!!(P().log[today()]||{})[item];
-function updStars(){$("#starCount").textContent=fmt(starsOf(P()));$("#av").textContent=P().av}
+function updStars(){$("#starCount").textContent=fmt(starsOf(P()));$("#av").textContent=P().av;$("#enPill").textContent=enMax()?"⚡"+enLeft():""}
 function award(item){const p=P(),d=today();p.log[d]=p.log[d]||{};if(p.log[d][item])return 0;
  const before=dayStars(p,d);p.log[d][item]=1;save();const got=dayStars(p,d)-before;if(!got)return 0;updStars();
  const sc=$("#who");sc.classList.remove("bump");void sc.offsetWidth;sc.classList.add("bump");
@@ -686,7 +712,9 @@ function voiceSettings(){
   <label class="small" for="vSp">${t("Speed","ความเร็ว")}</label>
   <div class="pers" id="vSp">${[[.8,"Slow","ช้า"],[1,"Normal","ปกติ"],[1.15,"Fast","เร็ว"]].map(([v,e,h])=>`<button type="button" data-sp="${v}" aria-pressed="${(S.speed||1)===v}">${t(e,h)}</button>`).join("")}</div>
   ${S.lang==="th"&&!voicesFor("th").length?`<p class="note">${t("No Thai voice found. On Android: Settings → Text-to-speech → Google → install Thai. On iPhone: Settings → Accessibility → Spoken Content → Voices → Thai (Kanya, Enhanced).","ไม่พบเสียงภาษาไทย Android: ตั้งค่า → แปลงข้อความเป็นเสียง → Google → ติดตั้งภาษาไทย iPhone: ตั้งค่า → การช่วยการเข้าถึง → เนื้อหาที่อ่านออกเสียง → เสียง → ไทย (Kanya แบบปรับปรุง)")}</p>`:""}${S.lang==="zh"&&!voicesFor("zh").length?`<p class="note">${t("","","没有找到中文语音。Android：设置 → 文字转语音 → Google → 安装中文（普通话）。iPhone：设置 → 辅助功能 → 朗读内容 → 声音 → 中文（如 Tingting 增强版）。")}</p>`:""}
+  <button type="button" class="big berry" id="grownBtn" style="margin:14px 0 6px">🔒 ${t("Grown-ups: daily games & report","ผู้ปกครอง: จำนวนเกม & รายงาน","家长：每日游戏和报告")}</button>
   <div class="row"><button type="button" class="big teal" id="vTest">🔊 ${t("Test","ทดลองฟัง")}</button><button type="button" class="big ghost" data-close>${t("Done","เสร็จ")}</button></div>`);
+ $("#grownBtn").onclick=()=>parentGate(()=>grownUps(P().id));
  const keep=()=>{S.voice={th:$("#vTh").value,en:$("#vEn").value,zh:$("#vZh").value};save()};
  $("#vTh").onchange=keep;$("#vEn").onchange=keep;$("#vZh").onchange=keep;
  modal.querySelectorAll("[data-snd]").forEach(b=>b.onclick=()=>{S.mute=b.dataset.snd==="1";save();sfx("tap");modal.querySelectorAll("[data-snd]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
@@ -738,8 +766,21 @@ const art={
  color:`<svg viewBox="0 0 120 120"><ellipse cx="60" cy="108" rx="40" ry="6" fill="rgba(0,0,0,.18)"/><circle cx="40" cy="44" r="20" fill="#e53935"/><circle cx="78" cy="40" r="17" fill="#ffd21f"/><circle cx="58" cy="76" r="21" fill="#2fa84f"/><circle cx="62" cy="58" r="30" fill="none" stroke="#fff" stroke-width="8"/><path d="M84 80l20 20" stroke="#fff" stroke-width="12" stroke-linecap="round"/><circle cx="33" cy="37" r="5" fill="rgba(255,255,255,.5)"/></svg>`,
  flash:`<svg viewBox="0 0 120 120"><ellipse cx="60" cy="108" rx="40" ry="6" fill="rgba(0,0,0,.18)"/><rect x="18" y="22" width="56" height="74" rx="10" fill="#ffc93c" transform="rotate(-12 46 59)"/><rect x="44" y="20" width="58" height="78" rx="10" fill="#fff"/><text x="73" y="66" text-anchor="middle" font-size="34" font-family="Nunito,sans-serif" font-weight="900" fill="#e83f6f">Aa</text><text x="73" y="88" text-anchor="middle" font-size="15" font-family="Prompt,sans-serif" font-weight="600" fill="#18a7b5">กขค</text></svg>`
 };
+function breakScreen(){stopCam();setHome(false);sfx("soft");
+ view.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:72px;line-height:1.1">😴</div>
+  <h2>${t("Time for a break!","พักก่อนนะ!","休息一下吧！")}</h2>
+  <p>${t(`You played all your games today. ⚡ comes back tomorrow!`,`วันนี้หนูเล่นครบแล้ว ⚡ จะกลับมาพรุ่งนี้นะ!`,`今天的游戏都玩完了。⚡ 明天会回来哦！`)}</p>
+  <div class="tipbox"><b>${t("Play away from the screen:","เล่นนอกจอกันเถอะ:","离开屏幕玩一玩：")}</b><br>
+   ${t("🔴 Find 3 red things at home","🔴 หาของสีแดง 3 อย่างในบ้าน","🔴 在家里找3个红色的东西")}<br>
+   ${t("📖 Tell a grown-up today's story","📖 เล่านิทานวันนี้ให้ผู้ใหญ่ฟัง","📖 给大人讲讲今天的故事")}<br>
+   ${t("🎨 Draw your favourite animal","🎨 วาดรูปสัตว์ที่ชอบ","🎨 画一画你最喜欢的动物")}</div>
+  <div class="stack"><button class="big" id="bkHome">${t("Home","หน้าแรก")}</button>
+  <button class="big ghost" id="bkMore">🔒 ${t("Grown-ups: 3 more games","ผู้ปกครอง: เพิ่มอีก 3 เกม","家长：再加3个游戏")}</button></div></div>`;
+ $("#bkHome").onclick=home;
+ $("#bkMore").onclick=()=>parentGate(()=>{enDay(P()).bonus+=3;save();updStars();closeModal();home()});
+}
 function home(){
- stopCam();setHome(true);
+ refundQuick();stopCam();setHome(true);
  const tierName={1:["Sprout","ต้นกล้า"],3:["Helper","ผู้ช่วย"],5:["Star","ดาวเด่น"],10:["Gold","ทองคำ"]}[S.supporter];
  view.innerHTML=`<div class="hello"><h1>${t("Let's play!","มาเล่นกัน!")}</h1>
   ${tierName?`<span class="badge">${star(16,"#fff4c2")}${t(tierName[0]+" supporter","ผู้สนับสนุน"+tierName[1],ZH[tierName[0]]+"支持者")}</span>`:""}
@@ -752,6 +793,42 @@ function home(){
  view.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>({memory:memoryGame,color:colorGame,flash:flashGame})[b.dataset.go]());
  $("#supBtn").onclick=()=>parentGate(supportModal);$("#setBtn").onclick=voiceSettings;$("#boardBtn").onclick=()=>board();
  view.scrollTop=0;
+}
+/* ===== GROWN-UPS: daily games, age, and a 7-day report for one child ===== */
+function grownUps(pid){
+ const p=S.players.find(x=>x.id===pid)||P(),d0=today();
+ const days=Array.from({length:7},(_,k)=>{const n=dayNum(d0)-6+k;return new Date(Date.UTC(2026,0,1)+n*864e5).toISOString().slice(0,10)});
+ const wk=d=>{try{return new Intl.DateTimeFormat(S.lang,{weekday:"short",timeZone:"UTC"}).format(new Date(d+"T00:00:00Z"))}catch(e){return d.slice(5)}};
+ const hist=d=>(p.hist||{})[d]||{g:0,mr:0,mw:0,fc:[]};
+ const played=days.filter(d=>dayStars(p,d)>0||hist(d).g>0).length;
+ const found=[...new Set(days.flatMap(d=>Object.keys(p.log[d]||{}).filter(k=>k.startsWith("c:")).map(k=>k.slice(2))))];
+ const decks=[...new Set(days.flatMap(d=>hist(d).fc))];
+ const mr=days.reduce((a,d)=>a+hist(d).mr,0),mw=days.reduce((a,d)=>a+hist(d).mw,0);
+ const miss=(p.miss||[]).slice(0,8).map(m=>{const st=makeStory(m.s),Q=st&&st.qs[m.q];if(!Q)return"";const c=Q.correctIndex;
+  return `<div class="miss">${t(Q.questionEN,Q.questionTH,Q.questionZH)}<br><b>✓ ${t(Q.optionsEN[c],Q.optionsTH[c],Q.optionsZH[c])}</b> <span class="small">· ${t("Story","นิทาน","故事")} #${m.s+1}</span></div>`}).join("");
+ const maxS=Math.max(1,...days.map(d=>dayStars(p,d)));
+ openModal(`<h2>${t("Grown-ups","ผู้ปกครอง","家长")}</h2>
+  ${S.players.length>1?`<div class="pers">${S.players.map(x=>`<button type="button" data-gp="${x.id}" aria-pressed="${x.id===p.id}">${x.av} ${esc(x.name)}</button>`).join("")}</div>`:""}
+  <h3 style="margin:12px 0 4px">⚡ ${t("Games per day (all players)","จำนวนเกมต่อวัน (ทุกคน)","每天的游戏数（所有玩家）")}</h3>
+  <div class="pers">${EN_OPTS.map(v=>`<button type="button" data-en="${v}" aria-pressed="${enMax()===v}">${v||t("No limit","ไม่จำกัด","不限")}</button>`).join("")}</div>
+  <p class="small">${enMax()?t(`${esc(p.name)}: ${enDay(p).n} played today, ${enLeft(p)} left`,`${esc(p.name)}: วันนี้เล่นแล้ว ${enDay(p).n} เกม เหลือ ${enLeft(p)}`,`${esc(p.name)}：今天玩了${enDay(p).n}个，还剩${enLeft(p)}个`):t("No daily limit","ไม่จำกัดจำนวนเกม","没有每日限制")}
+   ${enMax()?` · <button type="button" class="link" id="enPlus">+3 ${t("today","วันนี้","今天")}</button>`:""}</p>
+  <h3 style="margin:12px 0 4px">${t("Age","อายุ","年龄")} · ${esc(p.name)}</h3>
+  <div class="pers">${AGES.map(([v,l])=>`<button type="button" data-ga="${v}" aria-pressed="${ageOf(p)===v}">${l}</button>`).join("")}</div>
+  <p class="small">${t("Younger ages get fewer answer choices and stories read aloud. Stars stay the same.","อายุน้อยจะมีตัวเลือกน้อยลงและมีเสียงอ่านนิทานให้ ดาวที่ได้เท่าเดิม","年龄小的孩子答案选项更少，故事会自动朗读。星星数量不变。")}</p>
+  <h3 style="margin:12px 0 4px">📊 ${t("Last 7 days","7 วันล่าสุด","最近7天")} · ${esc(p.name)}</h3>
+  <p class="small">${t(`Played ${played} of 7 days · Memory: ${mr} right, ${mw} wrong`,`เล่น ${played} จาก 7 วัน · นักจำตัวน้อย: ถูก ${mr} ผิด ${mw}`,`7天中玩了${played}天 · 记忆大师：答对${mr}题，答错${mw}题`)}</p>
+  <table class="rep"><tr><th></th><th>⭐</th><th>${t("Games","เกม","游戏")}</th></tr>
+  ${days.map(d=>`<tr><td>${wk(d)}</td><td style="text-align:left"><span class="bar" style="width:${Math.round(60*dayStars(p,d)/maxS)}px"></span>${fmt(dayStars(p,d))}</td><td>${hist(d).g}</td></tr>`).join("")}</table>
+  <p class="small">🎨 ${t("Colours found","สีที่หาเจอ","找到的颜色")}: ${found.length?found.map(id=>`<span class="sw" title="${id}" style="background:${named(id).hex}"></span>`).join(""):"–"}</p>
+  <p class="small">🃏 ${t("Flashcard decks finished","ชุดการ์ดที่ดูครบ","看完的单词卡")}: ${decks.length?decks.map(k=>t(cats[k][0],cats[k][1])).join(", "):"–"}</p>
+  <h3 style="margin:12px 0 4px">❓ ${t("Questions to practise","คำถามที่ควรทบทวน","需要复习的问题")}</h3>
+  ${miss||`<p class="small">${t("No missed questions. Great!","ยังไม่มีข้อที่ตอบผิด เยี่ยมมาก!","没有答错的问题，真棒！")}</p>`}
+  <div class="row" style="margin-top:12px"><button type="button" class="big ghost" data-close>${t("Done","เสร็จ")}</button></div>`);
+ modal.querySelectorAll("[data-gp]").forEach(b=>b.onclick=()=>grownUps(b.dataset.gp));
+ modal.querySelectorAll("[data-en]").forEach(b=>b.onclick=()=>{S.enMax=+b.dataset.en;save();updStars();grownUps(p.id)});
+ modal.querySelectorAll("[data-ga]").forEach(b=>b.onclick=()=>{p.age=b.dataset.ga;save();grownUps(p.id)});
+ const ep=$("#enPlus");if(ep)ep.onclick=()=>{enDay(p).bonus+=3;save();updStars();grownUps(p.id)};
 }
 /* leaving a screen stops any reading voice (e.g. Home while a story is being read) */
 const hush=()=>{try{synth&&synth.cancel()}catch(e){}};
@@ -829,14 +906,16 @@ function playerForm(p){
  openModal(`<h2>${p?t("Edit player","แก้ไขผู้เล่น"):t("New player","เพิ่มผู้เล่น")}</h2>
   <form id="pf" class="gate"><label for="pname" class="small">${t("Name","ชื่อ")}</label>
   <input id="pname" maxlength="12" autocomplete="off" value="${p?esc(p.name):""}" style="font-size:22px">
+  <p class="small">${t("Age","อายุ","年龄")}</p><div class="pers" id="ageSeg">${AGES.map(([v,l])=>`<button type="button" data-age="${v}" aria-pressed="${(p?ageOf(p):"5")===v}">${l}</button>`).join("")}</div>
   <p class="small">${t("Pick an animal","เลือกสัตว์")}</p><div class="avs">${AV.map(a=>`<button type="button" class="avb" data-a="${a}" aria-pressed="${a===av}">${a}</button>`).join("")}</div>
   <p class="msg" id="pmsg"></p>
   <div class="row"><button type="button" class="big ghost" data-close>${t("Back","กลับ")}</button><button class="big teal">${t("Save","บันทึก")}</button></div></form>`);
+ let age=p?ageOf(p):"5";modal.querySelectorAll("[data-age]").forEach(b=>b.onclick=()=>{age=b.dataset.age;modal.querySelectorAll("[data-age]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
  modal.querySelectorAll(".avb").forEach(b=>b.onclick=()=>{av=b.dataset.a;modal.querySelectorAll(".avb").forEach(x=>x.setAttribute("aria-pressed",x===b))});
  $("#pf").addEventListener("submit",e=>{e.preventDefault();const name=$("#pname").value.trim().slice(0,12);
   if(!name){$("#pmsg").innerHTML=t("Type a name first","พิมพ์ชื่อก่อนนะ");return}
-  if(p){p.name=name;p.av=av;if(p.cloud&&session)cloud().then(c=>c.from("kids").update({avatar:AV.indexOf(av)}).eq("id",p.cloud)).catch(()=>{})}else{if(S.players.length>=8){$("#pmsg").innerHTML=t("Up to 8 players","ได้สูงสุด 8 คน");return}
-   const np={id:"p"+Date.now(),name,av,log:{},finds:[]};S.players.push(np);S.cur=np.id}
+  if(p){p.name=name;p.av=av;p.age=age;if(p.cloud&&session)cloud().then(c=>c.from("kids").update({avatar:AV.indexOf(av)}).eq("id",p.cloud)).catch(()=>{})}else{if(S.players.length>=8){$("#pmsg").innerHTML=t("Up to 8 players","ได้สูงสุด 8 คน");return}
+   const np={id:"p"+Date.now(),name,av,age,log:{},finds:[]};S.players.push(np);S.cur=np.id}
   save();updStars();closeModal();board("device")});
 }
 function manage(){
@@ -864,6 +943,8 @@ function summary(game,score,total,replay,o={}){
   <div class="lmeter" style="margin:14px 0 16px"><i style="width:${Math.round(100*score/total)}%"></i></div>
   ${o.noStars?`<p style="font-weight:800">${t(`You have learned ${score} of ${total} words here!`,`หนูเรียนคำศัพท์ไปแล้ว ${score} จาก ${total} คำ!`,`你在这里学会了${score}个词（共${total}个）！`)}</p>`:`<p style="font-weight:800">${o.practice?t("Practice round: no stars. Great reading!","รอบฝึก: ไม่มีดาว แต่อ่านเก่งมาก!"):earned?t(`+${fmt(earned)} stars for ${P().name}!`,`${P().name} ได้ดาว ${fmt(earned)} ดวง!`,`${P().name}得到${fmt(earned)}颗星星！`):t("No new stars: you already got these today. New ones tomorrow!","ไม่มีดาวใหม่ เพราะวันนี้ได้ไปแล้ว พรุ่งนี้มีชุดใหม่นะ!")}</p>
   <p class="small">${t(`Today ${fmt(dayStars(P(),today()))} / ${DAY_MAX} · This season ⭐ ${fmt(starsOf(P()))}`,`วันนี้ ${fmt(dayStars(P(),today()))} / ${DAY_MAX} · ฤดูกาลนี้ ⭐ ${fmt(starsOf(P()))}`,`今天 ${fmt(dayStars(P(),today()))} / ${DAY_MAX} · 本季 ⭐ ${fmt(starsOf(P()))}`)}</p>`}
+  ${o.tip?(()=>{const Q=o.tip.qs[0];return `<div class="tipbox">💬 <b>${t("Talk together! Grown-ups, ask:","ชวนคุยกัน! ผู้ปกครองลองถามว่า:","一起聊聊！家长可以问：")}</b><br>
+   ${t(Q.questionEN,Q.questionTH,Q.questionZH)}<br><span class="small">${t("Answer","คำตอบ","答案")}: ${t(Q.optionsEN[Q.correctIndex],Q.optionsTH[Q.correctIndex],Q.optionsZH[Q.correctIndex])}</span></div>`})():""}
   ${finds&&finds.length?`<p class="small">${t("Your finds","สิ่งที่หนูเจอ")}</p><div class="finds">${finds.map(f=>`<img alt="" src="${f.img}" style="border-color:${named(f.id).hex}">`).join("")}</div><br>`:""}
   <div class="stack"><button class="big" id="again">${t("Play again","เล่นอีกครั้ง")}</button>${game==="memory"?`<button class="big berry" id="practice">📚 ${t("More stories (practice)","อ่านนิทานเพิ่ม (ฝึก)")}</button>`:""}<button class="big teal" id="toBoard">🏆 ${t("Leaderboard","กระดานดาว")}</button><button class="big ghost" id="toHome">${t("Home","หน้าแรก")}</button></div></div>
   <details class="parent" id="pc"><summary>${t("Parent corner","มุมผู้ปกครอง")}</summary><div id="pcBody"></div></details>`;
@@ -888,6 +969,7 @@ function fillParent(names,score,total){
    Daily: the same 5 stories for everyone (Thailand date), 2 questions each, 0.5 star per right answer.
    Practice: random stories, no stars. */
 function memoryGame(practice){
+ if(!spend())return;
  setHome(false);
  const d=today(),ids=practice?shuffle([...Array(TOTAL_STORIES()).keys()]).slice(0,5):dailyStories(d);
  const set=ids.map(id=>({id,...makeStory(id)}));
@@ -898,17 +980,23 @@ function memoryGame(practice){
   view.innerHTML=`${bar()}<div class="card">${head()}<div class="story">${t(L.storyEN,L.storyTH,L.storyZH)}</div><div class="mini">${speakBtn("say")}</div></div>
    <p class="note" style="text-align:center">${t("Read carefully. The story will hide, then 2 questions! No peeking!","อ่านให้ดีนะ นิทานจะถูกซ่อน แล้วมีคำถาม 2 ข้อ ดูซ้ำไม่ได้นะ!")}</p>
    <button class="big" id="ready" style="margin-top:10px">${t("I'm ready!","พร้อมแล้ว!")}</button>`;
-  $("#say").onclick=()=>speak(L.storyEN,L.storyTH,L.storyZH);$("#ready").onclick=()=>{hush();sfx("hide");question()}}
+  $("#say").onclick=()=>speak(L.storyEN,L.storyTH,L.storyZH);$("#ready").onclick=()=>{hush();sfx("hide");question()}
+  if(ageOf()!=="7")later(()=>speak(L.storyEN,L.storyTH,L.storyZH),400)} // ages 3–6: the story is read aloud
  function question(){const L=set[i],Q=L.qs[qi];let done=false;const item=`m:${L.id}:${qi}`;
+  /* fewer answer choices for younger children: 3–4 → 2, 5–6 → 3, 7–8 → 4 (same stars for everyone) */
+  const nOpt={"3":2,"5":3,"7":4}[ageOf()];const wrongK=[...Q.optionsEN.keys()].filter(k=>k!==Q.correctIndex).slice(0,nOpt-1);
+  const shown=[...Q.optionsEN.keys()].filter(k=>k===Q.correctIndex||wrongK.includes(k));
   view.innerHTML=`${bar()}<div class="card">${head()}<p class="small" style="margin:0">${t(`Question ${qi+1} of 2`,`คำถามที่ ${qi+1} จาก 2`,`第${qi+1}题（共2题）`)}${!practice&&!earnedToday(item)?` · <b style="color:var(--tang)">+0.5 ⭐</b>`:""}</p>
    <div class="q">${t(Q.questionEN,Q.questionTH,Q.questionZH)}</div>
    <div class="mini">${speakBtn("sayQ")}</div></div>
-   <div class="grid2">${Q.optionsEN.map((o,k)=>`<button class="ans" data-k="${k}">${t(o,Q.optionsTH[k],Q.optionsZH[k])}</button>`).join("")}</div>`;
+   <div class="grid2">${shown.map(k=>`<button class="ans" data-k="${k}">${t(Q.optionsEN[k],Q.optionsTH[k],Q.optionsZH[k])}</button>`).join("")}</div>`;
+  if(ageOf()==="3")later(()=>speak(Q.questionEN,Q.questionTH,Q.questionZH),300);
   $("#sayQ").onclick=()=>speak(Q.questionEN,Q.questionTH,Q.questionZH);
   view.querySelectorAll(".ans").forEach(b=>b.onclick=()=>{if(done)return;done=true;const k=+b.dataset.k,ok=k===Q.correctIndex;
    b.classList.add(ok?"right":"wrong");sfx(ok?"correct":"wrong");if(!ok)view.querySelector(`[data-k="${Q.correctIndex}"]`).classList.add("right");
    res[i*2+qi]=ok;if(ok){score++;if(!practice)earned+=award(item)}
-   later(()=>{qi++;if(qi<2)return question();qi=0;i++;i<set.length?story():summary("memory",score,10,()=>memoryGame(practice),{earned,practice})},ok?1100:1900)});
+   {const p=P(),h=H(p);ok?h.mr++:h.mw++;if(!ok)p.miss=[{d:today(),s:L.id,q:qi},...(p.miss||[])].slice(0,20);save()}
+   later(()=>{qi++;if(qi<2)return question();qi=0;i++;i<set.length?story():summary("memory",score,10,()=>memoryGame(practice),{earned,practice,tip:set[Math.floor(Math.random()*set.length)]})},ok?1100:1900)});
  }
  story();
 }
@@ -950,6 +1038,7 @@ function thumbFrom(src,sx,sy,sw){const c=document.createElement("canvas");c.widt
 function keepFind(id,img){if(!img)return;const p=P();p.finds=[{id,img},...(p.finds||[])].slice(0,12);save()}
 
 function colorGame(){
+ if(!spend())return;
  setHome(false);stopCam();const myRun=run;
  /* today's 10 colours: the same for everyone */
  const rounds=dailyColors(today());let r=0,score=0,found=[],newNow=0;
@@ -1076,6 +1165,7 @@ const SHAPES={circle:'<circle cx="50" cy="50" r="38"/>',square:'<rect x="14" y="
  oval:'<ellipse cx="50" cy="50" rx="44" ry="30"/>',star:'<polygon points="50,6 62,38 96,38 68,58 79,92 50,72 21,92 32,58 4,38 38,38"/>',
  heart:'<path d="M50 88C18 64 6 46 19 28c11-15 28-9 31 5 3-14 20-20 31-5 13 18 1 36-31 60z"/>',diamond:'<polygon points="50,6 88,50 50,94 12,50"/>'};
 function flashGame(){
+ if(!spend())return;
  setHome(false);let cat=S.fcat||"all",deck;
  if(!cats[cat])cat="all";
  /* up to 10: one row of 5 per line; 11-20: ten-frames (a full row of 10, then the rest in a second colour) */
@@ -1089,7 +1179,7 @@ function flashGame(){
  const back=c=>c.letter?`<div class="cat">${c.letter} ${t("is for","คือ")}</div><div class="word">${t(c.wordEN,c.wordTH,c.wordZH)}</div><div class="py">${esc(c.py)}</div>${c.end?`<div class="hint">${t("fo-X ends with X","fox ลงท้ายด้วย X")}</div>`:""}`
   :`<div class="cat">${t(cats[c.cat][0],cats[c.cat][1])}</div><div class="word">${t(c.wordEN,c.wordTH,c.wordZH)}</div><div class="py">${esc(c.py)}</div>`;
  const say=c=>c.letter?speak(`${c.letter}. ${c.letter} is for ${c.wordEN}.`,c.wordTH,`${c.letter}，${c.wordZH}`):speak(c.wordEN,c.wordTH,c.wordZH);
- const inCat=k=>k==="all"?flashcards:flashcards.filter(c=>c.cat===k);
+ const inCat=k=>flashcards.filter(c=>(k==="all"||c.cat===k)&&!(ageOf()==="3"&&c.n>10));
  function render(){deck=inCat(cat);
   view.innerHTML=`<div class="mini cats" style="margin:0 0 10px">${Object.entries(cats).map(([k,v])=>`<button class="chip" data-cat="${k}" aria-pressed="${k===cat}">${t(v[0],v[1])}</button>`).join("")}</div>
    <div class="deck" id="deck" tabindex="0" aria-label="Flashcards">${deck.map((c,k)=>`<div class="fc" data-i="${k}"><button aria-label="Flip card ${k+1}">
@@ -1118,15 +1208,15 @@ function flashGame(){
   upd();
  }
  /* end of a deck: a celebration, no score */
- function finish(){confetti();sfx("fanfare");
+ function finish(){confetti();sfx("fanfare");{const h=H();if(!h.fc.includes(cat))h.fc.push(cat);save()}
   const keys=Object.keys(cats),nextCat=keys[(keys.indexOf(cat)+1)%keys.length]||"all";
   openModal(`<div style="text-align:center"><div style="font-size:64px">🎉</div><h2>${t("Well done!","เก่งมาก!")}</h2>
    <p>${t(`You looked at every ${cats[cat][0].toLowerCase()} card!`,`หนูดูการ์ด${cats[cat][1]}ครบทุกใบแล้ว!`,`你看完了所有“${ZH[cats[cat][0]]}”卡片！`)}</p>
    <div class="stack"><button class="big" id="fAgain">${t("Again","อีกครั้ง")}</button>
    <button class="big teal" id="fNext">${t(`Next: ${cats[nextCat][0]}`,`ต่อไป: ${cats[nextCat][1]}`,`下一个：${ZH[cats[nextCat][0]]}`)}</button>
    <button class="big ghost" id="fHome">${t("Home","หน้าแรก")}</button></div></div>`);
-  $("#fAgain").onclick=()=>{closeModal();render()};
-  $("#fNext").onclick=()=>{closeModal();cat=nextCat;S.fcat=cat;save();render()};
+  $("#fAgain").onclick=()=>{closeModal();if(spend())render()};
+  $("#fNext").onclick=()=>{closeModal();cat=nextCat;S.fcat=cat;save();if(spend())render()};
   $("#fHome").onclick=()=>{closeModal();home()}}
  render();
 }
