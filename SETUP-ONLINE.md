@@ -1,3 +1,5 @@
+> **Not used now.** The online leaderboard was removed from the app (it is device-only). This file is kept in case it comes back.
+
 # Kid Lane: switching on the online leaderboard (Supabase + Google)
 
 The app works fully without this. These steps turn on the World / Country / Province boards.

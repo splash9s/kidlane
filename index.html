@@ -145,12 +145,7 @@ button.stars{border:0;cursor:pointer;font:900 17px Nunito,sans-serif;min-height:
 .block{margin-top:6px;border-radius:16px 16px 6px 6px;color:#fff;font-weight:900;font-size:30px;display:grid;place-items:center}
 .p1 .block{height:110px;background:var(--tang)}.p2 .block{height:80px;background:var(--teal)}.p3 .block{height:58px;background:var(--berry)}
 
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.tabs .chip{padding:0 4px;font-size:14px}
-.acct{margin-bottom:14px;display:grid;gap:12px}.acct .link{justify-self:center}
-.gbtn{gap:12px;font-size:18px}
 .sel{width:100%;height:52px;border-radius:16px;border:3px solid var(--line);background:var(--card);color:var(--ink);font:800 17px Nunito,Prompt,sans-serif;padding:0 12px;margin:6px 0 14px}
-.nickbox{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border-radius:20px;padding:12px 16px;margin:12px 0;font-size:20px}
-.nickbox b{flex:1}
 [hidden]{display:none!important}
 .today{display:inline-block;margin-top:8px;background:rgba(255,255,255,.25);border-radius:999px;padding:2px 10px;font-weight:900;font-size:14px}
 
@@ -546,7 +541,8 @@ if(!S.players){S.players=[{id:"p1",name:"Player 1",av:"🐯",finds:S.finds||[]}]
  delete S.stars;delete S.learned;delete S.finds;delete S.best}
 {const keep=[seasonOf(today()),prevSeason(seasonOf(today()))];
  S.players.forEach(p=>{delete p.learned;
-  delete p.done;delete p.stars;p.log=p.log||{};for(const d in p.log)if(!keep.includes(seasonOf(d)))delete p.log[d]})}
+  delete p.done;delete p.stars;delete p.cloud;delete p.nick;delete p.country;delete p.province;p.log=p.log||{};for(const d in p.log)if(!keep.includes(seasonOf(d)))delete p.log[d]})}
+for(const k of ["wantOnline","backTo","btab","bc","bp"])delete S[k];
 save();
 const P=()=>S.players.find(p=>p.id===S.cur)||S.players[0];
 /* ===== ENERGY ⚡: how many games a child can start each day (Thailand date).
@@ -582,78 +578,7 @@ function award(item){const p=P(),d=today();p.log[d]=p.log[d]||{};if(p.log[d][ite
  const sc=$("#who");sc.classList.remove("bump");void sc.offsetWidth;sc.classList.add("bump");
  const tt=document.createElement("div");tt.className="toast";tt.innerHTML=star(22)+` +${fmt(got)} <span class="small" style="color:inherit">${t("star!","ดาว!")}</span>`;
  $("#app").appendChild(tt);setTimeout(()=>tt.remove(),1600);setTimeout(()=>sfx("star"),280);
- queuePush(p);return got}
-
-/* ===== ONLINE LEADERBOARD (Supabase) =====
-   Fill in these two values to switch it on. The anon key is meant to be public;
-   the database rules in supabase/setup.sql decide what it may do. */
-const SUPABASE_URL="https://gtnlmyajdknrramtokqx.supabase.co";       // e.g. "https://abcdefgh.supabase.co"
-const SUPABASE_ANON_KEY="sb_publishable_lVchwjWWqMmxYLxfwJzusA_FXS8GU4w";  // public key (publishable / anon). Never the secret or service_role key
-const ADJ=[["Happy","ร่าเริง"],["Brave","กล้าหาญ"],["Clever","ฉลาด"],["Speedy","ว่องไว"],["Sunny","สดใส"],["Kind","ใจดี"],["Lucky","โชคดี"],["Super","สุดเจ๋ง"],["Jolly","สนุกสนาน"],["Shiny","เปล่งประกาย"],["Little","ตัวน้อย"],["Mighty","ทรงพลัง"]];
-const ANIMAL=[["Tiger","เสือ"],["Panda","แพนด้า"],["Bunny","กระต่าย"],["Fox","จิ้งจอก"],["Frog","กบ"],["Koala","โคอาล่า"],["Lion","สิงโต"],["Monkey","ลิง"],["Penguin","เพนกวิน"],["Unicorn","ยูนิคอร์น"]];
-const COUNTRIES=["TH","LA","KH","MM","MY","VN","SG","ID","PH","CN","JP","KR","IN","AU","GB","US","ZZ"];
-const PROVINCES=[["Bangkok","กรุงเทพมหานคร"],["Amnat Charoen","อำนาจเจริญ"],["Ang Thong","อ่างทอง"],["Bueng Kan","บึงกาฬ"],["Buriram","บุรีรัมย์"],["Chachoengsao","ฉะเชิงเทรา"],["Chai Nat","ชัยนาท"],["Chaiyaphum","ชัยภูมิ"],["Chanthaburi","จันทบุรี"],["Chiang Mai","เชียงใหม่"],["Chiang Rai","เชียงราย"],["Chonburi","ชลบุรี"],["Chumphon","ชุมพร"],["Kalasin","กาฬสินธุ์"],["Kamphaeng Phet","กำแพงเพชร"],["Kanchanaburi","กาญจนบุรี"],["Khon Kaen","ขอนแก่น"],["Krabi","กระบี่"],["Lampang","ลำปาง"],["Lamphun","ลำพูน"],["Loei","เลย"],["Lopburi","ลพบุรี"],["Mae Hong Son","แม่ฮ่องสอน"],["Maha Sarakham","มหาสารคาม"],["Mukdahan","มุกดาหาร"],["Nakhon Nayok","นครนายก"],["Nakhon Pathom","นครปฐม"],["Nakhon Phanom","นครพนม"],["Nakhon Ratchasima","นครราชสีมา"],["Nakhon Sawan","นครสวรรค์"],["Nakhon Si Thammarat","นครศรีธรรมราช"],["Nan","น่าน"],["Narathiwat","นราธิวาส"],["Nong Bua Lamphu","หนองบัวลำภู"],["Nong Khai","หนองคาย"],["Nonthaburi","นนทบุรี"],["Pathum Thani","ปทุมธานี"],["Pattani","ปัตตานี"],["Phang Nga","พังงา"],["Phatthalung","พัทลุง"],["Phayao","พะเยา"],["Phetchabun","เพชรบูรณ์"],["Phetchaburi","เพชรบุรี"],["Phichit","พิจิตร"],["Phitsanulok","พิษณุโลก"],["Phra Nakhon Si Ayutthaya","พระนครศรีอยุธยา"],["Phrae","แพร่"],["Phuket","ภูเก็ต"],["Prachinburi","ปราจีนบุรี"],["Prachuap Khiri Khan","ประจวบคีรีขันธ์"],["Ranong","ระนอง"],["Ratchaburi","ราชบุรี"],["Rayong","ระยอง"],["Roi Et","ร้อยเอ็ด"],["Sa Kaeo","สระแก้ว"],["Sakon Nakhon","สกลนคร"],["Samut Prakan","สมุทรปราการ"],["Samut Sakhon","สมุทรสาคร"],["Samut Songkhram","สมุทรสงคราม"],["Saraburi","สระบุรี"],["Satun","สตูล"],["Sing Buri","สิงห์บุรี"],["Sisaket","ศรีสะเกษ"],["Songkhla","สงขลา"],["Sukhothai","สุโขทัย"],["Suphan Buri","สุพรรณบุรี"],["Surat Thani","สุราษฎร์ธานี"],["Surin","สุรินทร์"],["Tak","ตาก"],["Trang","ตรัง"],["Trat","ตราด"],["Ubon Ratchathani","อุบลราชธานี"],["Udon Thani","อุดรธานี"],["Uthai Thani","อุทัยธานี"],["Uttaradit","อุตรดิตถ์"],["Yala","ยะลา"],["Yasothon","ยโสธร"]];
-const nick=(code,av)=>{const [a,n]=String(code||"0-0").split("-"),A=ADJ[+a]||ADJ[0],B=ANIMAL[+av]||ANIMAL[0];return t(`${A[0]} ${B[0]} ${n}`,`${B[1]}${A[1]} ${n}`,`${A[2]}${B[2]} ${n}`)};
-const newNick=()=>`${Math.random()*ADJ.length|0}-${1+Math.random()*99|0}`;
-const provTxt=en=>{const p=PROVINCES.find(x=>x[0]===en);return p?(S.lang==="th"?p[1]:p[0]):""};
-const ctryTxt=c=>{if(c==="ZZ")return L3("Other","อื่น ๆ","其他");try{return new Intl.DisplayNames([S.lang],{type:"region"}).of(c)}catch(e){return c}};
-const placeTxt=(c,pv)=>esc(c==="TH"&&pv?provTxt(pv):ctryTxt(c));
-const onlineOn=()=>!!(SUPABASE_URL&&SUPABASE_ANON_KEY);
-let sb=null,session=null;
-function loadLib(){return window.supabase?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement("script");
- sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js";sc.onload=ok;sc.onerror=()=>no(new Error("lib"));document.head.appendChild(sc)})}
-async function cloud(){
- if(!onlineOn())throw new Error("off");
- if(!sb){await loadLib();sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,detectSessionInUrl:true}});
-  const r=await sb.auth.getSession();session=r.data.session;
-  sb.auth.onAuthStateChange((_e,s)=>{session=s})}
- return sb}
-async function signIn(){S.wantOnline=1;S.backTo="global";save();const c=await cloud();
- const {error}=await c.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)throw error}
-async function signOut(){try{const c=await cloud();await c.auth.signOut()}catch(e){}session=null;S.wantOnline=0;save()}
-let pushT=0;
-function queuePush(p){if(!session||!p.cloud)return;clearTimeout(pushT);pushT=setTimeout(()=>pushStars(p),600)}
-async function pushStars(p){if(!session||!p.cloud)return;
- const n=dayNum(today()),rows=[];
- for(const d in p.log)if(n-dayNum(d)<=2)for(const item in p.log[d])rows.push({kid_id:p.cloud,day:d,item});
- if(!rows.length)return;
- try{await sb.from("kid_points").upsert(rows,{onConflict:"kid_id,day,item",ignoreDuplicates:true})}catch(e){}}
-async function syncAll(){if(!session)return;
- try{const {data,error}=await sb.from("kids").select("id,nickname,avatar,country,province");if(error)return;
-  const mine=new Map((data||[]).map(k=>[k.id,k]));
-  S.players.forEach(p=>{if(p.cloud&&!mine.has(p.cloud)){delete p.cloud}else if(p.cloud){const k=mine.get(p.cloud);p.nick=k.nickname;p.country=k.country;p.province=k.province}});
-  save();for(const p of S.players)await pushStars(p)}catch(e){}}
-async function fetchBoard(scope,country,province){const c=await cloud();
- const per=S.bper||"season";
- const {data,error}=await c.rpc("leaderboard",{p_country:scope==="global"?null:country,p_province:scope==="province"?province:null,p_season:seasonOf(today()),p_days:per==="season"?null:+per,p_limit:50});
- if(error)throw error;return data||[]}
-function onlineForm(p){
- let code=p.nick||newNick(),country=p.country||(/TH/i.test(navigator.language)?"TH":"TH"),prov=p.province||"Bangkok";
- const draw=()=>{openModal(`<h2>${t("Online board","กระดานออนไลน์")}</h2>
-  <p class="small">${t(`How ${p.name} will appear to everyone. Real names are never shown.`,`ชื่อที่ทุกคนจะเห็นสำหรับ ${p.name} (ไม่แสดงชื่อจริง)`,`大家会看到${p.name}的这个名字，不会显示真名。`)}</p>
-  <div class="nickbox"><span style="font-size:40px">${p.av}</span><b id="nk">${nick(code,AV.indexOf(p.av))}</b><button type="button" class="chip" id="roll">🎲 ${t("New name","สุ่มชื่อใหม่")}</button></div>
-  <form id="of" class="gate"><label class="small" for="oc">${t("Country","ประเทศ")}</label>
-  <select id="oc" class="sel">${COUNTRIES.map(c=>`<option value="${c}"${c===country?" selected":""}>${esc(ctryTxt(c))}</option>`).join("")}</select>
-  <div id="pvw"${country==="TH"?"":" hidden"}><label class="small" for="op">${t("Province","จังหวัด")}</label>
-  <select id="op" class="sel">${PROVINCES.map(([en])=>`<option value="${esc(en)}"${en===prov?" selected":""}>${esc(provTxt(en))}</option>`).join("")}</select></div>
-  <p class="msg" id="omsg"></p>
-  <div class="row"><button type="button" class="big ghost" data-close>${t("Back","กลับ")}</button><button class="big teal">${t("Save","บันทึก")}</button></div></form>`);
-  $("#roll").onclick=()=>{code=newNick();$("#nk").innerHTML=nick(code,AV.indexOf(p.av))};
-  $("#oc").onchange=e=>{country=e.target.value;$("#pvw").hidden=country!=="TH"};
-  $("#op").onchange=e=>{prov=e.target.value};
-  $("#of").addEventListener("submit",async e=>{e.preventDefault();$("#omsg").innerHTML=t("Saving…","กำลังบันทึก…");
-   const row={nickname:code,avatar:AV.indexOf(p.av),country,province:country==="TH"?prov:null};
-   try{const c=await cloud();let r;
-    if(p.cloud)r=await c.from("kids").update(row).eq("id",p.cloud);
-    else{r=await c.from("kids").insert(row).select("id").single();if(!r.error)p.cloud=r.data.id}
-    if(r.error)throw r.error;
-    Object.assign(p,{nick:code,country,province:row.province});save();await pushStars(p);closeModal();board("global")}
-   catch(err){$("#omsg").innerHTML=t("Couldn't save. Check the internet and try again.","บันทึกไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่")}})};
- draw();
-}
-async function deleteOnline(){
- try{const c=await cloud();await c.from("kids").delete().eq("parent_id",session.user.id)}catch(e){}
- S.players.forEach(p=>{delete p.cloud;delete p.nick});save();await signOut();closeModal();board("device")}
+ return got}
 
 /* ===== SOUND EFFECTS: made with Web Audio, no sound files, works offline ===== */
 const sfx=(()=>{let ac=null;
@@ -850,26 +775,23 @@ const hush=()=>{try{synth&&synth.cancel()}catch(e){}};
 document.addEventListener("visibilitychange",()=>{if(document.hidden)hush()});
 function setHome(isHome){run++;hush();$("#homeBtn").hidden=isHome;document.body.classList.toggle("ingame",!isHome)}
 
-/* ===== STAR LEADERBOARD: this device + Global / Country / Province (online) ===== */
+/* ===== STAR LEADERBOARD: players on this device only (nothing is sent online) ===== */
 const PERIODS=[["3","3 days","3 วัน"],["7","7 days","7 วัน"],["30","1 month","1 เดือน"],["season","Season","ฤดูกาล"]];
 const numToDate=n=>new Date(Date.UTC(2026,0,1)+n*864e5).toISOString().slice(0,10);
 /* [from,to] day numbers for a period; "season" = start of this season to today */
 const periodRange=per=>{const n=dayNum(today());if(per==="season"){const d=today(),q=Math.floor((+d.slice(5,7)-1)/3);return[dayNum(`${d.slice(0,4)}-${String(q*3+1).padStart(2,"0")}-01`),n]}return[n-(+per)+1,n]};
 const starsIn=(p,per)=>{const[a,b]=periodRange(per);return Object.keys(p.log).filter(d=>{const x=dayNum(d);return x>=a&&x<=b}).reduce((s,d)=>s+dayStars(p,d),0)};
 const daysIn=(p,per)=>{const[a,b]=periodRange(per);return Object.keys(p.log).filter(d=>{const x=dayNum(d);return x>=a&&x<=b&&dayStars(p,d)>0}).length};
-const TABS=[["device","This device","เครื่องนี้"],["global","World","ทั่วโลก"],["country","Country","ประเทศ"],["province","Province","จังหวัด"]];
 function board(tab){
  stopCam();setHome(false);
- tab=tab||S.btab||"device";S.btab=tab;const per=S.bper||"season";save();
+ const per=S.bper||"season";
  view.innerHTML=`<h1>${t("Star Leaderboard","กระดานดาว")}</h1>
   <div class="season"><b>${seasonName(seasonOf(today()))}</b><span>${t(`Ends in ${dayNum(seasonEnd(today()))-dayNum(today())} days`,`เหลืออีก ${dayNum(seasonEnd(today()))-dayNum(today())} วัน`,`还剩${dayNum(seasonEnd(today()))-dayNum(today())}天`)}</span></div>
   <p class="small" style="margin:8px 0 12px">${t("Play every day to collect stars! Up to 10 a day: Memory Master 0.5 per right answer, Color Hunter 0.5 per colour. Stars reset every 3 months.","เล่นทุกวันเพื่อสะสมดาว! ได้สูงสุดวันละ 10 ดวง: นักจำตัวน้อยตอบถูกข้อละ 0.5 ดวง นักล่าสีสีละ 0.5 ดวง ดาวจะเริ่มใหม่ทุก 3 เดือน")}</p>
-  <div class="mini cats tabs" style="margin:0 0 8px">${TABS.map(([k,en,th])=>`<button class="chip" data-tab="${k}" aria-pressed="${k===tab}">${t(en,th)}</button>`).join("")}</div>
   <div class="pers" role="group" aria-label="Period">${PERIODS.map(([k,en,th])=>`<button data-per="${k}" aria-pressed="${k===per}">${t(en,th)}</button>`).join("")}</div>
   <div id="bbody"></div>`;
- view.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>board(b.dataset.tab));
- view.querySelectorAll("[data-per]").forEach(b=>b.onclick=()=>{S.bper=b.dataset.per;save();board(tab)});
- tab==="device"?boardLocal():boardOnline(tab);
+ view.querySelectorAll("[data-per]").forEach(b=>b.onclick=()=>{S.bper=b.dataset.per;save();board()});
+ boardLocal();
  view.scrollTop=0;
 }
 function podiumHTML(rows){return `<div class="podium">${[rows[1],rows[0],rows[2]].map((r,i)=>r?`<div class="pod p${[2,1,3][i]}"><div class="pav">${r.av}</div><div class="pname">${r.name}</div><div class="pstars">${star(18)} ${r.stars}</div><div class="block">${r.rank||[2,1,3][i]}</div></div>`:`<div class="pod"></div>`).join("")}</div>`}
@@ -885,37 +807,10 @@ function boardLocal(){
   <p class="note" style="text-align:center">${t("Tap a name to play as that player.","แตะชื่อเพื่อเล่นเป็นคนนั้น")}</p>
   <div class="stack" style="margin-top:12px"><button class="big" id="addP">＋ ${t("New player","เพิ่มผู้เล่น")}</button>
   <button class="link" id="manage">${t("Edit or remove players (grown-ups)","แก้ไขหรือลบผู้เล่น (ผู้ปกครอง)")}</button></div>`;
- view.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{S.cur=b.dataset.p;save();updStars();board("device")});
+ view.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{S.cur=b.dataset.p;save();updStars();board()});
  $("#addP").onclick=()=>playerForm();
  $("#manage").onclick=()=>parentGate(manage);
 }
-async function boardOnline(tab){
- const me=P(),body=$("#bbody");
- if(!onlineOn()){body.innerHTML=`<div class="card camerr"><div style="font-size:44px">🌏</div><h2>${t("Online board is coming soon","กระดานออนไลน์กำลังจะมา")}</h2><p>${t("The app owner hasn't connected the online database yet.","ผู้พัฒนายังไม่ได้เชื่อมต่อฐานข้อมูลออนไลน์")}</p></div>`;return}
- let country=S.bc||me.country||"TH",prov=S.bp||me.province||"Bangkok";
- const acct=!session?`<div class="card acct"><p style="margin:0">${t("Want your stars on the world board? A grown-up can sign in. It's optional.","อยากให้ดาวขึ้นกระดานโลกไหม? ให้ผู้ปกครองเข้าสู่ระบบ (ไม่บังคับ)")}</p>
-   <button class="big ghost gbtn" id="gsign"><svg width="22" height="22" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6C12.3 13.4 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17.5z"/><path fill="#FBBC05" d="M10.4 28.8c-.5-1.4-.8-3-.8-4.8s.3-3.3.8-4.8l-7.8-6C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.4 0-11.7-3.9-13.6-9.4l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>${t("Sign in with Google","เข้าสู่ระบบด้วย Google")}</button></div>`
-  :`<div class="card acct"><div class="row" style="align-items:center"><span style="font-size:34px;flex:0 0 auto">${me.av}</span><div style="flex:1">${me.cloud?`<b>${nick(me.nick,AV.indexOf(me.av))}</b><div class="small">${placeTxt(me.country,me.province)}</div>`:`<b>${esc(me.name)}</b><div class="small">${t("Not on the online board yet","ยังไม่อยู่บนกระดานออนไลน์")}</div>`}</div></div>
-   <div class="row" style="margin-top:12px"><button class="big teal" id="goOn">${me.cloud?t("Edit","แก้ไข"):t("Join online board","เข้าร่วมกระดานออนไลน์")}</button></div>
-   <button class="link" id="gout">${t("Sign out","ออกจากระบบ")}</button></div>`;
- const pick=tab==="country"?`<select id="bsel" class="sel">${COUNTRIES.filter(c=>c!=="ZZ").map(c=>`<option value="${c}"${c===country?" selected":""}>${esc(ctryTxt(c))}</option>`).join("")}</select>`
-  :tab==="province"?`<select id="bsel" class="sel">${PROVINCES.map(([en])=>`<option value="${esc(en)}"${en===prov?" selected":""}>${esc(provTxt(en))}</option>`).join("")}</select>`:"";
- body.innerHTML=`${acct}${pick}<div id="olist"><p class="msg">${t("Loading…","กำลังโหลด…")}</p></div>`;
- const gs=$("#gsign");if(gs)gs.onclick=()=>parentGate(()=>signIn().catch(()=>{$("#olist").innerHTML=offlineMsg()}));
- const go=$("#goOn");if(go)go.onclick=()=>parentGate(()=>onlineForm(me));
- const gx=$("#gout");if(gx)gx.onclick=async()=>{await signOut();board(tab)};
- const sel=$("#bsel");if(sel)sel.onchange=e=>{if(tab==="country")S.bc=e.target.value;else S.bp=e.target.value;save();boardOnline(tab)};
- try{const rows=await fetchBoard(tab,country,prov);if(S.btab!==tab||!$("#olist"))return;
-  const mine=new Set(S.players.map(p=>p.cloud).filter(Boolean));
-  if(!rows.length){$("#olist").innerHTML=`<p class="msg">${t("No stars here yet. Be the first!","ยังไม่มีใครเลย มาเป็นคนแรกกัน!")}</p>`;return}
-  const R=rows.map(r=>({...r,stars:fmt(+r.stars),av:AV[r.avatar]||"⭐",name:nick(r.nickname,r.avatar)}));
-  $("#olist").innerHTML=podiumHTML(R)+`<div class="ranks">${R.map(r=>`<div class="rank${mine.has(r.kid_id)?" me":""}">
-   <span class="rn">${+r.rank}</span><span class="rav">${r.av}</span>
-   <span class="rmain"><b>${r.name}</b><span class="small">${placeTxt(r.country,r.province)}</span></span>
-   <span class="rs">${star(18)} ${fmt(+r.stars)}</span></div>`).join("")}</div>`}
- catch(e){if($("#olist"))$("#olist").innerHTML=offlineMsg()}
-}
-const offlineMsg=()=>`<p class="msg">${t("Can't reach the online board. Check the internet and try again.","เชื่อมต่อกระดานออนไลน์ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่")}</p>`;
 function playerForm(p){
  let av=p?p.av:AV.find(a=>!S.players.some(x=>x.av===a))||AV[0];
  openModal(`<h2>${p?t("Edit player","แก้ไขผู้เล่น"):t("New player","เพิ่มผู้เล่น")}</h2>
@@ -929,19 +824,17 @@ function playerForm(p){
  modal.querySelectorAll(".avb").forEach(b=>b.onclick=()=>{av=b.dataset.a;modal.querySelectorAll(".avb").forEach(x=>x.setAttribute("aria-pressed",x===b))});
  $("#pf").addEventListener("submit",e=>{e.preventDefault();const name=$("#pname").value.trim().slice(0,12);
   if(!name){$("#pmsg").innerHTML=t("Type a name first","พิมพ์ชื่อก่อนนะ");return}
-  if(p){p.name=name;p.av=av;p.age=age;if(p.cloud&&session)cloud().then(c=>c.from("kids").update({avatar:AV.indexOf(av)}).eq("id",p.cloud)).catch(()=>{})}else{if(S.players.length>=8){$("#pmsg").innerHTML=t("Up to 8 players","ได้สูงสุด 8 คน");return}
+  if(p){p.name=name;p.av=av;p.age=age}else{if(S.players.length>=8){$("#pmsg").innerHTML=t("Up to 8 players","ได้สูงสุด 8 คน");return}
    const np={id:"p"+Date.now(),name,av,age,log:{},finds:[]};S.players.push(np);S.cur=np.id}
-  save();updStars();closeModal();board("device")});
+  save();updStars();closeModal();board()});
 }
 function manage(){
  openModal(`<h2>${t("Players","ผู้เล่น")}</h2><div class="stack" style="margin:14px 0">${S.players.map(p=>`<div class="row" style="align-items:center"><span style="font-size:28px;flex:0 0 auto">${p.av}</span><b style="flex:1">${esc(p.name)}</b>
   <button class="chip" data-ed="${p.id}" style="flex:0 0 auto">${t("Edit","แก้ไข")}</button>${S.players.length>1?`<button class="chip" data-rm="${p.id}" style="flex:0 0 auto">${t("Remove","ลบ")}</button>`:""}</div>`).join("")}</div>
-  ${session?`<button class="big berry" id="delOn" style="margin-bottom:12px">${t("Delete all online data","ลบข้อมูลออนไลน์ทั้งหมด")}</button>`:""}
   <button class="big ghost" data-close>${t("Done","เสร็จ")}</button>`);
- const dn=$("#delOn");if(dn)dn.onclick=()=>{if(dn.dataset.sure)deleteOnline();else{dn.dataset.sure=1;dn.innerHTML=t("Tap again: removes names and stars from the online board","แตะอีกครั้ง: ลบชื่อและดาวออกจากกระดานออนไลน์")}};
  modal.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>playerForm(S.players.find(p=>p.id===b.dataset.ed)));
  modal.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{
-  if(b.dataset.sure){S.players=S.players.filter(p=>p.id!==b.dataset.rm);if(!S.players.some(p=>p.id===S.cur))S.cur=S.players[0].id;save();updStars();manage();board("device")}
+  if(b.dataset.sure){S.players=S.players.filter(p=>p.id!==b.dataset.rm);if(!S.players.some(p=>p.id===S.cur))S.cur=S.players[0].id;save();updStars();manage();board()}
   else{b.dataset.sure=1;b.innerHTML=t("Tap again to remove","แตะอีกครั้งเพื่อลบ");b.style.background="var(--berry)";b.style.color="#fff"}});
 }
 
@@ -1509,9 +1402,6 @@ function bedGame(){if(!spend())return;
 }
 
 setLang(S.lang);updStars();home();
-if(onlineOn()&&(S.wantOnline||/access_token|code=/.test(location.hash+location.search)))
- cloud().then(()=>{if(location.hash.includes("access_token"))history.replaceState(null,"",location.pathname+location.search);
-  return syncAll()}).then(()=>{if(session&&S.backTo){const b=S.backTo;delete S.backTo;save();board(b)}}).catch(()=>{});
 }
 </script>
 </body>

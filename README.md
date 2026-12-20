@@ -36,12 +36,14 @@ The app is `index.html` plus two pictures in `art/`: no build step, works offlin
 
 ## Stars and leaderboard
 - Up to 10 ★ a day per player. Stars add up over a 3-month season (Jan–Mar, Apr–Jun, Jul–Sep, Oct–Dec).
-- Leaderboard: this device, World, Country and Thai Province; filter by 3 days, 7 days, 1 month or season.
-- Online boards use Supabase with optional Google sign-in by a parent. Children appear only as generated
-  nicknames (e.g. "Happy Tiger 42"). See [`SETUP-ONLINE.md`](SETUP-ONLINE.md) and [`supabase/setup.sql`](supabase/setup.sql).
+- Leaderboard: the players on this device only, filtered by 3 days, 7 days, 1 month or season.
+  Nothing is sent online: no sign-in and no data leaves the phone.
+- An online World / Country / Province board was removed to keep the app simple and private for the stores.
+  The old database files are kept in [`supabase/`](supabase/setup.sql) and [`SETUP-ONLINE.md`](SETUP-ONLINE.md) in case it comes back
+  (the code is in git history, before the commit "Remove online leaderboard").
 
 ## Run it
-Open `index.html` in a browser. The live camera and online boards need an `https://` address
+Open `index.html` in a browser. The live camera needs an `https://` address
 (e.g. Netlify or GitHub Pages).
 
 ## Project files
@@ -49,5 +51,5 @@ Open `index.html` in a browser. The live camera and online boards need an `https
 |---|---|
 | `index.html` | The whole app (HTML, CSS, JS, content) |
 | `art/` | The background and the settings gear. Keep this folder next to `index.html` |
-| `supabase/setup.sql` | Database tables, security rules and leaderboard function |
-| `SETUP-ONLINE.md` | Steps to switch on the online leaderboard and notes for the app stores |
+| `supabase/setup.sql` | Not used now: database for the removed online leaderboard |
+| `SETUP-ONLINE.md` | Not used now: how the removed online leaderboard was set up |
