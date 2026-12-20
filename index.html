@@ -31,6 +31,10 @@ header{display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-in
 .logo b{color:var(--tang)}.logo i{font-style:normal;font-family:Prompt,sans-serif;font-weight:600;color:var(--teal);font-size:18px}
 .iconbtn{width:44px;height:44px;border-radius:14px;border:0;background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 0 var(--line)}
 .iconbtn[hidden]{display:none}
+.moregrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.mtile{border:0;border-radius:22px;background:var(--c);color:#fff;font:900 18px Nunito,Prompt,"PingFang SC",sans-serif;padding:14px 8px;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 5px 0 rgba(0,0,0,.2);cursor:pointer;text-align:center}
+.mtile:active{transform:scale(.97)}.mtile .mi{font-size:38px;line-height:1;font-family:Prompt,sans-serif}
+.card.bedtime{background:#1f2350;color:#f3efe0;box-shadow:0 6px 0 #11142e}.card.bedtime .chip{background:#33397a;color:#fff}
 .enp{margin-left:4px;padding-left:6px;border-left:2px solid rgba(59,38,0,.25)}.enp:empty{display:none}
 .tipbox{background:var(--card);border:3px dashed var(--teal);border-radius:18px;padding:12px 14px;margin:10px 0 14px;text-align:left}
 .rep{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 12px}.rep th,.rep td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:center}.rep th:first-child,.rep td:first-child{text-align:left}
@@ -320,6 +324,10 @@ const flashcards=[
  {cat:"family",pic:"👦",wordEN:"Boy",wordTH:"เด็กผู้ชาย"},
  {cat:"family",pic:"👧",wordEN:"Girl",wordTH:"เด็กผู้หญิง"}
 ];
+/* Alphabets game: Thai consonants ก–ฮ and Chinese pinyin initials (uses the flashcard screen) */
+const ACATS={thai:["Thai ก–ฮ","ก–ฮ"],pinyin:["Pinyin","พินอิน"]};
+const ALPHABET=[{"cat": "thai", "alpha": "th", "letter": "ก", "name": "กอ ไก่", "wordTH": "ไก่", "pic": "🐔", "wordEN": "chicken", "wordZH": "鸡"}, {"cat": "thai", "alpha": "th", "letter": "ข", "name": "ขอ ไข่", "wordTH": "ไข่", "pic": "🥚", "wordEN": "egg", "wordZH": "鸡蛋"}, {"cat": "thai", "alpha": "th", "letter": "ฃ", "name": "ฃอ ขวด", "wordTH": "ขวด", "pic": "🍾", "wordEN": "bottle", "wordZH": "瓶子"}, {"cat": "thai", "alpha": "th", "letter": "ค", "name": "คอ ควาย", "wordTH": "ควาย", "pic": "🐃", "wordEN": "buffalo", "wordZH": "水牛"}, {"cat": "thai", "alpha": "th", "letter": "ฅ", "name": "ฅอ คน", "wordTH": "คน", "pic": "🧑", "wordEN": "person", "wordZH": "人"}, {"cat": "thai", "alpha": "th", "letter": "ฆ", "name": "ฆอ ระฆัง", "wordTH": "ระฆัง", "pic": "🔔", "wordEN": "bell", "wordZH": "钟"}, {"cat": "thai", "alpha": "th", "letter": "ง", "name": "งอ งู", "wordTH": "งู", "pic": "🐍", "wordEN": "snake", "wordZH": "蛇"}, {"cat": "thai", "alpha": "th", "letter": "จ", "name": "จอ จาน", "wordTH": "จาน", "pic": "🍽️", "wordEN": "plate", "wordZH": "盘子"}, {"cat": "thai", "alpha": "th", "letter": "ฉ", "name": "ฉอ ฉิ่ง", "wordTH": "ฉิ่ง", "pic": "🎶", "wordEN": "small cymbals", "wordZH": "小钹"}, {"cat": "thai", "alpha": "th", "letter": "ช", "name": "ชอ ช้าง", "wordTH": "ช้าง", "pic": "🐘", "wordEN": "elephant", "wordZH": "大象"}, {"cat": "thai", "alpha": "th", "letter": "ซ", "name": "ซอ โซ่", "wordTH": "โซ่", "pic": "⛓️", "wordEN": "chain", "wordZH": "链子"}, {"cat": "thai", "alpha": "th", "letter": "ฌ", "name": "ฌอ เฌอ", "wordTH": "เฌอ", "pic": "🌳", "wordEN": "tree", "wordZH": "树"}, {"cat": "thai", "alpha": "th", "letter": "ญ", "name": "ยอ หญิง", "wordTH": "หญิง", "pic": "👩", "wordEN": "woman", "wordZH": "女人"}, {"cat": "thai", "alpha": "th", "letter": "ฎ", "name": "ดอ ชฎา", "wordTH": "ชฎา", "pic": "👑", "wordEN": "Thai crown", "wordZH": "泰式头冠"}, {"cat": "thai", "alpha": "th", "letter": "ฏ", "name": "ตอ ปฏัก", "wordTH": "ปฏัก", "pic": "🔱", "wordEN": "goad (stick)", "wordZH": "刺棒"}, {"cat": "thai", "alpha": "th", "letter": "ฐ", "name": "ถอ ฐาน", "wordTH": "ฐาน", "pic": "🏛️", "wordEN": "base", "wordZH": "底座"}, {"cat": "thai", "alpha": "th", "letter": "ฑ", "name": "ทอ มณโฑ", "wordTH": "มณโฑ", "pic": "👸", "wordEN": "Queen Montho", "wordZH": "曼多王后"}, {"cat": "thai", "alpha": "th", "letter": "ฒ", "name": "ทอ ผู้เฒ่า", "wordTH": "ผู้เฒ่า", "pic": "👴", "wordEN": "old man", "wordZH": "老人"}, {"cat": "thai", "alpha": "th", "letter": "ณ", "name": "นอ เณร", "wordTH": "เณร", "pic": "🧒", "wordEN": "novice monk", "wordZH": "小沙弥"}, {"cat": "thai", "alpha": "th", "letter": "ด", "name": "ดอ เด็ก", "wordTH": "เด็ก", "pic": "👦", "wordEN": "child", "wordZH": "孩子"}, {"cat": "thai", "alpha": "th", "letter": "ต", "name": "ตอ เต่า", "wordTH": "เต่า", "pic": "🐢", "wordEN": "turtle", "wordZH": "乌龟"}, {"cat": "thai", "alpha": "th", "letter": "ถ", "name": "ถอ ถุง", "wordTH": "ถุง", "pic": "🛍️", "wordEN": "bag", "wordZH": "袋子"}, {"cat": "thai", "alpha": "th", "letter": "ท", "name": "ทอ ทหาร", "wordTH": "ทหาร", "pic": "💂", "wordEN": "soldier", "wordZH": "士兵"}, {"cat": "thai", "alpha": "th", "letter": "ธ", "name": "ทอ ธง", "wordTH": "ธง", "pic": "🚩", "wordEN": "flag", "wordZH": "旗子"}, {"cat": "thai", "alpha": "th", "letter": "น", "name": "นอ หนู", "wordTH": "หนู", "pic": "🐭", "wordEN": "mouse", "wordZH": "老鼠"}, {"cat": "thai", "alpha": "th", "letter": "บ", "name": "บอ ใบไม้", "wordTH": "ใบไม้", "pic": "🍃", "wordEN": "leaf", "wordZH": "树叶"}, {"cat": "thai", "alpha": "th", "letter": "ป", "name": "ปอ ปลา", "wordTH": "ปลา", "pic": "🐟", "wordEN": "fish", "wordZH": "鱼"}, {"cat": "thai", "alpha": "th", "letter": "ผ", "name": "ผอ ผึ้ง", "wordTH": "ผึ้ง", "pic": "🐝", "wordEN": "bee", "wordZH": "蜜蜂"}, {"cat": "thai", "alpha": "th", "letter": "ฝ", "name": "ฝอ ฝา", "wordTH": "ฝา", "pic": "🫙", "wordEN": "lid", "wordZH": "盖子"}, {"cat": "thai", "alpha": "th", "letter": "พ", "name": "พอ พาน", "wordTH": "พาน", "pic": "🏆", "wordEN": "tray with a stand", "wordZH": "高脚盘"}, {"cat": "thai", "alpha": "th", "letter": "ฟ", "name": "ฟอ ฟัน", "wordTH": "ฟัน", "pic": "🦷", "wordEN": "tooth", "wordZH": "牙齿"}, {"cat": "thai", "alpha": "th", "letter": "ภ", "name": "พอ สำเภา", "wordTH": "สำเภา", "pic": "⛵", "wordEN": "junk ship", "wordZH": "帆船"}, {"cat": "thai", "alpha": "th", "letter": "ม", "name": "มอ ม้า", "wordTH": "ม้า", "pic": "🐴", "wordEN": "horse", "wordZH": "马"}, {"cat": "thai", "alpha": "th", "letter": "ย", "name": "ยอ ยักษ์", "wordTH": "ยักษ์", "pic": "👹", "wordEN": "giant", "wordZH": "巨人"}, {"cat": "thai", "alpha": "th", "letter": "ร", "name": "รอ เรือ", "wordTH": "เรือ", "pic": "🚣", "wordEN": "boat", "wordZH": "船"}, {"cat": "thai", "alpha": "th", "letter": "ล", "name": "ลอ ลิง", "wordTH": "ลิง", "pic": "🐒", "wordEN": "monkey", "wordZH": "猴子"}, {"cat": "thai", "alpha": "th", "letter": "ว", "name": "วอ แหวน", "wordTH": "แหวน", "pic": "💍", "wordEN": "ring", "wordZH": "戒指"}, {"cat": "thai", "alpha": "th", "letter": "ศ", "name": "สอ ศาลา", "wordTH": "ศาลา", "pic": "🛖", "wordEN": "pavilion", "wordZH": "凉亭"}, {"cat": "thai", "alpha": "th", "letter": "ษ", "name": "สอ ฤๅษี", "wordTH": "ฤๅษี", "pic": "🧙", "wordEN": "hermit", "wordZH": "隐士"}, {"cat": "thai", "alpha": "th", "letter": "ส", "name": "สอ เสือ", "wordTH": "เสือ", "pic": "🐯", "wordEN": "tiger", "wordZH": "老虎"}, {"cat": "thai", "alpha": "th", "letter": "ห", "name": "หอ หีบ", "wordTH": "หีบ", "pic": "🧰", "wordEN": "chest", "wordZH": "箱子"}, {"cat": "thai", "alpha": "th", "letter": "ฬ", "name": "ลอ จุฬา", "wordTH": "จุฬา", "pic": "🪁", "wordEN": "star kite", "wordZH": "星形风筝"}, {"cat": "thai", "alpha": "th", "letter": "อ", "name": "ออ อ่าง", "wordTH": "อ่าง", "pic": "🛁", "wordEN": "basin", "wordZH": "盆"}, {"cat": "thai", "alpha": "th", "letter": "ฮ", "name": "ฮอ นกฮูก", "wordTH": "นกฮูก", "pic": "🦉", "wordEN": "owl", "wordZH": "猫头鹰"}, {"cat": "pinyin", "alpha": "py", "letter": "b", "wordZH": "爸爸", "py": "bà ba", "pic": "👨", "wordEN": "dad", "wordTH": "พ่อ"}, {"cat": "pinyin", "alpha": "py", "letter": "p", "wordZH": "苹果", "py": "píng guǒ", "pic": "🍎", "wordEN": "apple", "wordTH": "แอปเปิล"}, {"cat": "pinyin", "alpha": "py", "letter": "m", "wordZH": "猫", "py": "māo", "pic": "🐱", "wordEN": "cat", "wordTH": "แมว"}, {"cat": "pinyin", "alpha": "py", "letter": "f", "wordZH": "飞机", "py": "fēi jī", "pic": "✈️", "wordEN": "airplane", "wordTH": "เครื่องบิน"}, {"cat": "pinyin", "alpha": "py", "letter": "d", "wordZH": "大象", "py": "dà xiàng", "pic": "🐘", "wordEN": "elephant", "wordTH": "ช้าง"}, {"cat": "pinyin", "alpha": "py", "letter": "t", "wordZH": "兔子", "py": "tù zi", "pic": "🐰", "wordEN": "rabbit", "wordTH": "กระต่าย"}, {"cat": "pinyin", "alpha": "py", "letter": "n", "wordZH": "牛", "py": "niú", "pic": "🐮", "wordEN": "cow", "wordTH": "วัว"}, {"cat": "pinyin", "alpha": "py", "letter": "l", "wordZH": "龙", "py": "lóng", "pic": "🐉", "wordEN": "dragon", "wordTH": "มังกร"}, {"cat": "pinyin", "alpha": "py", "letter": "g", "wordZH": "狗", "py": "gǒu", "pic": "🐶", "wordEN": "dog", "wordTH": "หมา"}, {"cat": "pinyin", "alpha": "py", "letter": "k", "wordZH": "恐龙", "py": "kǒng lóng", "pic": "🦖", "wordEN": "dinosaur", "wordTH": "ไดโนเสาร์"}, {"cat": "pinyin", "alpha": "py", "letter": "h", "wordZH": "花", "py": "huā", "pic": "🌸", "wordEN": "flower", "wordTH": "ดอกไม้"}, {"cat": "pinyin", "alpha": "py", "letter": "j", "wordZH": "鸡", "py": "jī", "pic": "🐔", "wordEN": "chicken", "wordTH": "ไก่"}, {"cat": "pinyin", "alpha": "py", "letter": "q", "wordZH": "气球", "py": "qì qiú", "pic": "🎈", "wordEN": "balloon", "wordTH": "ลูกโป่ง"}, {"cat": "pinyin", "alpha": "py", "letter": "x", "wordZH": "西瓜", "py": "xī guā", "pic": "🍉", "wordEN": "watermelon", "wordTH": "แตงโม"}, {"cat": "pinyin", "alpha": "py", "letter": "zh", "wordZH": "猪", "py": "zhū", "pic": "🐷", "wordEN": "pig", "wordTH": "หมู"}, {"cat": "pinyin", "alpha": "py", "letter": "ch", "wordZH": "车", "py": "chē", "pic": "🚗", "wordEN": "car", "wordTH": "รถ"}, {"cat": "pinyin", "alpha": "py", "letter": "sh", "wordZH": "书", "py": "shū", "pic": "📖", "wordEN": "book", "wordTH": "หนังสือ"}, {"cat": "pinyin", "alpha": "py", "letter": "r", "wordZH": "日", "py": "rì", "pic": "☀️", "wordEN": "sun", "wordTH": "ดวงอาทิตย์"}, {"cat": "pinyin", "alpha": "py", "letter": "z", "wordZH": "足球", "py": "zú qiú", "pic": "⚽", "wordEN": "football", "wordTH": "ฟุตบอล"}, {"cat": "pinyin", "alpha": "py", "letter": "c", "wordZH": "草", "py": "cǎo", "pic": "🌿", "wordEN": "grass", "wordTH": "หญ้า"}, {"cat": "pinyin", "alpha": "py", "letter": "s", "wordZH": "伞", "py": "sǎn", "pic": "☂️", "wordEN": "umbrella", "wordTH": "ร่ม"}, {"cat": "pinyin", "alpha": "py", "letter": "y", "wordZH": "鱼", "py": "yú", "pic": "🐟", "wordEN": "fish", "wordTH": "ปลา"}, {"cat": "pinyin", "alpha": "py", "letter": "w", "wordZH": "碗", "py": "wǎn", "pic": "🥣", "wordEN": "bowl", "wordTH": "ชาม"}];
+const TH_NAME=Object.fromEntries(ALPHABET.filter(c=>c.alpha==="th").map(c=>[c.letter,c.name]));
 const cats={all:["All","ทั้งหมด"],abc:["ABC","ABC"],animals:["Animals","สัตว์"],fruits:["Fruits","ผลไม้"],colors:["Colors","สี"],numbers:["Numbers","ตัวเลข"],shapes:["Shapes","รูปทรง"],vehicles:["Vehicles","ยานพาหนะ"],body:["My body","ร่างกาย"],family:["Family","ครอบครัว"]};
 /* Color Hunter targets. A pixel is classified by hue/saturation/brightness in classify() */
 const colors=[
@@ -355,7 +363,7 @@ const $=s=>document.querySelector(s);
 let run=0;const later=(fn,ms)=>{const id=run;setTimeout(()=>{if(id===run)fn()},ms)};
 const view=$("#view"),overlay=$("#overlay"),modal=$("#modal");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const ZH={"Light":"手电筒","Fast":"快","Normal":"正常","Slow":"慢","(playing)": "（正在玩）", "5 new stories every day": "每天5个新故事", "Again": "再来一次", "Amazing!": "太棒了！", "Back": "返回", "Can't reach the online board. Check the internet and try again.": "连不上在线排行榜。请检查网络后再试。", "Close": "关闭", "Color Hunter": "颜色猎人", "Copied! Paste it anywhere.": "已复制！可以粘贴到任何地方。", "Couldn't open that photo.": "打不开这张照片。", "Couldn't save. Check the internet and try again.": "保存失败。请检查网络后再试。", "Country": "国家", "Delete all online data": "删除所有在线数据", "Demo only: no payment is taken. Store builds must use Apple / Google in-app purchase.": "仅为演示，不会收费。应用商店版本须使用 Apple / Google 应用内购买。", "Done": "完成", "Edit": "编辑", "Edit or remove players (grown-ups)": "编辑或删除玩家（家长）", "Edit player": "编辑玩家", "English voice": "英语语音", "Fill the circle with the colour and hold still for 2 seconds.": "让颜色填满圆圈，保持不动2秒。", "Fill the middle of the photo with the colour.": "让颜色填满照片的中间。", "Flashcards": "单词卡", "Good try!": "做得不错！", "Grown-ups only": "仅限家长", "Home": "首页", "I'm ready!": "我准备好了！", "Join online board": "加入在线排行榜", "Kid Lane is free with no ads. A tip helps us add new stories and words.": "Kid Lane 免费且无广告。您的打赏能帮助我们增加新的故事和单词。", "Last season": "上一季", "Leaderboard": "排行榜", "Learning picks (opens a shop):": "学习好物（会打开商店）：", "Let's play!": "一起玩吧！", "Listen": "听一听", "Live": "实时", "Live camera is off": "实时相机没有打开", "Loading…": "加载中…", "Look, flip and listen": "看一看、翻一翻、听一听", "Looking…": "正在看…", "Memory Master": "记忆大师", "More stories (practice)": "更多故事（练习）", "Name": "名字", "New name": "新名字", "New player": "新玩家", "No new stars: you already got these today. New ones tomorrow!": "没有新的星星：今天已经拿过了。明天再来！", "No stars here yet. Be the first!": "这里还没有星星。快来当第一名！", "Not on the online board yet": "还没有加入在线排行榜", "Not quite — try again": "差一点——再试一次", "OK": "好的", "Off": "关", "On": "开", "Online board": "在线排行榜", "Online board is coming soon": "在线排行榜即将推出", "Parent corner": "家长专区", "Photo": "拍照", "Pick an animal": "选一个动物", "Play again": "再玩一次", "Play every day to collect stars! Up to 10 a day: Memory Master 0.5 per right answer, Color Hunter 0.5 per colour. Stars reset every 3 months.": "每天玩，收集星星！每天最多10颗：记忆大师每答对一题0.5颗，颜色猎人每找到一种颜色0.5颗。星星每3个月重新计算。", "Players": "玩家", "Please answer to continue:": "请回答后继续：", "Practice round: no stars. Great reading!": "练习回合：没有星星。读得真好！", "Practice · no stars": "练习 · 没有星星", "Province": "府（泰国）", "Read carefully. The story will hide, then 2 questions! No peeking!": "认真读哦。故事会藏起来，然后有2个问题！不许偷看！", "Reading voice": "朗读语音", "Remove": "删除", "Save": "保存", "Saving…": "保存中…", "Settings": "设置", "Share achievement": "分享成就", "Share your child's progress:": "分享孩子的进步：", "Sign in with Google": "用 Google 登录", "Sign out": "退出登录", "Skip": "跳过", "Sound effects": "音效", "Speed": "语速", "Star Leaderboard": "星星排行榜", "Support Kid Lane": "支持 Kid Lane", "Support Kid Lane (grown-ups)": "支持 Kid Lane（家长）", "Take a photo of something": "拍一个东西，颜色是", "Take photo": "拍照", "Tap": "点选", "Tap a name to play as that player.": "点一个名字，用这个玩家来玩。", "Tap again to remove": "再点一次删除", "Tap again: removes names and stars from the online board": "再点一次：从在线排行榜删除名字和星星", "Tap to flip": "点一下翻卡", "Test": "试听", "Thai voice": "泰语语音", "Chinese voice": "中文语音", "The app owner hasn't connected the online database yet.": "应用还没有连接在线数据库。", "This browser can't speak words aloud.": "这个浏览器不能朗读。", "Today's stories": "今天的故事", "Try again": "再试一次", "Try another one!": "换一个试试！", "Type a name first": "请先输入名字", "Up to 8 players": "最多8个玩家", "Use photo": "改用拍照", "Use the camera to hunt for colours!": "用相机去寻找颜色吧！", "Voices marked ★ usually sound the most natural.": "带 ★ 的语音通常最自然。", "Want your stars on the world board? A grown-up can sign in. It's optional.": "想让星星登上世界排行榜吗？请家长登录（不是必须的）。", "Well done!": "做得好！", "Your finds": "你找到的", "fo-X ends with X": "fox 的最后一个字母是 X", "is for": "代表", "star!": "颗星！", "today": "今天", "All": "全部", "ABC": "ABC", "Animals": "动物", "Fruits": "水果", "Colors": "颜色", "Numbers": "数字", "Shapes": "形状", "Vehicles": "交通工具", "My body": "身体", "Family": "家人", "Sprout": "小苗", "Helper": "小帮手", "Star": "明星", "Gold": "金牌", "3 days": "3天", "7 days": "7天", "1 month": "1个月", "Season": "本季", "This device": "本设备", "World": "世界", "Picture books in Thai & English": "泰英双语图画书", "Color sorting toys": "颜色分类玩具", "Picture flashcards": "图片单词卡", "The Claude preview blocks the camera. Open Kid Lane from its own web link (https) or the installed app.": "Claude 预览不能使用相机。请用 Kid Lane 自己的网址（https）或安装的应用打开。", "The camera only works on a secure https:// link.": "相机只能在安全的 https:// 网址上使用。", "This browser can't open a live camera. Try Chrome or Safari.": "这个浏览器打不开实时相机。请试试 Chrome 或 Safari。", "Camera permission is off. Allow the camera for this site in the browser settings, then tap Try again.": "相机权限没有打开。请在浏览器设置里允许这个网站使用相机，然后点“再试一次”。", "The camera is blocked on this page.": "这个页面不能使用相机。", "No camera was found on this device.": "这台设备上没有找到相机。", "Another app is using the camera. Close it and tap Try again.": "另一个应用正在使用相机。请关闭它，然后点“再试一次”。"};
+const ZH={"Thai ก–ฮ":"泰文字母 ก–ฮ","Pinyin":"拼音","Thai letter":"泰文字母","Light":"手电筒","Fast":"快","Normal":"正常","Slow":"慢","(playing)": "（正在玩）", "5 new stories every day": "每天5个新故事", "Again": "再来一次", "Amazing!": "太棒了！", "Back": "返回", "Can't reach the online board. Check the internet and try again.": "连不上在线排行榜。请检查网络后再试。", "Close": "关闭", "Color Hunter": "颜色猎人", "Copied! Paste it anywhere.": "已复制！可以粘贴到任何地方。", "Couldn't open that photo.": "打不开这张照片。", "Couldn't save. Check the internet and try again.": "保存失败。请检查网络后再试。", "Country": "国家", "Delete all online data": "删除所有在线数据", "Demo only: no payment is taken. Store builds must use Apple / Google in-app purchase.": "仅为演示，不会收费。应用商店版本须使用 Apple / Google 应用内购买。", "Done": "完成", "Edit": "编辑", "Edit or remove players (grown-ups)": "编辑或删除玩家（家长）", "Edit player": "编辑玩家", "English voice": "英语语音", "Fill the circle with the colour and hold still for 2 seconds.": "让颜色填满圆圈，保持不动2秒。", "Fill the middle of the photo with the colour.": "让颜色填满照片的中间。", "Flashcards": "单词卡", "Good try!": "做得不错！", "Grown-ups only": "仅限家长", "Home": "首页", "I'm ready!": "我准备好了！", "Join online board": "加入在线排行榜", "Kid Lane is free with no ads. A tip helps us add new stories and words.": "Kid Lane 免费且无广告。您的打赏能帮助我们增加新的故事和单词。", "Last season": "上一季", "Leaderboard": "排行榜", "Learning picks (opens a shop):": "学习好物（会打开商店）：", "Let's play!": "一起玩吧！", "Listen": "听一听", "Live": "实时", "Live camera is off": "实时相机没有打开", "Loading…": "加载中…", "Look, flip and listen": "看一看、翻一翻、听一听", "Looking…": "正在看…", "Memory Master": "记忆大师", "More stories (practice)": "更多故事（练习）", "Name": "名字", "New name": "新名字", "New player": "新玩家", "No new stars: you already got these today. New ones tomorrow!": "没有新的星星：今天已经拿过了。明天再来！", "No stars here yet. Be the first!": "这里还没有星星。快来当第一名！", "Not on the online board yet": "还没有加入在线排行榜", "Not quite — try again": "差一点——再试一次", "OK": "好的", "Off": "关", "On": "开", "Online board": "在线排行榜", "Online board is coming soon": "在线排行榜即将推出", "Parent corner": "家长专区", "Photo": "拍照", "Pick an animal": "选一个动物", "Play again": "再玩一次", "Play every day to collect stars! Up to 10 a day: Memory Master 0.5 per right answer, Color Hunter 0.5 per colour. Stars reset every 3 months.": "每天玩，收集星星！每天最多10颗：记忆大师每答对一题0.5颗，颜色猎人每找到一种颜色0.5颗。星星每3个月重新计算。", "Players": "玩家", "Please answer to continue:": "请回答后继续：", "Practice round: no stars. Great reading!": "练习回合：没有星星。读得真好！", "Practice · no stars": "练习 · 没有星星", "Province": "府（泰国）", "Read carefully. The story will hide, then 2 questions! No peeking!": "认真读哦。故事会藏起来，然后有2个问题！不许偷看！", "Reading voice": "朗读语音", "Remove": "删除", "Save": "保存", "Saving…": "保存中…", "Settings": "设置", "Share achievement": "分享成就", "Share your child's progress:": "分享孩子的进步：", "Sign in with Google": "用 Google 登录", "Sign out": "退出登录", "Skip": "跳过", "Sound effects": "音效", "Speed": "语速", "Star Leaderboard": "星星排行榜", "Support Kid Lane": "支持 Kid Lane", "Support Kid Lane (grown-ups)": "支持 Kid Lane（家长）", "Take a photo of something": "拍一个东西，颜色是", "Take photo": "拍照", "Tap": "点选", "Tap a name to play as that player.": "点一个名字，用这个玩家来玩。", "Tap again to remove": "再点一次删除", "Tap again: removes names and stars from the online board": "再点一次：从在线排行榜删除名字和星星", "Tap to flip": "点一下翻卡", "Test": "试听", "Thai voice": "泰语语音", "Chinese voice": "中文语音", "The app owner hasn't connected the online database yet.": "应用还没有连接在线数据库。", "This browser can't speak words aloud.": "这个浏览器不能朗读。", "Today's stories": "今天的故事", "Try again": "再试一次", "Try another one!": "换一个试试！", "Type a name first": "请先输入名字", "Up to 8 players": "最多8个玩家", "Use photo": "改用拍照", "Use the camera to hunt for colours!": "用相机去寻找颜色吧！", "Voices marked ★ usually sound the most natural.": "带 ★ 的语音通常最自然。", "Want your stars on the world board? A grown-up can sign in. It's optional.": "想让星星登上世界排行榜吗？请家长登录（不是必须的）。", "Well done!": "做得好！", "Your finds": "你找到的", "fo-X ends with X": "fox 的最后一个字母是 X", "is for": "代表", "star!": "颗星！", "today": "今天", "All": "全部", "ABC": "ABC", "Animals": "动物", "Fruits": "水果", "Colors": "颜色", "Numbers": "数字", "Shapes": "形状", "Vehicles": "交通工具", "My body": "身体", "Family": "家人", "Sprout": "小苗", "Helper": "小帮手", "Star": "明星", "Gold": "金牌", "3 days": "3天", "7 days": "7天", "1 month": "1个月", "Season": "本季", "This device": "本设备", "World": "世界", "Picture books in Thai & English": "泰英双语图画书", "Color sorting toys": "颜色分类玩具", "Picture flashcards": "图片单词卡", "The Claude preview blocks the camera. Open Kid Lane from its own web link (https) or the installed app.": "Claude 预览不能使用相机。请用 Kid Lane 自己的网址（https）或安装的应用打开。", "The camera only works on a secure https:// link.": "相机只能在安全的 https:// 网址上使用。", "This browser can't open a live camera. Try Chrome or Safari.": "这个浏览器打不开实时相机。请试试 Chrome 或 Safari。", "Camera permission is off. Allow the camera for this site in the browser settings, then tap Try again.": "相机权限没有打开。请在浏览器设置里允许这个网站使用相机，然后点“再试一次”。", "The camera is blocked on this page.": "这个页面不能使用相机。", "No camera was found on this device.": "这台设备上没有找到相机。", "Another app is using the camera. Close it and tap Try again.": "另一个应用正在使用相机。请关闭它，然后点“再试一次”。"};
 const t=(en,th,zh)=>`<span class="en">${esc(en)}</span><span class="th">${esc(th)}</span><span class="zh">${esc(zh??ZH[en]??en)}</span>`;
 /* one string in the current language (for places where HTML is not used) */
 const L3=(en,th,zh)=>S.lang==="th"?th:S.lang==="zh"?(zh??ZH[en]??en):en;
@@ -686,17 +694,20 @@ function bestVoice(code){const list=voicesFor(code),want=(S.voice||{})[code];
  return list.find(v=>v.name===want)||list.slice().sort((a,b)=>rankV(b)-rankV(a))[0]||null}
 function checkVoices(){hasThai=voicesFor("th").length>0}
 if(synth){checkVoices();synth.onvoiceschanged=checkVoices}
-function speak(en,th,zh){
+function sayIn(code,txt,rate){if(!synth||!txt)return;const v=bestVoice(code),lang={th:"th-TH",zh:"zh-CN",en:"en-US"}[code],sp=S.speed||1;
+ const parts=code==="th"?String(txt).split(/\s+/).filter(Boolean):code==="zh"?String(txt).split(/(?<=[。！？])/).filter(x=>x.trim()):String(txt).split(/(?<=[.!?])\s+/);
+ parts.forEach(pt=>{const u=new SpeechSynthesisUtterance(pt);u.lang=lang;u.rate=rate*sp;if(v)u.voice=v;synth.speak(u)})}
+/* read in the chosen language; slow < 1 reads more slowly (bedtime) */
+function speak(en,th,zh,slow=1){
  if(!synth)return false;
- try{synth.cancel();const sp=S.speed||1;
-  const say=(txt,code,lang,rate)=>{const v=bestVoice(code);
-   const parts=code==="th"?String(txt).split(/\s+/).filter(Boolean):code==="zh"?String(txt).split(/(?<=[。！？])/).filter(x=>x.trim()):String(txt).split(/(?<=[.!?])\s+/);
-   parts.forEach(pt=>{const u=new SpeechSynthesisUtterance(pt);u.lang=lang;u.rate=rate*sp;if(v)u.voice=v;synth.speak(u)})};
-  if(S.lang==="th"){if(th)say(th,"th","th-TH",.95)}
-  else if(S.lang==="zh"){const z=zh??ZH[en]??en;if(z)say(z,"zh","zh-CN",.9)}
-  else if(en)say(en,"en","en-US",.9);
+ try{synth.cancel();
+  if(S.lang==="th")sayIn("th",th,.95*slow);
+  else if(S.lang==="zh")sayIn("zh",zh??ZH[en]??en,.9*slow);
+  else sayIn("en",en,.9*slow);
   return true}catch(e){return false}
 }
+/* always in one language (Thai letters, Chinese pinyin cards) */
+const speakIn=(code,txt)=>{try{synth.cancel()}catch(e){}try{sayIn(code,txt,code==="th"?.85:.85)}catch(e){}};
 /* grown-up screen: choose voices and speed, and hear a sample */
 function voiceSettings(){
  const opt=code=>{const list=voicesFor(code),cur=bestVoice(code);
@@ -788,9 +799,12 @@ function home(){
   <button class="lane l2 hero" data-go="color">${art.color}<div><div class="t">${t("Color Hunter","นักล่าสี")}</div><div class="s">${t("Use the camera to hunt for colours!","ใช้กล้องออกล่าหาสี!")}</div><div class="today">⭐ ${fmt(dayParts(P(),today()).c)} / 5 ${t("today","วันนี้")}</div>${(P().finds||[]).length?`<div class="strip">${P().finds.slice(0,5).map(f=>`<img alt="" src="${f.img}">`).join("")}</div>`:""}</div></button>
   <button class="lane l1" data-go="memory">${art.memory}<div><div class="t">${t("Memory Master","นักจำตัวน้อย")}</div><div class="s">${t("5 new stories every day","นิทานใหม่ 5 เรื่องทุกวัน")}</div><div class="today">⭐ ${fmt(dayParts(P(),today()).m)} / 5 ${t("today","วันนี้")}</div></div></button>
   <button class="lane l3" data-go="flash">${art.flash}<div><div class="t">${t("Flashcards","การ์ดคำศัพท์")}</div><div class="s">${t("Look, flip and listen","ดู พลิก และฟังเสียง")}</div></div></button>
+  <h2 style="margin:6px 0 10px">${t("More games","เกมอื่น ๆ","更多游戏")}</h2>
+  <div class="moregrid">${MORE.map(m=>`<button class="mtile" data-more="${m.id}" style="--c:${m.bg}"><span class="mi">${m.ic}</span>${T(m.n)}</button>`).join("")}</div>
   <button class="lane board" id="boardBtn"><span class="trophy-s">🏆</span><div><div class="t">${t("Star Leaderboard","กระดานดาว")}</div><div class="s">${P().av} ${esc(P().name)} · ⭐ ${fmt(starsOf(P()))} · ${seasonName(seasonOf(today()))}</div></div></button>
   <div class="support"><button class="link" id="supBtn">♥ ${t("Support Kid Lane (grown-ups)","สนับสนุนคิดเล่น (ผู้ปกครอง)")}</button></div>`;
- view.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>({memory:memoryGame,color:colorGame,flash:flashGame})[b.dataset.go]());
+ view.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>({memory:()=>memoryGame(),color:colorGame,flash:()=>flashGame()})[b.dataset.go]());
+ view.querySelectorAll("[data-more]").forEach(b=>b.onclick=()=>playMore(b.dataset.more));
  $("#supBtn").onclick=()=>parentGate(supportModal);$("#setBtn").onclick=voiceSettings;$("#boardBtn").onclick=()=>board();
  view.scrollTop=0;
 }
@@ -821,7 +835,8 @@ function grownUps(pid){
   <table class="rep"><tr><th></th><th>⭐</th><th>${t("Games","เกม","游戏")}</th></tr>
   ${days.map(d=>`<tr><td>${wk(d)}</td><td style="text-align:left"><span class="bar" style="width:${Math.round(60*dayStars(p,d)/maxS)}px"></span>${fmt(dayStars(p,d))}</td><td>${hist(d).g}</td></tr>`).join("")}</table>
   <p class="small">🎨 ${t("Colours found","สีที่หาเจอ","找到的颜色")}: ${found.length?found.map(id=>`<span class="sw" title="${id}" style="background:${named(id).hex}"></span>`).join(""):"–"}</p>
-  <p class="small">🃏 ${t("Flashcard decks finished","ชุดการ์ดที่ดูครบ","看完的单词卡")}: ${decks.length?decks.map(k=>t(cats[k][0],cats[k][1])).join(", "):"–"}</p>
+  <p class="small">🃏 ${t("Flashcard decks finished","ชุดการ์ดที่ดูครบ","看完的单词卡")}: ${decks.length?decks.map(k=>{const c=cats[k]||ACATS[k];return c?t(c[0],c[1]):k}).join(", "):"–"}</p>
+  <p class="small">🎮 ${t("Other games played","เกมอื่นที่เล่น","玩过的其他游戏")}: ${(()=>{const og=[...new Set(days.flatMap(d=>hist(d).og||[]))];return og.length?og.map(id=>T(moreName(id))).join(", "):"–"})()}</p>
   <h3 style="margin:12px 0 4px">❓ ${t("Questions to practise","คำถามที่ควรทบทวน","需要复习的问题")}</h3>
   ${miss||`<p class="small">${t("No missed questions. Great!","ยังไม่มีข้อที่ตอบผิด เยี่ยมมาก!","没有答错的问题，真棒！")}</p>`}
   <div class="row" style="margin-top:12px"><button type="button" class="big ghost" data-close>${t("Done","เสร็จ")}</button></div>`);
@@ -1164,24 +1179,28 @@ const SHAPES={circle:'<circle cx="50" cy="50" r="38"/>',square:'<rect x="14" y="
  triangle:'<polygon points="50,10 92,86 8,86" stroke-linejoin="round"/>',rectangle:'<rect x="6" y="26" width="88" height="48" rx="4"/>',
  oval:'<ellipse cx="50" cy="50" rx="44" ry="30"/>',star:'<polygon points="50,6 62,38 96,38 68,58 79,92 50,72 21,92 32,58 4,38 38,38"/>',
  heart:'<path d="M50 88C18 64 6 46 19 28c11-15 28-9 31 5 3-14 20-20 31-5 13 18 1 36-31 60z"/>',diamond:'<polygon points="50,6 88,50 50,94 12,50"/>'};
-function flashGame(){
+function flashGame(kind){
  if(!spend())return;
- setHome(false);let cat=S.fcat||"all",deck;
- if(!cats[cat])cat="all";
+ const ALPHA=kind==="alpha",CAT=ALPHA?ACATS:cats,POOL=ALPHA?ALPHABET:flashcards,KEY=ALPHA?"acat":"fcat";
+ setHome(false);let cat=S[KEY]||Object.keys(CAT)[0],deck;
+ if(!CAT[cat])cat=Object.keys(CAT)[0];
  /* up to 10: one row of 5 per line; 11-20: ten-frames (a full row of 10, then the rest in a second colour) */
  const dots=n=>n<=10?`<div style="display:grid;grid-template-columns:repeat(${Math.min(n,5)},22px);gap:8px;justify-content:center;margin-top:10px">${"<i style='width:22px;height:22px;border-radius:50%;background:var(--berry)'></i>".repeat(n)}</div>`
   :`<div class="tens">${"<i></i>".repeat(10)}${"<i class='b'></i>".repeat(n-10)}</div>`;
- const pic=c=>c.letter?`<div class="abc"><b>${c.letter}${c.letter.toLowerCase()}</b><span class="pic">${c.pic}</span></div>`
+ const pic=c=>c.alpha?`<div class="abc"><b style="font-size:120px">${c.letter}</b><span class="pic">${c.pic}</span></div>`
+  :c.letter?`<div class="abc"><b>${c.letter}${c.letter.toLowerCase()}</b><span class="pic">${c.pic}</span></div>`
   :c.pic?`<div class="pic">${c.pic}</div>`
   :c.shape?`<svg width="160" height="160" viewBox="0 0 100 100" fill="var(--teal)" stroke="var(--teal)" stroke-width="2">${SHAPES[c.shape]}</svg>`
   :c.color?`<svg width="150" height="150" viewBox="0 0 100 100"><path d="M50 8c22 0 40 14 40 36 0 14-10 18-20 18-8 0-10 6-6 12 4 7-2 18-14 18C26 92 10 74 10 50S28 8 50 8z" fill="${c.color}" stroke="rgba(0,0,0,.15)" stroke-width="1.5"/><circle cx="32" cy="36" r="8" fill="#fff" opacity=".4"/></svg>`
   :`<div><div class="pic" style="font-weight:900;color:var(--tang)">${c.n}</div>${dots(c.n)}</div>`;
- const back=c=>c.letter?`<div class="cat">${c.letter} ${t("is for","คือ")}</div><div class="word">${t(c.wordEN,c.wordTH,c.wordZH)}</div><div class="py">${esc(c.py)}</div>${c.end?`<div class="hint">${t("fo-X ends with X","fox ลงท้ายด้วย X")}</div>`:""}`
-  :`<div class="cat">${t(cats[c.cat][0],cats[c.cat][1])}</div><div class="word">${t(c.wordEN,c.wordTH,c.wordZH)}</div><div class="py">${esc(c.py)}</div>`;
- const say=c=>c.letter?speak(`${c.letter}. ${c.letter} is for ${c.wordEN}.`,c.wordTH,`${c.letter}，${c.wordZH}`):speak(c.wordEN,c.wordTH,c.wordZH);
- const inCat=k=>flashcards.filter(c=>(k==="all"||c.cat===k)&&!(ageOf()==="3"&&c.n>10));
+ const back=c=>c.alpha==="th"?`<div class="cat">${t("Thai letter","อักษรไทย")}</div><div class="word" lang="th">${esc(c.name)}</div><div style="font-size:20px;margin-top:6px">${c.pic} ${t(c.wordEN,c.wordTH,c.wordZH)}</div>`
+  :c.alpha==="py"?`<div class="cat">${t("Pinyin","พินอิน")} · ${esc(c.letter)}</div><div class="word" lang="zh">${esc(c.wordZH)}</div><div style="font-size:24px;font-weight:800">${esc(c.py)}</div><div style="font-size:20px;margin-top:6px">${c.pic} ${t(c.wordEN,c.wordTH,c.wordZH)}</div>`
+  :c.letter?`<div class="cat">${c.letter} ${t("is for","คือ")}</div><div class="word">${t(c.wordEN,c.wordTH,c.wordZH)}</div><div class="py">${esc(c.py)}</div>${c.end?`<div class="hint">${t("fo-X ends with X","fox ลงท้ายด้วย X")}</div>`:""}`
+  :`<div class="cat">${t(CAT[c.cat][0],CAT[c.cat][1])}</div><div class="word">${t(c.wordEN,c.wordTH,c.wordZH)}</div><div class="py">${esc(c.py)}</div>`;
+ const say=c=>c.alpha==="th"?speakIn("th",c.name):c.alpha==="py"?speakIn("zh",c.wordZH):c.letter?speak(`${c.letter}. ${c.letter} is for ${c.wordEN}.`,c.wordTH,`${c.letter}，${c.wordZH}`):speak(c.wordEN,c.wordTH,c.wordZH);
+ const inCat=k=>POOL.filter(c=>(k==="all"||c.cat===k)&&!(ageOf()==="3"&&c.n>10));
  function render(){deck=inCat(cat);
-  view.innerHTML=`<div class="mini cats" style="margin:0 0 10px">${Object.entries(cats).map(([k,v])=>`<button class="chip" data-cat="${k}" aria-pressed="${k===cat}">${t(v[0],v[1])}</button>`).join("")}</div>
+  view.innerHTML=`<div class="mini cats" style="margin:0 0 10px">${Object.entries(CAT).map(([k,v])=>`<button class="chip" data-cat="${k}" aria-pressed="${k===cat}">${t(v[0],v[1])}</button>`).join("")}</div>
    <div class="deck" id="deck" tabindex="0" aria-label="Flashcards">${deck.map((c,k)=>`<div class="fc" data-i="${k}"><button aria-label="Flip card ${k+1}">
     <div class="face front">${pic(c)}<div class="hint">${t("Tap to flip","แตะเพื่อพลิก")}</div></div>
     <div class="face back">${back(c)}</div></button></div>`).join("")}</div>
@@ -1190,7 +1209,7 @@ function flashGame(){
    <p class="note" id="voiceNote"></p>`;
   if(!synth)$("#voiceNote").innerHTML=t("This browser can't speak words aloud.","เบราว์เซอร์นี้อ่านออกเสียงไม่ได้");
   else if(S.lang!=="en"&&!voicesFor(S.lang).length)$("#voiceNote").innerHTML=t("No Thai voice on this device. Parents can add one in phone settings (Text-to-speech).","เครื่องนี้ไม่มีเสียงภาษาไทย ผู้ปกครองเพิ่มได้ในการตั้งค่า (แปลงข้อความเป็นเสียง)","这台设备没有中文语音。家长可以在手机设置（文字转语音）里添加。");
-  view.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{cat=b.dataset.cat;S.fcat=cat;save();render()});
+  view.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{cat=b.dataset.cat;S[KEY]=cat;save();render()});
   {const on=view.querySelector("[data-cat][aria-pressed=true]"),row=on&&on.parentElement;if(row)row.scrollLeft=on.offsetLeft-row.offsetLeft-16}
   const dk=$("#deck");
   const step=()=>(dk.children[0].offsetWidth+16)||1;
@@ -1209,14 +1228,14 @@ function flashGame(){
  }
  /* end of a deck: a celebration, no score */
  function finish(){confetti();sfx("fanfare");{const h=H();if(!h.fc.includes(cat))h.fc.push(cat);save()}
-  const keys=Object.keys(cats),nextCat=keys[(keys.indexOf(cat)+1)%keys.length]||"all";
+  const keys=Object.keys(CAT),nextCat=keys[(keys.indexOf(cat)+1)%keys.length]||"all";
   openModal(`<div style="text-align:center"><div style="font-size:64px">🎉</div><h2>${t("Well done!","เก่งมาก!")}</h2>
-   <p>${t(`You looked at every ${cats[cat][0].toLowerCase()} card!`,`หนูดูการ์ด${cats[cat][1]}ครบทุกใบแล้ว!`,`你看完了所有“${ZH[cats[cat][0]]}”卡片！`)}</p>
+   <p>${t(`You looked at every ${CAT[cat][0].toLowerCase()} card!`,`หนูดูการ์ด${CAT[cat][1]}ครบทุกใบแล้ว!`,`你看完了所有“${ZH[CAT[cat][0]]}”卡片！`)}</p>
    <div class="stack"><button class="big" id="fAgain">${t("Again","อีกครั้ง")}</button>
-   <button class="big teal" id="fNext">${t(`Next: ${cats[nextCat][0]}`,`ต่อไป: ${cats[nextCat][1]}`,`下一个：${ZH[cats[nextCat][0]]}`)}</button>
+   <button class="big teal" id="fNext">${t(`Next: ${CAT[nextCat][0]}`,`ต่อไป: ${CAT[nextCat][1]}`,`下一个：${ZH[CAT[nextCat][0]]}`)}</button>
    <button class="big ghost" id="fHome">${t("Home","หน้าแรก")}</button></div></div>`);
   $("#fAgain").onclick=()=>{closeModal();if(spend())render()};
-  $("#fNext").onclick=()=>{closeModal();cat=nextCat;S.fcat=cat;save();if(spend())render()};
+  $("#fNext").onclick=()=>{closeModal();cat=nextCat;S[KEY]=cat;save();if(spend())render()};
   $("#fHome").onclick=()=>{closeModal();home()}}
  render();
 }
@@ -1225,6 +1244,270 @@ function flashGame(){
 document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{setLang(b.dataset.l);if(view.querySelector("#voiceNote"))flashGame()});
 $("#homeBtn").onclick=home;$("#who").onclick=()=>board();
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!overlay.hidden)closeModal()});
+/* ===================== MORE GAMES (no stars; each costs ⚡1) =====================
+   Feelings, Number Fun, Shape Hunter, Alphabets (Thai ก–ฮ + pinyin, in the flashcard engine),
+   Be Kind, Tracing, Patterns, Bedtime Story. Text is {en,th,zh}; T() shows it in the chosen language. */
+const T=o=>t(o.en,o.th,o.zh);
+const MORE=[
+ {id:"feel",ic:"😊",n:{en:"Feelings",th:"อารมณ์",zh:"情绪"},bg:"#ff9f43"},
+ {id:"num",ic:"🔢",n:{en:"Number Fun",th:"สนุกกับตัวเลข",zh:"数字乐园"},bg:"#2fa84f"},
+ {id:"shape",ic:"🔺",n:{en:"Shape Hunter",th:"นักล่ารูปทรง",zh:"形状猎人"},bg:"#1e63d6"},
+ {id:"alpha",ic:"ก",n:{en:"Alphabets",th:"ตัวอักษร",zh:"字母"},bg:"#8e44c9"},
+ {id:"kind",ic:"💛",n:{en:"Be Kind",th:"มีน้ำใจ",zh:"做个好孩子"},bg:"#e83f6f"},
+ {id:"trace",ic:"✏️",n:{en:"Tracing",th:"ฝึกเขียน",zh:"描一描"},bg:"#18a7b5"},
+ {id:"pat",ic:"🧩",n:{en:"Patterns",th:"อะไรต่อไป",zh:"找规律"},bg:"#ff6fae"},
+ {id:"bed",ic:"🌙",n:{en:"Bedtime Story",th:"นิทานก่อนนอน",zh:"睡前故事"},bg:"#3b3f8f"}
+];
+const moreName=id=>MORE.find(m=>m.id===id).n;
+function playMore(id){({feel:feelGame,num:numGame,shape:shapeGame,alpha:()=>flashGame("alpha"),kind:kindGame,trace:traceGame,pat:patGame,bed:bedGame})[id]()}
+const nOptAge=()=>({"3":2,"5":3,"7":4})[ageOf()];
+const kidName=()=>{const k=KIDS[Math.random()*KIDS.length|0];return{en:k[0],th:k[1],zh:k[3]}};
+const fill=(o,N)=>({en:o.en.replace(/\{N\}/g,N.en),th:o.th.replace(/\{N\}/g,N.th),zh:o.zh.replace(/\{N\}/g,N.zh)});
+const sayT=o=>speak(o.en,o.th,o.zh);
+
+/* shared end screen */
+function endScreen(id,score,total,again,extra=""){
+ const h=H();h.og=h.og||[];if(!h.og.includes(id))h.og.push(id);save();
+ confetti();sfx("fanfare");
+ view.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:64px">🎉</div>
+  <h2>${score>=total*.7?t("Amazing!","เก่งมาก!"):t("Good try!","พยายามได้ดี!")}</h2>
+  <p class="small">${T(moreName(id))}</p>
+  ${total?`<div class="score">${score} / ${total}</div>`:""}${extra}
+  <div class="stack" style="margin-top:14px"><button class="big" id="eAgain">${t("Play again","เล่นอีกครั้ง")}</button>
+  <button class="big ghost" id="eHome">${t("Home","หน้าแรก")}</button></div></div>`;
+ $("#eAgain").onclick=again;$("#eHome").onclick=home;
+}
+
+/* shared quiz engine: rounds = [{q:{en,th,zh}, show:html, opts:[{html,key}], right:key, why?:{en,th,zh}}] */
+function quiz(id,rounds,again){
+ setHome(false);let r=0,score=0;const res=[];
+ function draw(){const R=rounds[r];let done=false;
+  const n=Math.min(R.opts.length,R.keepAll?R.opts.length:nOptAge());
+  const opts=shuffle([R.opts.find(o=>o.key===R.right),...shuffle(R.opts.filter(o=>o.key!==R.right)).slice(0,n-1)]);
+  view.innerHTML=`<div class="progress">${rounds.map((_,k)=>`<i class="${res[k]===true?"ok":res[k]===false?"no":k===r?"now":""}"></i>`).join("")}</div>
+   <div class="card" style="text-align:center">${R.show||""}<div class="q">${T(R.q)}</div><div class="mini" style="justify-content:center">${speakBtn("sayR")}</div></div>
+   <div class="grid2">${opts.map(o=>`<button class="ans" data-k="${o.key}">${o.html}</button>`).join("")}</div><p class="msg" id="qmsg" aria-live="polite"></p>`;
+  const sayR=()=>sayT(R.say||R.q);$("#sayR").onclick=sayR;later(sayR,300);
+  view.querySelectorAll(".ans").forEach(b=>b.onclick=()=>{if(done)return;done=true;const ok=b.dataset.k===String(R.right);
+   b.classList.add(ok?"right":"wrong");sfx(ok?"correct":"wrong");
+   if(!ok){const c=view.querySelector(`.ans[data-k="${R.right}"]`);c&&c.classList.add("right")}
+   res[r]=ok;if(ok)score++;
+   if(R.why){$("#qmsg").innerHTML=T(R.why);later(()=>sayT(R.why),500)}
+   later(()=>{r++;r<rounds.length?draw():endScreen(id,score,rounds.length,again)},R.why?3200:ok?1100:1900)});
+ }
+ draw();
+}
+
+/* ---------- 1. FEELINGS ---------- */
+const FEEL=[["happy","😊","Happy","มีความสุข","开心"],["sad","😢","Sad","เสียใจ","难过"],["angry","😠","Angry","โกรธ","生气"],["scared","😨","Scared","กลัว","害怕"],
+ ["surprised","😲","Surprised","ประหลาดใจ","惊讶"],["sleepy","😴","Sleepy","ง่วงนอน","困"],["shy","😳","Shy","เขินอาย","害羞"],["excited","🤩","Excited","ตื่นเต้น","兴奋"]];
+const SITU=[
+ ["happy","{N} gets a hug from Grandma.","{N}ได้กอดจากคุณยาย","外婆抱了抱{N}。"],
+ ["sad","{N}'s ice cream falls on the ground.","ไอศกรีมของ{N}หล่นพื้น","{N}的冰淇淋掉在地上了。"],
+ ["angry","Someone breaks {N}'s sand castle on purpose.","มีคนตั้งใจทำปราสาททรายของ{N}พัง","有人故意弄坏了{N}的沙堡。"],
+ ["scared","{N} hears loud thunder in the night.","{N}ได้ยินเสียงฟ้าร้องดังตอนกลางคืน","{N}晚上听到很响的打雷声。"],
+ ["surprised","{N} opens a box and a toy jumps out!","{N}เปิดกล่องแล้วของเล่นเด้งออกมา!","{N}打开盒子，一个玩具跳了出来！"],
+ ["sleepy","{N} played all day and it is very late.","{N}เล่นมาทั้งวัน และตอนนี้ดึกมากแล้ว","{N}玩了一整天，现在已经很晚了。"],
+ ["shy","{N} meets a new class for the first time.","{N}เจอเพื่อนห้องใหม่เป็นครั้งแรก","{N}第一次见到新班级的同学。"],
+ ["excited","Tomorrow {N} is going to the zoo!","พรุ่งนี้{N}จะได้ไปสวนสัตว์!","明天{N}要去动物园了！"],
+ ["happy","{N} finds the missing puzzle piece.","{N}หาชิ้นจิ๊กซอว์ที่หายไปเจอแล้ว","{N}找到了丢失的拼图块。"],
+ ["sad","{N}'s best friend moves to another city.","เพื่อนสนิทของ{N}ย้ายไปอยู่เมืองอื่น","{N}最好的朋友搬到别的城市去了。"],
+ ["angry","Someone takes {N}'s toy without asking.","มีคนเอาของเล่นของ{N}ไปโดยไม่ขอ","有人没问就拿走了{N}的玩具。"],
+ ["scared","A big dog barks loudly at {N}.","หมาตัวใหญ่เห่าเสียงดังใส่{N}","一只大狗对着{N}大声叫。"],
+ ["excited","{N} gets a new bike for a birthday!","{N}ได้จักรยานคันใหม่เป็นของขวัญวันเกิด!","{N}生日收到了一辆新自行车！"],
+ ["sleepy","{N} yawns after a long trip.","{N}หาวหลังจากเดินทางไกล","长途旅行后，{N}打了个哈欠。"],
+ ["surprised","Friends shout \"Surprise!\" at {N}'s party.","เพื่อน ๆ ตะโกนว่า \"เซอร์ไพรส์!\" ในงานปาร์ตี้ของ{N}","在{N}的派对上，朋友们大喊：“惊喜！”"],
+ ["shy","Everyone watches {N} sing alone on the stage.","ทุกคนมอง{N}ร้องเพลงคนเดียวบนเวที","大家都看着{N}一个人在台上唱歌。"]];
+const fOpt=f=>({key:f[0],html:`<span style="font-size:30px">${f[1]}</span><br>${t(f[2],f[3],f[4])}`});
+function feelGame(){if(!spend())return;
+ const rounds=Array.from({length:8},(_,k)=>{const kind=k%3;
+  if(kind===0){const f=FEEL[Math.random()*FEEL.length|0];
+   return{q:{en:`Which face is ${f[2].toLowerCase()}?`,th:`หน้าไหน${f[3]}`,zh:`哪张脸是${f[4]}的？`},right:f[0],opts:FEEL.map(x=>({key:x[0],html:`<span style="font-size:52px">${x[1]}</span>`}))}}
+  if(kind===1){const f=FEEL[Math.random()*FEEL.length|0];
+   return{show:`<div style="font-size:96px;line-height:1.1">${f[1]}</div>`,q:{en:"How does this face feel?",th:"หน้านี้รู้สึกอย่างไร",zh:"这张脸是什么心情？"},right:f[0],opts:FEEL.map(fOpt)}}
+  const s=SITU[Math.random()*SITU.length|0],N=kidName(),txt=fill({en:s[1],th:s[2],zh:s[3]},N);
+  return{show:`<p style="font-size:21px;font-weight:700">${T(txt)}</p>`,q:{en:`How does ${N.en} feel?`,th:`${N.th}รู้สึกอย่างไร`,zh:`${N.zh}有什么感受？`},
+   say:{en:txt.en+` How does ${N.en} feel?`,th:txt.th+` ${N.th}รู้สึกอย่างไร`,zh:txt.zh+`${N.zh}有什么感受？`},right:s[0],opts:FEEL.map(fOpt)}});
+ quiz("feel",rounds,feelGame);
+}
+
+/* ---------- 2. NUMBER FUN ---------- */
+const OBJ=["🍎","🐟","⭐","🎈","🐥","🍓","🚗","🌸"];
+const pics=(n,e)=>`<div style="font-size:30px;line-height:1.25;max-width:300px;margin:0 auto">${e.repeat(n)}</div>`;
+const numOpts=(right,lo,hi)=>{const s=new Set([right]);let d=1;while(s.size<4){[right-d,right+d].forEach(v=>{if(v>=lo&&v<=hi&&s.size<4)s.add(v)});d++;if(d>30)break}
+ return[...s].map(v=>({key:v,html:`<span style="font-size:32px">${v}</span>`}))};
+function numGame(){if(!spend())return;
+ const age=ageOf(),max=age==="3"?5:age==="5"?10:12,R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+ const kinds=age==="3"?["count","more"]:age==="5"?["count","more","add"]:["count","add","sub","more"];
+ const rounds=Array.from({length:8},(_,k)=>{const kind=kinds[k%kinds.length],e=OBJ[Math.random()*OBJ.length|0];
+  if(kind==="count"){const n=R(1,max);return{show:pics(n,e),q:{en:"How many?",th:"มีกี่อัน",zh:"有几个？"},right:n,opts:numOpts(n,1,max+3)}}
+  if(kind==="more"){let a=R(1,max),b=R(1,max);while(b===a)b=R(1,max);const e2=OBJ[(OBJ.indexOf(e)+1)%OBJ.length];
+   return{q:{en:"Which group has more?",th:"กลุ่มไหนมีมากกว่า",zh:"哪一组更多？"},right:a>b?"a":"b",keepAll:true,
+    opts:[{key:"a",html:pics(a,e)},{key:"b",html:pics(b,e2)}]}}
+  if(kind==="add"){const hi=age==="5"?5:9,a=R(1,hi-1),b=R(1,Math.min(hi,10-a));
+   return{show:`${pics(a,e)}<div style="font-size:30px;font-weight:900">+</div>${pics(b,e)}`,q:{en:`${a} + ${b} = ?`,th:`${a} + ${b} = ?`,zh:`${a} + ${b} = ?`},
+    say:{en:`${a} plus ${b}`,th:`${a} บวก ${b}`,zh:`${a}加${b}`},right:a+b,opts:numOpts(a+b,1,20)}}
+  const a=R(3,10),b=R(1,a-1);
+  return{show:`<div style="font-size:30px;line-height:1.25">${e.repeat(a-b)}<span style="opacity:.25">${e.repeat(b)}</span></div>`,
+   q:{en:`There are ${a}. ${b} go away. How many are left?`,th:`มี ${a} อัน หายไป ${b} อัน เหลือกี่อัน`,zh:`有${a}个，走了${b}个，还剩几个？`},right:a-b,opts:numOpts(a-b,0,10)}});
+ quiz("num",rounds,numGame);
+}
+
+/* ---------- 3. KINDNESS ---------- */
+const KIND=[
+ ["{N}'s friend falls down and cries.","เพื่อนของ{N}หกล้มและร้องไห้","{N}的朋友摔倒了，哭了起来。",
+  ["Help and ask \"Are you OK?\"","ช่วยพยุงและถามว่า \"เป็นอะไรไหม\"","扶起他，问“你没事吧？”"],["Laugh","หัวเราะ","哈哈大笑"],["Walk away","เดินหนีไป","走开"],
+  ["Helping shows we care.","การช่วยเหลือแสดงว่าเราใส่ใจ","帮助别人表示我们关心他们。"]],
+ ["{N} has two cookies. A friend has none.","{N}มีคุกกี้ 2 ชิ้น เพื่อนไม่มีเลย","{N}有两块饼干，朋友一块也没有。",
+  ["Share one cookie","แบ่งให้เพื่อน 1 ชิ้น","分给朋友一块"],["Eat both quickly","รีบกินทั้งสองชิ้น","赶快把两块都吃掉"],["Hide the cookies","ซ่อนคุกกี้ไว้","把饼干藏起来"],
+  ["Sharing makes friends happy.","การแบ่งปันทำให้เพื่อนมีความสุข","分享让朋友开心。"]],
+ ["{N} bumps into someone by mistake.","{N}เดินชนคนอื่นโดยไม่ตั้งใจ","{N}不小心撞到了别人。",
+  ["Say \"Sorry!\"","พูดว่า \"ขอโทษนะ\"","说“对不起！”"],["Say nothing","เงียบไม่พูดอะไร","什么也不说"],["Push back","ผลักกลับ","推回去"],
+  ["Saying sorry fixes mistakes.","การขอโทษช่วยแก้ไขความผิดพลาด","说对不起可以弥补错误。"]],
+ ["Grandma gives {N} a present.","คุณยายให้ของขวัญ{N}","外婆送给{N}一份礼物。",
+  ["Say \"Thank you!\"","พูดว่า \"ขอบคุณ\"","说“谢谢！”"],["Grab it and run","คว้าแล้ววิ่งหนี","抢过来就跑"],["Say \"I don't like it\"","พูดว่า \"ไม่ชอบเลย\"","说“我不喜欢”"],
+  ["Saying thank you is polite.","การขอบคุณเป็นมารยาทที่ดี","说谢谢是有礼貌的。"]],
+ ["Toys are all over the floor after playing.","หลังเล่นเสร็จ ของเล่นกระจายเต็มพื้น","玩完以后，玩具撒了一地。",
+  ["Help put them away","ช่วยกันเก็บของเล่น","帮忙把玩具收好"],["Leave them there","ทิ้งไว้อย่างนั้น","就放在那里"],["Kick them under the bed","เตะเข้าใต้เตียง","踢到床底下"],
+  ["Tidying up helps everyone.","การเก็บของช่วยทุกคน","收拾整齐对大家都好。"]],
+ ["A new kid is sitting alone at lunch.","เด็กใหม่นั่งกินข้าวคนเดียว","一个新同学一个人坐着吃午饭。",
+  ["Invite them to sit together","ชวนมานั่งด้วยกัน","邀请他一起坐"],["Point and whisper","ชี้แล้วกระซิบกัน","指着他小声说话"],["Ignore them","ไม่สนใจ","不理他"],
+  ["Including others makes them feel welcome.","การชวนเพื่อนทำให้เขารู้สึกอบอุ่น","邀请别人会让他觉得受欢迎。"]],
+ ["{N} wants the swing, but a friend is on it.","{N}อยากเล่นชิงช้า แต่เพื่อนเล่นอยู่","{N}想荡秋千，可是朋友正在玩。",
+  ["Wait for a turn","รอให้ถึงตาตัวเอง","排队等一等"],["Pull the friend off","ดึงเพื่อนลงมา","把朋友拉下来"],["Cry loudly","ร้องไห้เสียงดัง","大声哭闹"],
+  ["Taking turns is fair.","การผลัดกันเล่นยุติธรรมกับทุกคน","轮流玩才公平。"]],
+ ["Mom is carrying heavy bags.","แม่ถือถุงหนัก ๆ หลายใบ","妈妈提着很重的袋子。",
+  ["Help carry a small bag","ช่วยถือถุงใบเล็ก","帮忙提一个小袋子"],["Keep playing games","เล่นเกมต่อ","继续玩游戏"],["Ask for a snack","ขอขนม","要零食吃"],
+  ["Helping at home shows love.","การช่วยงานบ้านแสดงความรัก","帮家里做事表示爱。"]],
+ ["{N} finds a wallet on the ground.","{N}เจอกระเป๋าสตางค์ตกอยู่ที่พื้น","{N}在地上捡到一个钱包。",
+  ["Give it to a grown-up","เอาไปให้ผู้ใหญ่","交给大人"],["Keep the money","เก็บเงินไว้เอง","把钱留着自己用"],["Throw it away","โยนทิ้ง","扔掉"],
+  ["Being honest is right.","ความซื่อสัตย์เป็นสิ่งที่ถูกต้อง","诚实是对的。"]],
+ ["A friend's block tower falls down.","หอคอยบล็อกของเพื่อนล้มลง","朋友搭的积木塔倒了。",
+  ["Help build it again","ช่วยกันต่อใหม่","帮他重新搭"],["Say \"Ha ha!\"","พูดว่า \"ฮ่า ๆ\"","说“哈哈！”"],["Knock it more","เตะให้พังอีก","把它踢得更乱"],
+  ["Helping friends makes us a team.","การช่วยเพื่อนทำให้เราเป็นทีม","帮助朋友，我们就是一个团队。"]],
+ ["A little bird is hurt in the garden.","นกตัวเล็กบาดเจ็บอยู่ในสวน","花园里有一只受伤的小鸟。",
+  ["Tell a grown-up to help","บอกผู้ใหญ่ให้มาช่วย","告诉大人来帮忙"],["Poke it with a stick","เอาไม้จิ้ม","用棍子戳它"],["Chase it","ไล่จับ","追它"],
+  ["Being gentle with animals is kind.","การอ่อนโยนกับสัตว์คือความใจดี","温柔对待动物是善良的。"]],
+ ["The teacher is talking.","คุณครูกำลังพูด","老师正在讲话。",
+  ["Listen quietly","ฟังอย่างตั้งใจ","安静地听"],["Shout loudly","ตะโกนเสียงดัง","大声喊叫"],["Run around","วิ่งไปมา","到处乱跑"],
+  ["Listening shows respect.","การตั้งใจฟังแสดงความเคารพ","认真听是尊重别人。"]]];
+const tri=a=>({en:a[0],th:a[1],zh:a[2]});
+function kindGame(){if(!spend())return;
+ const rounds=shuffle(KIND).slice(0,6).map(s=>{const N=kidName(),sit=fill({en:s[0],th:s[1],zh:s[2]},N);
+  return{show:`<p style="font-size:21px;font-weight:700">${T(sit)}</p>`,q:{en:"What is the kind thing to do?",th:"ควรทำอย่างไรดี",zh:"怎样做才是友善的？"},
+   say:{en:sit.en+" What is the kind thing to do?",th:sit.th+" ควรทำอย่างไรดี",zh:sit.zh+"怎样做才是友善的？"},
+   right:0,opts:[3,4,5].map((k,i)=>({key:i,html:`<span style="font-size:18px">${T(tri(s[k]))}</span>`})),why:tri(s[6])}});
+ quiz("kind",rounds,kindGame);
+}
+
+/* ---------- 4. PATTERNS ---------- */
+const PSETS=[["🍎","🍌","🍇","🍓"],["🐶","🐱","🐰","🐸"],["🔴","🔵","🟡","🟢"],["⭐","🌙","☀️","☁️"],["🚗","🚌","🚲","✈️"]];
+function patGame(){if(!spend())return;
+ const age=ageOf(),types=age==="3"?["AB"]:age==="5"?["AB","AAB","ABB"]:["ABC","AABB","AAB","ABB","NUM"];
+ const rounds=Array.from({length:8},(_,k)=>{const ty=types[k%types.length];
+  if(ty==="NUM"){const st=[2,5,10][Math.random()*3|0],a=st*(1+(Math.random()*2|0)),seq=[0,1,2,3].map(i=>a+i*st),ans=a+4*st;
+   return{show:`<div style="font-size:30px;font-weight:900">${seq.join(", ")}, ❓</div>`,q:{en:"What number comes next?",th:"เลขอะไรต่อไป",zh:"下一个数是多少？"},right:ans,opts:numOpts(ans,0,100).map(o=>({key:o.key,html:o.html})).concat([]).filter((o,i,a)=>a.findIndex(x=>x.key===o.key)===i)}}
+  const set=shuffle(PSETS[Math.random()*PSETS.length|0]),unit=[...ty].map(c=>set[c.charCodeAt(0)-65]);
+  const len=Math.max(6,unit.length*2+(unit.length>2?1:0)),seq=Array.from({length:len},(_,i)=>unit[i%unit.length]),ans=unit[len%unit.length];
+  return{show:`<div style="font-size:34px;letter-spacing:4px;line-height:1.4">${seq.join("")}❓</div>`,q:{en:"What comes next?",th:"อะไรมาต่อไป",zh:"下一个是什么？"},
+   right:ans,opts:set.map(e=>({key:e,html:`<span style="font-size:44px">${e}</span>`}))}});
+ quiz("pat",rounds,patGame);
+}
+
+/* ---------- 5. SHAPE HUNTER (camera: the child lines up a real object with the outline and taps "Got it!") ---------- */
+const HUNT=[["circle",{en:"CIRCLE",th:"วงกลม",zh:"圆形"},{en:"a plate, a clock, a coin",th:"จาน นาฬิกา เหรียญ",zh:"盘子、钟、硬币"},["⚽","🍪","🕒","🍩"]],
+ ["square",{en:"SQUARE",th:"สี่เหลี่ยมจัตุรัส",zh:"正方形"},{en:"a tile, a box, a cushion",th:"กระเบื้อง กล่อง หมอนอิง",zh:"瓷砖、盒子、靠垫"},["🎁","🧇","🔲","🟧"]],
+ ["triangle",{en:"TRIANGLE",th:"สามเหลี่ยม",zh:"三角形"},{en:"a sandwich half, a roof, a sign",th:"แซนด์วิชครึ่งชิ้น หลังคา ป้าย",zh:"半块三明治、屋顶、路牌"},["🍕","⛺","🔺","🍙"]],
+ ["rectangle",{en:"RECTANGLE",th:"สี่เหลี่ยมผืนผ้า",zh:"长方形"},{en:"a door, a book, a phone",th:"ประตู หนังสือ โทรศัพท์",zh:"门、书、手机"},["🚪","📱","📺","📕"]]];
+function shapeGame(){if(!spend())return;
+ setHome(false);stopCam();const myRun=run;const list=shuffle(HUNT);let r=0,found=[];
+ function next(){r++;r<list.length?draw():endScreen("shape",found.length,list.length,shapeGame,found.length?`<div class="finds">${found.map(f=>`<img alt="" src="${f}">`).join("")}</div>`:"")}
+ async function draw(){stopCam();const [id,name,ex,emo]=list[r];
+  view.innerHTML=`<div class="progress">${list.map((_,k)=>`<i class="${k<r?"ok":k===r?"now":""}"></i>`).join("")}</div>
+   <div class="target"><svg class="swatch" viewBox="0 0 100 100" style="background:var(--card);fill:var(--teal);stroke:var(--teal);padding:8px">${SHAPES[id]}</svg>
+   <div><h2>${t(`Find a ${name.en}!`,`หา${name.th}!`,`找一个${name.zh}！`)}</h2><p class="small">${t("Like","เช่น","比如")} ${T(ex)}</p><div class="mini">${speakBtn("sayS")}</div></div></div>
+   <div id="sstage"></div><p class="msg" id="smsg"></p>
+   <div class="mini" style="justify-content:center"><button class="chip" id="sskip">${t("Skip","ข้าม")} ›</button></div>`;
+  const sayS=()=>speak(`Find something shaped like a ${name.en.toLowerCase()}!`,`หาของที่เป็นรูป${name.th}`,`找一个${name.zh}的东西！`);$("#sayS").onclick=sayS;later(sayS,300);
+  $("#sskip").onclick=()=>{stopCam();next()};
+  try{if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw 0;
+   $("#sstage").innerHTML=`<div class="cam"><video id="svid" playsinline muted autoplay></video>
+    <svg viewBox="0 0 100 100" style="position:absolute;inset:12%;width:76%;height:76%;fill:none;stroke:#fff;stroke-width:2.5;stroke-dasharray:6 4;filter:drop-shadow(0 0 2px #000)">${SHAPES[id]}</svg></div>
+    <button class="big teal" id="snap" style="margin-top:12px">📸 ${t("Got it!","เจอแล้ว!","找到了！")}</button>`;
+   stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false});
+   if(myRun!==run){stopCam();return}
+   const v=$("#svid");v.srcObject=stream;await v.play().catch(()=>{});
+   $("#snap").onclick=()=>{const w=Math.min(v.videoWidth,v.videoHeight)||1;const img=thumbFrom(v,(v.videoWidth-w)/2,(v.videoHeight-w)/2,w);
+    stopCam();found.push(img);(P().shapes=[img,...(P().shapes||[])].slice(0,12));save();
+    confetti();sfx("found");$("#sstage").innerHTML=`<div class="found" style="position:static"><img alt="" src="${img}" style="border-color:var(--teal)"></div>`;
+    $("#smsg").innerHTML=t("Great finding!","หาเก่งมาก!","找得真棒！");speak("Great finding!","หาเก่งมาก!","找得真棒！");later(next,1800)};
+  }catch(e){stopCam();if(myRun!==run)return;
+   /* no camera: pick the picture with this shape */
+   const wrong=shuffle(HUNT.filter(h=>h[0]!==id)).map(h=>h[3][Math.random()*4|0]),right=emo[Math.random()*4|0];
+   const opts=shuffle([right,...wrong.slice(0,Math.max(1,nOptAge()-1))]);let done=false;
+   $("#sstage").innerHTML=`<p class="small" style="text-align:center">${t("Which one is this shape?","อันไหนเป็นรูปทรงนี้","哪一个是这个形状？")}</p><div class="grid2">${opts.map(o=>`<button class="ans" data-e="${o}"><span style="font-size:48px">${o}</span></button>`).join("")}</div>`;
+   view.querySelectorAll("#sstage .ans").forEach(b=>b.onclick=()=>{if(done)return;const ok=b.dataset.e===right;
+    b.classList.add(ok?"right":"wrong");sfx(ok?"correct":"wrong");if(ok){done=true;found.push("");later(next,1100)}else setTimeout(()=>b.classList.remove("wrong"),450)});
+  }}
+ draw();
+}
+
+/* ---------- 6. TRACING (finger over a grey letter; checked by how much of it is covered) ---------- */
+const TRACE={en:["A","B","C","D","E","H","L","M","O","S","T","Z"],th:["ก","ข","ค","ง","จ","ด","ต","บ","ป","ม","ร","ส"],zh:["一","二","三","十","人","大","小","口","山","日","月","木"]};
+function traceGame(){if(!spend())return;
+ setHome(false);const L=S.lang==="th"?"th":S.lang==="zh"?"zh":"en";
+ const items=[...shuffle(TRACE[L]).slice(0,3),...shuffle(["1","2","3","4","5","6","7","8","9"]).slice(0,2)];let r=0,score=0,tries=0;
+ const need=ageOf()==="3"?.4:ageOf()==="5"?.5:.6;
+ function draw(){const ch=items[r];tries=0;
+  view.innerHTML=`<div class="progress">${items.map((_,k)=>`<i class="${k<r?"ok":k===r?"now":""}"></i>`).join("")}</div>
+   <div class="card" style="text-align:center;padding:12px"><div class="q" style="margin:0 0 8px">${t("Trace it with your finger!","ลากนิ้วตามเส้นนะ!","用手指描一描！")}</div>
+   <canvas id="tc" width="600" height="600" style="width:100%;max-width:340px;aspect-ratio:1;touch-action:none;background:#fff;border-radius:20px;border:3px dashed var(--line)"></canvas></div>
+   <p class="msg" id="tmsg"></p><div class="row"><button class="big ghost" id="tClear">${t("Clear","ลบ","擦掉")}</button><button class="big teal" id="tDone">✓ ${t("Done","เสร็จ")}</button></div>`;
+  const c=$("#tc"),g=c.getContext("2d"),W=600,font=ch.length&&/[一-鿿]/.test(ch)?`bold 440px "PingFang SC","Noto Sans SC",sans-serif`:/[ก-๛]/.test(ch)?`bold 420px Prompt,"Noto Sans Thai",sans-serif`:`bold 460px Nunito,Arial,sans-serif`;
+  const mk=()=>{const m=document.createElement("canvas");m.width=m.height=W;return m};
+  const glyph=mk(),gg=glyph.getContext("2d");gg.font=font;gg.textAlign="center";gg.textBaseline="middle";gg.fillStyle="#000";gg.fillText(ch,W/2,W/2+20);
+  const ink=mk(),ig=ink.getContext("2d");ig.lineCap=ig.lineJoin="round";ig.lineWidth=46;ig.strokeStyle="#000";
+  const paint=()=>{g.clearRect(0,0,W,W);g.globalAlpha=.18;g.drawImage(glyph,0,0);g.globalAlpha=1;g.font=font;g.textAlign="center";g.textBaseline="middle";
+   g.setLineDash([10,14]);g.lineWidth=4;g.strokeStyle="#9aa";g.strokeText(ch,W/2,W/2+20);g.setLineDash([]);
+   g.globalAlpha=.85;g.globalCompositeOperation="source-over";const tmp=mk(),tg=tmp.getContext("2d");tg.drawImage(ink,0,0);tg.globalCompositeOperation="source-in";tg.fillStyle="#e83f6f";tg.fillRect(0,0,W,W);g.drawImage(tmp,0,0);g.globalAlpha=1};
+  paint();let down=false,last=null;
+  const pos=e=>{const b=c.getBoundingClientRect();return[(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*W/b.height]};
+  c.onpointerdown=e=>{down=true;last=pos(e);c.setPointerCapture(e.pointerId);ig.beginPath();ig.arc(last[0],last[1],1,0,7);ig.stroke();paint()};
+  c.onpointermove=e=>{if(!down)return;const p=pos(e);ig.beginPath();ig.moveTo(...last);ig.lineTo(...p);ig.stroke();last=p;paint()};
+  c.onpointerup=c.onpointercancel=()=>{down=false};
+  $("#tClear").onclick=()=>{ig.clearRect(0,0,W,W);paint()};
+  $("#tDone").onclick=()=>{const a=gg.getImageData(0,0,W,W).data,b=ig.getImageData(0,0,W,W).data;let T0=0,cov=0,inkN=0,out=0;
+   /* "near the letter" zone = the glyph grown by the pen width */
+   const zone=mk(),zg=zone.getContext("2d");zg.font=font;zg.textAlign="center";zg.textBaseline="middle";zg.lineWidth=70;zg.lineJoin="round";zg.strokeText(ch,W/2,W/2+20);zg.fillText(ch,W/2,W/2+20);const z=zg.getImageData(0,0,W,W).data;
+   for(let i=3;i<a.length;i+=16){if(a[i]>100){T0++;if(b[i]>0)cov++}if(b[i]>0){inkN++;if(z[i]<50)out++}}
+   const coverage=T0?cov/T0:0,outside=inkN?out/inkN:1;tries++;
+   if(coverage>=need&&outside<=.4){score++;confetti();sfx("found");$("#tmsg").innerHTML=t("Beautiful writing!","เขียนสวยมาก!","写得真漂亮！");
+    speak(`${ch}!`,TH_NAME[ch]||ch,ch);later(()=>{r++;r<items.length?draw():endScreen("trace",score,items.length,traceGame)},1500)}
+   else{sfx("wrong");$("#tmsg").innerHTML=tries>=2?t("Nice try! Let's do the next one.","เก่งแล้ว! ไปตัวต่อไปกัน","不错！我们写下一个吧。"):t("Follow the grey shape and cover more of it!","ลากตามเส้นสีเทาให้ทั่วอีกนิดนะ","沿着灰色的字多描一点！");
+    if(tries>=2)later(()=>{r++;r<items.length?draw():endScreen("trace",score,items.length,traceGame)},1500)}};
+ }
+ draw();
+}
+
+/* ---------- 7. BEDTIME STORY (calm, read slowly, no questions) ---------- */
+const BED={an:[["Panda","แพนด้า","熊猫"],["Bunny","กระต่าย","兔子"],["Bear","หมี","熊"],["Elephant","ช้าง","大象"],["Kitten","ลูกแมว","猫咪"],["Puppy","ลูกหมา","狗狗"],["Duckling","ลูกเป็ด","鸭子"],["Tiger","เสือ","老虎"],["Fox","จิ้งจอก","狐狸"],["Turtle","เต่า","乌龟"]],
+ pl:[["in the forest","ในป่า","森林里"],["on a farm","ในฟาร์ม","农场里"],["by the sea","ริมทะเล","海边"],["in a little house","ในบ้านหลังเล็ก","一座小房子里"],["near a river","ริมแม่น้ำ","小河边"]],
+ fr:[["the trees","ต้นไม้","大树"],["the flowers","ดอกไม้","花儿"],["Mom","แม่","妈妈"],["Dad","พ่อ","爸爸"],["the little fish","ปลาตัวน้อย","小鱼"],["the birds","นกน้อย","小鸟"]],
+ it:[["a soft blanket","ผ้าห่มนุ่ม ๆ","软软的被子"],["a teddy bear","ตุ๊กตาหมี","玩具熊"],["a fluffy pillow","หมอนนุ่มฟู","松软的枕头"]],
+ sk:[["the bright moon","พระจันทร์ดวงโต","明亮的月亮"],["the twinkling stars","ดาวระยิบระยับ","一闪一闪的星星"]],
+ dr:[["flying over the clouds","การบินเหนือก้อนเมฆ","在云朵上飞翔"],["a big rainbow","รุ้งกินน้ำสายใหญ่","一道大彩虹"],["playing at the beach","การเล่นที่ชายหาด","在海边玩耍"],["a garden full of fruit","สวนที่เต็มไปด้วยผลไม้","长满水果的花园"],["a sky full of kites","ท้องฟ้าที่เต็มไปด้วยว่าว","满天的风筝"]]};
+function bedGame(){if(!spend())return;
+ setHome(false);const pk=a=>a[Math.random()*a.length|0],A=pk(BED.an),pl=pk(BED.pl),[f1,f2]=shuffle(BED.fr),it=pk(BED.it),sk=pk(BED.sk),dr=pk(BED.dr),g=PR[Math.random()*2|0];
+ const st={en:`Little ${A[0]} lives ${pl[0]}. The sun goes down, and the sky turns orange. Little ${A[0]} has a warm bath and brushes ${g.p} teeth. ${cap(g.s)} says goodnight to ${f1[0]} and ${f2[0]}. Little ${A[0]} hugs ${it[0]} and looks at ${sk[0]}. ${cap(g.s)} closes ${g.p} eyes and dreams of ${dr[0]}. Goodnight, little ${A[0]}.`,
+  th:`${A[1]}น้อยอาศัยอยู่${pl[1]} ดวงอาทิตย์ตกดิน ท้องฟ้าเป็นสีส้ม ${A[1]}น้อยอาบน้ำอุ่น ๆ แล้วแปรงฟัน ${A[1]}น้อยบอกราตรีสวัสดิ์กับ${f1[1]}และ${f2[1]} ${A[1]}น้อยกอด${it[1]} แล้วมองดู${sk[1]} ${A[1]}น้อยหลับตาและฝันถึง${dr[1]} ราตรีสวัสดิ์นะ ${A[1]}น้อย`,
+  zh:`小${A[2]}住在${pl[2]}。太阳下山了，天空变成了橙色。小${A[2]}洗了个热水澡，刷了牙。小${A[2]}对${f1[2]}和${f2[2]}说晚安。小${A[2]}抱着${it[2]}，看着${sk[2]}。小${A[2]}闭上眼睛，梦见了${dr[2]}。晚安，小${A[2]}。`};
+ view.innerHTML=`<div class="card bedtime"><div style="font-size:54px;text-align:center">🌙✨</div><div class="story" style="font-size:22px;line-height:1.7">${T(st)}</div>
+  <div class="mini" style="justify-content:center">${speakBtn("sayB")}</div></div>
+  <button class="big" id="bDone" style="margin-top:14px;background:#3b3f8f">💤 ${t("Goodnight!","ราตรีสวัสดิ์!","晚安！")}</button>`;
+ const read=()=>speak(st.en,st.th,st.zh,.8);$("#sayB").onclick=read;later(read,500);
+ $("#bDone").onclick=()=>{hush();const h=H();h.og=h.og||[];if(!h.og.includes("bed"))h.og.push("bed");save();sfx("soft");home()};
+}
+
 setLang(S.lang);updStars();home();
 if(onlineOn()&&(S.wantOnline||/access_token|code=/.test(location.hash+location.search)))
  cloud().then(()=>{if(location.hash.includes("access_token"))history.replaceState(null,"",location.pathname+location.search);

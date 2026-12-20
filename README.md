@@ -11,6 +11,16 @@ The app is `index.html` plus two pictures in `art/`: no build step, works offlin
   0.5 ★ per right answer. 1000 stories are generated from 10 story templates; extra practice gives no stars.
 - **Flashcards (การ์ดคำศัพท์):** 117 cards in 10 categories (ABC, animals, fruits, colours, numbers 1–20, shapes,
   vehicles, my body, family) with speech, and Chinese characters with pinyin. Practice only: no score, no stars.
+- **More games** (practice only, no stars; each uses 1 ⚡ like the others; questions and number ranges follow the child's age):
+  - **Feelings (อารมณ์):** name the face, and choose how someone in a short situation feels.
+  - **Number Fun (สนุกกับตัวเลข):** counting, which is more, and simple adding and taking away.
+  - **Shape Hunter (นักล่ารูปทรง):** find a circle, square, triangle and rectangle around you with the camera and snap a photo
+    (no automatic shape check). Without a camera it becomes a tap game.
+  - **Alphabets:** the 44 Thai consonants ก–ฮ (with the letter name, e.g. กอ ไก่) and 23 Chinese pinyin initials, read aloud.
+  - **Be Kind (มีน้ำใจ):** 12 small everyday stories; pick the kind thing to do, with a short reason.
+  - **Tracing (ฝึกเขียน):** trace 3 letters in the chosen language and 2 numbers with a finger.
+  - **Patterns (อะไรต่อไป):** what comes next (AB, AAB, ABB, ABC, AABB, and number patterns for age 7).
+  - **Bedtime Story (นิทานก่อนนอน):** a short calm story on a dark screen, read slowly, ending with "Goodnight".
 - **Languages:** EN / ไทย / 中文 at the top. Everything, including the 1000 stories, is shown and read aloud in the chosen language.
 - **Settings (gear on Home):** sound on/off, and the reading voice and speed for each language (the best voice on the phone is picked automatically).
 
