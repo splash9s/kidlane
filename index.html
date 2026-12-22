@@ -34,7 +34,36 @@ header{display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-in
 .mtile{border:0;border-radius:22px;background:var(--c);color:#fff;font:900 18px Nunito,Prompt,"PingFang SC",sans-serif;padding:14px 8px;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 5px 0 rgba(0,0,0,.2);cursor:pointer;text-align:center}
 .mtile{position:relative}.mtile .lk{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.28);border-radius:99px;padding:2px 8px;font:800 12px Nunito,Prompt,sans-serif}
 .plus-list{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px;font-weight:700}.plus-price{font:900 30px Nunito,Prompt,sans-serif;color:var(--tang);text-align:center;margin:8px 0}.fine{font-size:12px;opacity:.75;line-height:1.45}.fine a{color:inherit}
-.mtile:active{transform:scale(.97)}.mtile .mi{font-size:38px;line-height:1;font-family:Prompt,sans-serif}
+.mtile:active{transform:scale(.97)}
+/* tiles with drawn icons */
+.mtile{overflow:hidden;box-shadow:inset 0 -6px 0 rgba(0,0,0,.14),0 5px 0 rgba(0,0,0,.2);min-height:118px}
+.mtile::after{content:"";position:absolute;right:-26px;top:0;bottom:0;width:60px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 8px,transparent 8px 18px);transform:skewX(-12deg);pointer-events:none}
+.mtile .mi svg{width:64px;height:64px;display:block}.mtile .mt{position:relative;z-index:1}
+.lkart{position:relative;width:120px;margin:0 auto}.lkart svg{width:120px;height:120px;display:block}.lkart span{position:absolute;right:-6px;bottom:4px;font-size:40px}
+.trophy-s svg{width:72px;height:72px;display:block}
+.l4{background:#7b4fd6}
+@media(max-width:430px){.logo{font-size:19px;gap:6px}}
+.logo .mark{width:30px;height:30px;flex:none;display:none}body.ingame .logo .mark{display:block}body.ingame .logo span,body.ingame .logo i{display:none}
+/* text that sits on the busy background gets a soft card behind it */
+.note,.count,.support .link{background:color-mix(in srgb,var(--card) 90%,transparent);border-radius:999px;padding:5px 14px;width:fit-content;max-width:100%;margin-inline:auto}
+.note{display:block;text-align:center}
+/* coloring */
+.ptitle{margin:4px 0 10px}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pthumb{position:relative;border:0;padding:8px 8px 10px;border-radius:22px;background:var(--card);box-shadow:0 5px 0 var(--line);cursor:pointer;display:grid;gap:6px;color:var(--ink);font:800 16px Nunito,Prompt,"PingFang SC",sans-serif}
+.pthumb .cpic{width:100%;height:auto;display:block}.pthumb.locked .cpic{opacity:.55}
+.plk{position:absolute;top:10px;right:12px;font-size:26px}
+.ptop{display:flex;align-items:center;gap:10px;margin-bottom:10px}.ptop b{flex:1;text-align:center;font-size:22px}
+.pwrap{background:var(--card);border-radius:24px;padding:8px;box-shadow:0 6px 0 var(--line)}
+.cpic.cbig{width:100%;height:auto;max-height:56vh;display:block;margin:0 auto;touch-action:manipulation}
+.cpic.cbig .rg{cursor:pointer}
+.cpic .pop{animation:pop .25s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{50%{transform:scale(1.04)}}
+.pal{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;margin-top:14px}
+.pc{aspect-ratio:1;min-height:34px;border-radius:50%;border:3px solid #fff;background:var(--p);box-shadow:0 3px 0 rgba(0,0,0,.25);cursor:pointer;padding:0}
+.pc[aria-checked=true]{outline:4px solid var(--ink);outline-offset:2px;transform:scale(1.08)}
+@media(prefers-reduced-motion:reduce){.cpic .pop{animation:none}}
+.mtile .mi{font-size:38px;line-height:1;font-family:Prompt,sans-serif}
 .card.bedtime{background:#1f2350;color:#f3efe0;box-shadow:0 6px 0 #11142e}.card.bedtime .chip{background:#33397a;color:#fff}
 .enp{margin-left:4px;padding-left:6px;border-left:2px solid rgba(59,38,0,.25)}.enp:empty{display:none}
 .tipbox{background:var(--card);border:3px dashed var(--teal);border-radius:18px;padding:12px 14px;margin:10px 0 14px;text-align:left}
@@ -184,7 +213,7 @@ details.parent a{display:block;color:var(--teal);font-weight:800;padding:10px 0;
 <div class="app" id="app">
   <header>
     <button class="iconbtn" id="homeBtn" aria-label="Home" hidden><svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="currentColor"/></svg></button>
-    <div class="logo"><span><b>Kid</b> Lane</span><i>คิดเล่น</i></div>
+    <div class="logo"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#ff7a3d"/><path d="M9 33 C16 24 24 22 31 7" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M9 33 C16 24 24 22 31 7" stroke="#ff7a3d" stroke-width="1.6" fill="none" stroke-dasharray="3 3"/><path d="M29 4 l1.6 3.6 3.9.4 -2.9 2.6 .8 3.9 -3.4 -2 -3.4 2 .8 -3.9 -2.9 -2.6 3.9 -.4 Z" fill="#ffd21f"/></svg><span><b>Kid</b> Lane</span><i>คิดเล่น</i></div>
     <button class="stars" id="who" aria-label="Player and stars"><span id="av" class="av"></span><svg width="18" height="18" viewBox="0 0 100 100"><polygon points="50,6 63,36 95,38 70,59 78,92 50,74 22,92 30,59 5,38 37,36" fill="#e65c00"/></svg><span id="starCount">0</span><span id="enPill" class="enp"></span></button>
     <div class="seg" role="group" aria-label="Language">
       <button data-l="en">EN</button><button data-l="th">ไทย</button><button data-l="zh" lang="zh">中文</button>
@@ -688,6 +717,8 @@ function parentGate(next){
 
 /* ===== HOME ===== */
 const art={
+ trophy:`<svg viewBox="0 0 120 120"><ellipse cx="60" cy="108" rx="30" ry="6" fill="rgba(0,0,0,.18)"/><path d="M34 30 Q12 30 16 50 Q20 64 38 64" stroke="#e08600" stroke-width="7" fill="none"/><path d="M86 30 Q108 30 104 50 Q100 64 82 64" stroke="#e08600" stroke-width="7" fill="none"/><path d="M32 22 H88 L84 58 Q80 78 60 80 Q40 78 36 58 Z" fill="#ff9f1c"/><path d="M40 28 Q40 56 50 70" stroke="#ffd27a" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="54" y="78" width="12" height="14" fill="#e08600"/><rect x="38" y="90" width="44" height="14" rx="4" fill="#8d5a3b"/><path d="M60 34 l5 10 11 1.5 -8 7.5 2 11 -10 -5.5 -10 5.5 2 -11 -8 -7.5 11 -1.5 Z" fill="#fff"/></svg>`,
+ paint:`<svg viewBox="0 0 120 120"><ellipse cx="60" cy="108" rx="40" ry="6" fill="rgba(0,0,0,.18)"/><path d="M58 18 C94 18 112 42 108 64 C105 80 88 76 82 84 C76 94 88 104 70 106 C36 108 12 86 12 60 C12 36 32 18 58 18 Z" fill="#fff3dc"/><circle cx="64" cy="82" r="8" fill="#7b4fd6"/><circle cx="36" cy="48" r="10" fill="#e53935"/><circle cx="60" cy="36" r="10" fill="#ffd21f"/><circle cx="86" cy="46" r="10" fill="#1e63d6"/><circle cx="34" cy="76" r="10" fill="#2fa84f"/><g transform="rotate(38 84 70)"><rect x="80" y="40" width="10" height="52" rx="5" fill="#8d5a3b"/><rect x="79" y="32" width="12" height="12" fill="#c9c9c9"/><path d="M79 32 Q85 12 91 32 Z" fill="#ff6fae"/></g></svg>`,
  memory:`<svg viewBox="0 0 120 120"><ellipse cx="60" cy="108" rx="40" ry="6" fill="rgba(0,0,0,.18)"/><path d="M22 30h36c4 0 6 3 6 6v62c-2-4-6-6-10-6H22z" fill="#fff"/><path d="M98 30H62c-4 0-6 3-6 6v62c2-4 6-6 10-6h32z" fill="#ffe7d6"/><path d="M30 44h24M30 54h24M30 64h18M66 44h24M66 54h24M66 64h16" stroke="#ff7a3d" stroke-width="4" stroke-linecap="round"/><circle cx="88" cy="24" r="14" fill="#ffc93c"/><path d="M82 24l4 4 8-9" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
  color:`<svg viewBox="0 0 120 120"><ellipse cx="60" cy="108" rx="40" ry="6" fill="rgba(0,0,0,.18)"/><circle cx="40" cy="44" r="20" fill="#e53935"/><circle cx="78" cy="40" r="17" fill="#ffd21f"/><circle cx="58" cy="76" r="21" fill="#2fa84f"/><circle cx="62" cy="58" r="30" fill="none" stroke="#fff" stroke-width="8"/><path d="M84 80l20 20" stroke="#fff" stroke-width="12" stroke-linecap="round"/><circle cx="33" cy="37" r="5" fill="rgba(255,255,255,.5)"/></svg>`,
  flash:`<svg viewBox="0 0 120 120"><ellipse cx="60" cy="108" rx="40" ry="6" fill="rgba(0,0,0,.18)"/><rect x="18" y="22" width="56" height="74" rx="10" fill="#ffc93c" transform="rotate(-12 46 59)"/><rect x="44" y="20" width="58" height="78" rx="10" fill="#fff"/><text x="73" y="66" text-anchor="middle" font-size="34" font-family="Nunito,sans-serif" font-weight="900" fill="#e83f6f">Aa</text><text x="73" y="88" text-anchor="middle" font-size="15" font-family="Prompt,sans-serif" font-weight="600" fill="#18a7b5">กขค</text></svg>`
@@ -712,11 +743,12 @@ function home(){
   <button class="lane l2 hero" data-go="color">${art.color}<div><div class="t">${t("Color Hunter","นักล่าสี")}</div><div class="s">${t("Use the camera to hunt for colours!","ใช้กล้องออกล่าหาสี!")}</div><div class="today">⭐ ${fmt(dayParts(P(),today()).c)} / 5 ${t("today","วันนี้")}</div>${(P().finds||[]).length?`<div class="strip">${P().finds.slice(0,5).map(f=>`<img alt="" src="${f.img}">`).join("")}</div>`:""}</div></button>
   <button class="lane l1" data-go="memory">${art.memory}<div><div class="t">${t("Memory Master","นักจำตัวน้อย")}</div><div class="s">${t("5 new stories every day","นิทานใหม่ 5 เรื่องทุกวัน")}</div><div class="today">⭐ ${fmt(dayParts(P(),today()).m)} / 5 ${t("today","วันนี้")}</div></div></button>
   <button class="lane l3" data-go="flash">${art.flash}<div><div class="t">${t("Flashcards","การ์ดคำศัพท์")}</div><div class="s">${t("Look, flip and listen","ดู พลิก และฟังเสียง")}</div></div></button>
+  <button class="lane l4" data-go="paint">${art.paint}<div><div class="t">${t("Coloring","ระบายสี","涂色")}</div><div class="s">${t("28 pictures in 7 groups","28 รูป 7 หมวด","7组共28张图画")}</div></div></button>
   <h2 style="margin:6px 0 10px">${t("More games","เกมอื่น ๆ","更多游戏")}</h2>
-  <div class="moregrid">${MORE.map(m=>`<button class="mtile" data-more="${m.id}" style="--c:${m.bg}"><span class="mi">${m.ic}</span>${T(m.n)}${lockBadge(m.id)}</button>`).join("")}</div>
-  <button class="lane board" id="boardBtn"><span class="trophy-s">🏆</span><div><div class="t">${t("Star Leaderboard","กระดานดาว")}</div><div class="s">${P().av} ${esc(P().name)} · ⭐ ${fmt(starsOf(P()))} · ${seasonName(seasonOf(today()))}</div></div></button>
+  <div class="moregrid">${MORE.map(m=>`<button class="mtile" data-more="${m.id}" style="--c:${m.bg}"><span class="mi">${MICON[m.id]}</span><span class="mt">${T(m.n)}</span>${lockBadge(m.id)}</button>`).join("")}</div>
+  <button class="lane board" id="boardBtn"><span class="trophy-s">${art.trophy}</span><div><div class="t">${t("Star Leaderboard","กระดานดาว")}</div><div class="s">${P().av} ${esc(P().name)} · ⭐ ${fmt(starsOf(P()))} · ${seasonName(seasonOf(today()))}</div></div></button>
   <div class="support"><button class="link" id="supBtn">${hasPlus()?"✓ "+t("Kid Lane Plus: all games unlocked","คิดเล่นพลัส: ปลดล็อกทุกเกมแล้ว","奇乐Plus：已解锁全部游戏"):"🔓 "+t("Unlock all games (grown-ups)","ปลดล็อกทุกเกม (ผู้ปกครอง)","解锁全部游戏（家长）")}</button></div>`;
- view.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>({memory:()=>memoryGame(),color:colorGame,flash:()=>flashGame()})[b.dataset.go]());
+ view.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>({memory:()=>memoryGame(),color:colorGame,flash:()=>flashGame(),paint:paintGame})[b.dataset.go]());
  view.querySelectorAll("[data-more]").forEach(b=>b.onclick=()=>playMore(b.dataset.more));
  $("#supBtn").onclick=()=>parentGate(plusModal);$("#setBtn").onclick=voiceSettings;$("#boardBtn").onclick=()=>board();
  view.scrollTop=0;
@@ -1140,7 +1172,8 @@ const MORE=[
  {id:"pat",ic:"🧩",n:{en:"Patterns",th:"อะไรต่อไป",zh:"找规律"},bg:"#ff6fae"},
  {id:"bed",ic:"🌙",n:{en:"Bedtime Story",th:"นิทานก่อนนอน",zh:"睡前故事"},bg:"#3b3f8f"}
 ];
-const moreName=id=>MORE.find(m=>m.id===id).n;
+const MICON={"feel": "<svg viewBox=\"0 0 120 120\"><ellipse cx=\"60\" cy=\"108\" rx=\"34\" ry=\"6\" fill=\"rgba(0,0,0,.2)\"/><circle cx=\"60\" cy=\"58\" r=\"40\" fill=\"#ffd21f\" stroke=\"#e8a400\" stroke-width=\"4\"/><ellipse cx=\"46\" cy=\"50\" rx=\"5\" ry=\"7\" fill=\"#3a2a1a\"/><ellipse cx=\"74\" cy=\"50\" rx=\"5\" ry=\"7\" fill=\"#3a2a1a\"/><path d=\"M40 66 Q60 88 80 66\" stroke=\"#3a2a1a\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"35\" cy=\"66\" r=\"7\" fill=\"#ff8fa3\" opacity=\".8\"/><circle cx=\"85\" cy=\"66\" r=\"7\" fill=\"#ff8fa3\" opacity=\".8\"/><path d=\"M34 38 Q42 26 56 23\" stroke=\"#fff\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" opacity=\".7\"/></svg>", "num": "<svg viewBox=\"0 0 120 120\"><ellipse cx=\"60\" cy=\"108\" rx=\"34\" ry=\"6\" fill=\"rgba(0,0,0,.2)\"/><rect x=\"20\" y=\"64\" width=\"38\" height=\"38\" rx=\"8\" fill=\"#e53935\"/><rect x=\"62\" y=\"64\" width=\"38\" height=\"38\" rx=\"8\" fill=\"#1e63d6\"/><rect x=\"41\" y=\"22\" width=\"38\" height=\"38\" rx=\"8\" fill=\"#ffd21f\"/><g font-family=\"Nunito,sans-serif\" font-weight=\"900\" font-size=\"28\" text-anchor=\"middle\" fill=\"#fff\"><text x=\"39\" y=\"93\">1</text><text x=\"81\" y=\"93\">2</text><text x=\"60\" y=\"51\" fill=\"#7a5200\">3</text></g></svg>", "shape": "<svg viewBox=\"0 0 120 120\"><ellipse cx=\"60\" cy=\"108\" rx=\"34\" ry=\"6\" fill=\"rgba(0,0,0,.2)\"/><rect x=\"16\" y=\"20\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#4fc3f7\" transform=\"rotate(-10 36 40)\"/><circle cx=\"80\" cy=\"66\" r=\"26\" fill=\"#ffd21f\"/><path d=\"M26 98 L52 48 L78 98 Z\" fill=\"#e53935\" stroke=\"#e53935\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M71 52 Q76 46 84 46\" stroke=\"#fff\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\" opacity=\".7\"/></svg>", "alpha": "<svg viewBox=\"0 0 120 120\"><ellipse cx=\"60\" cy=\"108\" rx=\"34\" ry=\"6\" fill=\"rgba(0,0,0,.2)\"/><rect x=\"56\" y=\"24\" width=\"48\" height=\"62\" rx=\"10\" fill=\"#ffd21f\" transform=\"rotate(12 80 55)\"/><text x=\"84\" y=\"70\" font-family=\"Nunito,sans-serif\" font-weight=\"900\" font-size=\"34\" text-anchor=\"middle\" fill=\"#7a5200\" transform=\"rotate(12 80 55)\">A</text><rect x=\"16\" y=\"22\" width=\"56\" height=\"74\" rx=\"12\" fill=\"#fff\" transform=\"rotate(-8 44 59)\"/><text x=\"44\" y=\"76\" font-family=\"Prompt,sans-serif\" font-weight=\"600\" font-size=\"46\" text-anchor=\"middle\" fill=\"#8e44c9\" transform=\"rotate(-8 44 59)\">ก</text></svg>", "kind": "<svg viewBox=\"0 0 120 120\"><ellipse cx=\"60\" cy=\"108\" rx=\"34\" ry=\"6\" fill=\"rgba(0,0,0,.2)\"/><path d=\"M60 100 C18 74 14 38 38 30 C51 26 60 36 60 44 C60 36 69 26 82 30 C106 38 102 74 60 100 Z\" fill=\"#ff4d6d\" stroke=\"#fff\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M36 46 Q38 38 47 36\" stroke=\"#fff\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" opacity=\".8\"/><path d=\"M96 12 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z\" fill=\"#ffd21f\"/></svg>", "trace": "<svg viewBox=\"0 0 120 120\"><ellipse cx=\"60\" cy=\"108\" rx=\"34\" ry=\"6\" fill=\"rgba(0,0,0,.2)\"/><path d=\"M24 98 L46 28 L68 98 M33 72 L59 72\" stroke=\"#fff\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"2 12\"/><g transform=\"rotate(-48 84 64)\"><path d=\"M50 56 L34 64 L50 72 Z\" fill=\"#f5d0a0\"/><path d=\"M39 61.5 L34 64 L39 66.5 Z\" fill=\"#3a2a1a\"/><rect x=\"50\" y=\"56\" width=\"50\" height=\"16\" fill=\"#ffd21f\"/><rect x=\"50\" y=\"56\" width=\"50\" height=\"5\" fill=\"#ffe680\"/><rect x=\"100\" y=\"56\" width=\"6\" height=\"16\" fill=\"#c9c9c9\"/><rect x=\"106\" y=\"56\" width=\"12\" height=\"16\" rx=\"4\" fill=\"#ff8fa3\"/></g></svg>", "pat": "<svg viewBox=\"0 0 120 120\"><ellipse cx=\"60\" cy=\"108\" rx=\"34\" ry=\"6\" fill=\"rgba(0,0,0,.2)\"/><path d=\"M8 66 H112\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"22\" cy=\"66\" r=\"13\" fill=\"#e53935\"/><rect x=\"40\" y=\"53\" width=\"26\" height=\"26\" rx=\"6\" fill=\"#ffd21f\"/><circle cx=\"84\" cy=\"66\" r=\"13\" fill=\"#e53935\"/><rect x=\"98\" y=\"50\" width=\"20\" height=\"32\" rx=\"7\" fill=\"rgba(255,255,255,.25)\" stroke=\"#fff\" stroke-width=\"3\" stroke-dasharray=\"5 4\"/><text x=\"108\" y=\"74\" font-family=\"Nunito,sans-serif\" font-weight=\"900\" font-size=\"20\" text-anchor=\"middle\" fill=\"#fff\">?</text></svg>", "bed": "<svg viewBox=\"0 0 120 120\"><ellipse cx=\"60\" cy=\"108\" rx=\"34\" ry=\"6\" fill=\"rgba(0,0,0,.2)\"/><path d=\"M64 16 A40 40 0 1 0 104 72 A32 32 0 0 1 64 16 Z\" fill=\"#ffd21f\"/><path d=\"M96 20 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5 Z\" fill=\"#fff\"/><circle cx=\"20\" cy=\"24\" r=\"3\" fill=\"#fff\"/><circle cx=\"108\" cy=\"52\" r=\"2.5\" fill=\"#fff\"/><path d=\"M20 98 q0 -14 16 -14 q4 -12 20 -10 q12 2 14 14 q12 0 12 10 q0 10 -12 10 H30 q-10 0 -10 -10 Z\" fill=\"#fff\"/></svg>"};
+const moreName=id=>id==="paint"?{en:"Coloring",th:"ระบายสี",zh:"涂色"}:MORE.find(m=>m.id===id).n;
 function playMore(id){
  const plus=hasPlus(),used=(S.tries||{})[id]||0;
  if(!plus&&used>=FREE_TRIES)return lockedScreen(id);
@@ -1395,6 +1428,128 @@ function bedGame(){if(!spend())return;
  $("#bDone").onclick=()=>{hush();const h=H();h.og=h.og||[];if(!h.og.includes("bed"))h.og.push("bed");save();sfx("soft");home()};
 }
 
+/* ===== COLORING BOOK: tap a part of the picture to fill it =====
+   Pictures are drawn in a 200×200 box. Parts: "c cx cy r" circle, "e cx cy rx ry" ellipse,
+   "r x y w h [rx]" rectangle, "s cx cy r" star, or an SVG path. The order is the drawing order.
+   l = outline-only lines, d = dark dots (eyes). The background is a part too. */
+const PCATS=[["animals","Animals","สัตว์","动物"],["ocean","Ocean","ใต้ทะเล","海洋"],["vehicles","Vehicles","ยานพาหนะ","交通工具"],
+ ["food","Yummy food","ของอร่อย","美食"],["dino","Dinosaurs","ไดโนเสาร์","恐龙"],["space","Space","อวกาศ","太空"],["home","Home & garden","บ้านและสวน","家和花园"]];
+const PICS=[
+ {id:"cat",c:"animals",n:["cat","แมว","猫"],p:["M140 160 C175 150 178 110 160 95 C155 92 150 96 154 102 C166 118 160 140 136 148 Z","e 100 145 45 40","M68 62 L72 28 L95 46 Z","M132 62 L128 28 L105 46 Z","M74 52 L76 36 L88 46 Z","M126 52 L124 36 L112 46 Z","c 100 80 38","e 100 152 24 26","e 82 182 14 8","e 118 182 14 8","M94 88 L106 88 L100 95 Z"],
+  l:["M100 95 Q100 102 92 103 M100 95 Q100 102 108 103","M58 86 L82 91 M58 98 L82 97 M142 86 L118 91 M142 98 L118 97"],d:["86 76 5","114 76 5"]},
+ {id:"owl",c:"animals",n:["owl","นกฮูก","猫头鹰"],p:["M58 66 L60 30 L86 54 Z","M142 66 L140 30 L114 54 Z","e 100 110 52 62","M52 96 Q30 140 64 164 Q68 130 60 98 Z","M148 96 Q170 140 136 164 Q132 130 140 98 Z","e 100 132 30 34","c 80 85 20","c 120 85 20","M93 100 L107 100 L100 114 Z","r 20 168 160 12 6"],
+  l:["M86 124 q7 6 14 0 q7 6 14 0 M82 140 q9 6 18 0 q9 6 18 0","M84 168 l-4 -8 M92 168 l0 -9 M108 168 l0 -9 M116 168 l4 -8"],d:["80 86 8","120 86 8"]},
+ {id:"turtle",c:"animals",n:["turtle","เต่า","乌龟"],p:["c 160 118 18","e 68 150 14 12","e 132 150 14 12","M40 132 L22 140 L40 144 Z","M40 140 Q45 70 100 68 Q155 70 160 140 Z","M85 92 L115 92 L126 112 L115 132 L85 132 L74 112 Z","e 58 118 10 14","e 142 118 10 14","r 34 134 132 12 6"],
+  l:["M164 126 q5 3 9 -2"],d:["167 112 3.5"]},
+ {id:"elephant",c:"animals",n:["elephant","ช้าง","大象"],p:["r 80 136 22 42 6","r 132 136 22 42 6","e 118 118 56 42","c 62 90 34","M36 98 Q22 130 28 160 Q32 170 42 164 Q38 132 52 110 Z","M72 66 Q108 58 106 98 Q102 126 72 118 Z","M44 114 Q52 126 64 122 L60 112 Z"],
+  l:["M172 112 q14 10 8 28"],d:["50 84 4"]},
+ {id:"fish",c:"ocean",n:["fish","ปลา","鱼"],p:["M75 70 Q95 36 124 68 Z","M88 128 Q100 154 116 128 Z","M140 100 L182 66 Q172 100 182 134 Z","e 95 100 55 38","e 100 100 9 36","e 124 100 7 30","c 62 92 10","c 30 60 7","c 40 38 5","c 26 22 4"],
+  l:["M76 78 Q86 100 76 122","M44 108 q6 4 12 0"],d:["60 92 4"]},
+ {id:"whale",c:"ocean",n:["whale","ปลาวาฬ","鲸鱼"],p:["r 0 166 200 34","M70 58 Q60 30 42 30 Q62 38 66 58 Z","M78 58 Q88 26 106 28 Q88 38 82 58 Z","M20 110 Q24 60 90 60 Q150 60 160 100 L190 76 Q186 110 192 140 L160 122 Q140 150 80 150 Q24 150 20 110 Z","M30 125 Q60 150 110 146 Q140 140 150 124 Q100 136 30 125 Z","M80 132 Q90 156 112 150 Q100 140 98 130 Z"],
+  l:["M0 166 q12 -8 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0","M28 116 q14 8 30 4"],d:["50 100 4"]},
+ {id:"octopus",c:"ocean",n:["octopus","ปลาหมึก","章鱼"],p:["M62 96 Q40 130 50 160 Q56 172 64 160 Q60 130 80 100 Z","M84 100 Q78 140 84 176 Q90 184 96 174 Q94 140 100 102 Z","M100 102 Q106 140 104 174 Q110 184 116 176 Q122 140 116 100 Z","M120 100 Q140 130 136 160 Q144 172 150 160 Q160 130 138 96 Z","e 100 100 42 14","M58 100 Q54 30 100 30 Q146 30 142 100 Z","c 84 72 11","c 116 72 11","c 100 44 6","c 124 54 4","c 76 52 4"],
+  l:["M92 88 q8 6 16 0"],d:["86 74 5","118 74 5"]},
+ {id:"crab",c:"ocean",n:["crab","ปู","螃蟹"],p:["r 0 170 200 30","M52 80 Q30 70 36 46 Q48 54 54 62 Q56 48 68 44 Q74 70 52 80 Z","M148 80 Q170 70 164 46 Q152 54 146 62 Q144 48 132 44 Q126 70 148 80 Z","e 100 128 46 32","c 84 76 8","c 116 76 8"],
+  l:["M60 120 L30 112 M60 132 L28 136 M62 144 L34 158 M140 120 L170 112 M140 132 L172 136 M138 144 L166 158","M72 106 L54 80 M128 106 L146 80","M88 98 L85 84 M112 98 L115 84","M90 136 q10 8 20 0"],d:["84 76 3.5","116 76 3.5"]},
+ {id:"car",c:"vehicles",n:["car","รถยนต์","汽车"],p:["r 0 166 200 34","M50 102 L68 66 Q72 60 80 60 L124 60 Q132 60 136 66 L156 102 Z","M20 140 L20 116 Q22 104 36 102 L164 102 Q180 104 182 118 L182 140 Q182 148 174 148 L28 148 Q20 148 20 140 Z","M64 98 L77 70 L97 70 L97 98 Z","M105 70 L124 70 Q128 70 130 74 L143 98 L105 98 Z","c 58 150 20","c 146 150 20","c 58 150 8","c 146 150 8","e 176 118 5 8","r 20 112 8 10 3"],
+  l:["M101 102 L101 140","M108 116 L120 116"]},
+ {id:"bus",c:"vehicles",n:["bus","รถบัส","公共汽车"],p:["r 0 170 200 30","r 16 60 170 98 14","r 16 112 120 12 0","r 28 72 30 30 4","r 64 72 30 30 4","r 100 72 30 30 4","r 142 72 32 72 4","c 52 160 17","c 150 160 17","c 52 160 6","c 150 160 6"],
+  l:["M158 72 L158 144"]},
+ {id:"boat",c:"vehicles",n:["sailboat","เรือใบ","帆船"],p:["r 0 150 200 50","c 166 36 18","r 97 22 6 118 2","M103 24 L126 31 L103 38 Z","M92 46 L92 132 L36 132 Z","M108 56 L108 132 L156 132 Z","M30 138 L170 138 L150 170 L50 170 Z","c 70 154 5","c 100 154 5","c 130 154 5"],
+  l:["M0 180 q12 -8 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0"]},
+ {id:"plane",c:"vehicles",n:["plane","เครื่องบิน","飞机"],p:["M20 170 q0 -18 20 -18 q6 -14 24 -10 q14 0 16 14 q14 2 12 14 Z","M134 46 q0 -14 16 -14 q6 -10 18 -6 q12 2 12 12 q10 2 8 12 Z","M96 86 L124 86 L104 54 L88 54 Z","M36 92 L28 58 L50 58 L64 88 Z","M30 100 Q30 86 50 86 L160 86 Q186 90 186 100 Q186 110 160 114 L50 114 Q30 114 30 100 Z","M160 89 Q176 92 181 99 L160 99 Z","c 142 97 5","c 126 97 5","c 110 97 5","M88 102 L128 102 L100 150 L80 150 Z"]},
+ {id:"icecream",c:"food",n:["ice cream","ไอศกรีม","冰淇淋"],p:["M68 100 L132 100 L100 182 Z","c 100 82 32","M70 88 Q72 110 80 104 Q86 98 92 108 Q98 118 104 106 Q112 98 118 108 Q126 112 130 88 Z","c 100 46 26","c 112 20 8"],
+  l:["M80 110 L112 150 M120 110 L88 150","M112 12 Q116 4 124 3","M90 38 l6 -3 M106 50 l5 3 M94 56 l-5 3 M114 36 l4 -4"]},
+ {id:"cupcake",c:"food",n:["cupcake","คัพเค้ก","纸杯蛋糕"],p:["c 104 38 10","M56 110 L144 110 L132 176 L68 176 Z","M48 112 Q40 92 60 86 Q58 64 82 62 Q86 40 106 46 Q128 42 128 64 Q152 66 146 88 Q164 96 152 112 Z"],
+  l:["M78 112 L82 176 M100 112 L100 176 M122 112 L118 176","M106 28 Q110 18 118 16","M70 92 l8 -2 M96 72 l6 4 M120 84 l7 -3 M86 100 l5 5 M130 100 l6 2"]},
+ {id:"melon",c:"food",n:["watermelon","แตงโม","西瓜"],p:["M20 80 A80 80 0 0 0 180 80 Z","M31 80 A69 69 0 0 0 169 80 Z","M40 80 A60 60 0 0 0 160 80 Z"],d:["72 100 3.5","100 110 3.5","128 100 3.5","86 126 3.5","114 126 3.5","100 92 3.5"]},
+ {id:"pizza",c:"food",n:["pizza","พิซซ่า","披萨"],p:["M50 60 Q100 44 150 60 L100 180 Z","M40 40 Q100 20 160 40 L150 60 Q100 44 50 60 Z","c 82 80 11","c 118 78 11","c 100 110 10","c 99 146 8","c 124 102 5","c 84 118 5"]},
+ {id:"trex",c:"dino",n:["T-rex","ทีเร็กซ์","霸王龙"],p:["M20 150 Q50 120 80 116 L86 140 Q50 150 20 150 Z","M82 130 L78 178 L100 178 L100 140 Z","M112 140 L112 178 L132 178 L126 134 Z","e 100 120 36 30","e 106 130 16 18","M110 60 Q112 40 140 40 L176 46 Q184 50 182 62 L176 70 L150 72 Q140 74 134 90 L118 100 Z","M128 108 Q140 112 142 120 Q136 122 126 116 Z"],
+  l:["M154 71 l3 5 l3 -5 l3 5 l3 -5 l3 5 l3 -5"],d:["150 52 4","176 52 2"]},
+ {id:"stego",c:"dino",n:["stegosaurus","สเตโกซอรัส","剑龙"],p:["M60 94 L70 62 L86 88 Z","M84 84 L98 50 L112 82 Z","M108 82 L124 52 L136 86 Z","M132 90 L148 64 L154 98 Z","M176 116 L184 98 L188 122 Z","M150 108 Q180 108 192 130 Q170 126 150 132 Z","r 66 120 20 46 6","r 126 120 20 46 6","M40 120 Q50 80 100 80 Q150 80 160 120 Q150 136 100 136 Q50 136 40 120 Z","M46 112 Q20 106 14 120 Q20 134 46 128 Z"],
+  l:["M16 125 q8 3 14 0"],d:["27 116 3"]},
+ {id:"longneck",c:"dino",n:["long-neck dinosaur","ไดโนเสาร์คอยาว","长颈龙"],p:["r 0 176 200 24","r 58 130 20 48 6","r 110 130 20 48 6","M40 130 Q10 140 6 170 Q24 150 50 146 Z","e 90 128 52 32","M110 110 Q120 60 140 34 L156 40 Q140 70 134 116 Z","e 156 34 20 13","c 76 118 7","c 98 112 6","c 92 138 5"],
+  l:["M164 40 q6 2 10 -2"],d:["161 30 3"]},
+ {id:"egg",c:"dino",n:["baby dinosaur","ไดโนเสาร์น้อย","恐龙宝宝"],p:["r 0 160 200 40","c 100 86 32","M62 118 Q54 108 60 100 Q68 104 70 114 Z","M138 118 Q146 108 140 100 Q132 104 130 114 Z","M50 120 Q50 172 100 172 Q150 172 150 120 L136 108 L122 124 L108 106 L94 124 L80 106 L66 124 Z","M72 64 Q100 30 128 64 L116 56 L106 66 L96 54 L86 66 Z","c 76 146 7","c 122 150 9","c 100 138 5"],
+  l:["M90 98 q10 8 20 0"],d:["88 84 4","112 84 4"]},
+ {id:"rocket",c:"space",n:["rocket","จรวด","火箭"],p:["s 36 46 12","s 166 72 9","s 40 140 8","M84 150 Q100 196 116 150 Z","M70 118 L46 156 L76 150 Z","M130 118 L154 156 L124 150 Z","M100 18 Q140 50 132 150 L68 150 Q60 50 100 18 Z","M100 18 Q122 34 128 60 L72 60 Q78 34 100 18 Z","c 100 94 17","c 100 94 10","r 94 126 12 28 4"]},
+ {id:"saturn",c:"space",n:["planet","ดาวเคราะห์","行星"],p:["s 30 36 10","s 176 168 9","s 40 172 7","c 168 36 12","e 100 110 88 24","c 100 100 52","M51 84 Q100 98 149 84 L151 96 Q100 110 49 96 Z","M12 110 A88 24 0 0 0 188 110 L172 110 A72 14 0 0 1 28 110 Z"]},
+ {id:"ufo",c:"space",n:["UFO","จานบิน","飞碟"],p:["s 30 40 10","s 172 30 8","M70 120 L40 190 L160 190 L130 120 Z","M64 98 Q64 50 100 50 Q136 50 136 98 Z","e 100 80 18 16","e 100 104 70 20","c 60 106 6","c 100 112 6","c 140 106 6"],
+  l:["M93 67 L88 56 M107 67 L112 56","M94 86 q6 4 12 0"],d:["93 78 3.5","107 78 3.5"]},
+ {id:"moon",c:"space",n:["moon and stars","พระจันทร์กับดวงดาว","月亮和星星"],p:["M120 26 A72 72 0 1 0 172 136 A58 58 0 0 1 120 26 Z","c 64 96 9","c 86 150 6","c 60 132 5","s 150 56 14","s 170 96 9","s 40 34 9","s 160 168 10","M100 194 q-30 0 -30 -20 q0 -18 22 -18 q6 -16 28 -14 q20 0 24 18 q20 0 20 18 q0 16 -24 16 Z"]},
+ {id:"house",c:"home",n:["house","บ้าน","房子"],p:["r 0 168 200 32","c 34 36 16","c 142 26 7","c 154 13 5","r 130 40 18 40 2","r 44 90 112 80 0","M30 92 L100 36 L170 92 Z","r 88 124 26 46 4","r 56 104 24 22 3","r 122 104 24 22 3"],
+  l:["M68 104 L68 126 M56 115 L80 115 M134 104 L134 126 M122 115 L146 115"],d:["108 148 2.5"]},
+ {id:"flower",c:"home",n:["flower","ดอกไม้","花"],p:["r 96 96 8 70 3","M100 136 Q130 116 150 128 Q128 146 100 142 Z","M100 150 Q70 130 50 142 Q72 160 100 156 Z","c 130 66 20","c 115 92 20","c 85 92 20","c 70 66 20","c 85 40 20","c 115 40 20","c 100 66 18","r 64 160 72 12 4","M70 172 L130 172 L124 196 L76 196 Z"],
+  l:["M94 74 q6 4 12 0"],d:["94 64 2.5","106 64 2.5"]},
+ {id:"tree",c:"home",n:["apple tree","ต้นแอปเปิล","苹果树"],p:["r 0 172 200 28","M88 180 L92 110 L108 110 L112 180 Z","M100 20 Q140 20 146 50 Q176 60 168 92 Q174 124 140 126 Q124 142 100 132 Q76 142 60 126 Q26 124 32 92 Q24 60 54 50 Q60 20 100 20 Z","c 70 70 8","c 120 60 8","c 140 100 8","c 90 104 8","c 60 104 7","e 100 150 5 8"]},
+ {id:"rainbow",c:"home",n:["rainbow","รุ้งกินน้ำ","彩虹"],p:["c 160 40 16","M10 150 A90 90 0 0 1 190 150 L176 150 A76 76 0 0 0 24 150 Z","M24 150 A76 76 0 0 1 176 150 L162 150 A62 62 0 0 0 38 150 Z","M38 150 A62 62 0 0 1 162 150 L148 150 A48 48 0 0 0 52 150 Z","M52 150 A48 48 0 0 1 148 150 L134 150 A34 34 0 0 0 66 150 Z","M4 160 q0 -16 18 -16 q4 -14 22 -12 q16 2 16 16 q14 0 14 14 q0 12 -14 12 L18 174 q-14 0 -14 -14 Z","M196 160 q0 -16 -18 -16 q-4 -14 -22 -12 q-16 2 -16 16 q-14 0 -14 14 q0 12 14 12 L182 174 q14 0 14 -14 Z"]}
+];
+const PAL=["#e53935","#ff8a1f","#ffd21f","#9ccc3c","#2fa84f","#18a7b5","#4fc3f7","#1e63d6","#8e44c9","#ff6fae","#ffd1e6","#b9f0d4","#ffc9a3","#e8d3a7","#8d5a3b","#9e9e9e","#333333","#ffffff"];
+const PFREE=new Set(PCATS.map(([k])=>PICS.find(p=>p.c===k).id));   /* the first picture of each category is free */
+const picFree=id=>hasPlus()||PFREE.has(id);
+const starPath=(cx,cy,r)=>{let d="";for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,q=k%2?r*.45:r;d+=(k?"L":"M")+(cx+q*Math.cos(a)).toFixed(1)+" "+(cy+q*Math.sin(a)).toFixed(1)}return d+"Z"};
+function shapeSVG(s,attr){const [k,...v]=s.split(" "),n=v.map(Number);
+ if(k==="c")return `<circle cx="${n[0]}" cy="${n[1]}" r="${n[2]}" ${attr}/>`;
+ if(k==="e")return `<ellipse cx="${n[0]}" cy="${n[1]}" rx="${n[2]}" ry="${n[3]}" ${attr}/>`;
+ if(k==="r")return `<rect x="${n[0]}" y="${n[1]}" width="${n[2]}" height="${n[3]}" rx="${n[4]||0}" ${attr}/>`;
+ if(k==="s")return `<path d="${starPath(n[0],n[1],n[2])}" ${attr}/>`;
+ return `<path d="${s}" ${attr}/>`}
+const paintOf=id=>(S.paint||{})[id]||{f:{}};
+function picSVG(pic,fills,big){
+ const col=i=>fills[i]||"#ffffff",cid="cp-"+pic.id+(big?"-b":"");
+ return `<svg viewBox="0 0 200 200" class="cpic${big?" cbig":""}" role="img" aria-label="${esc(pic.n[0])}">
+  <defs><clipPath id="${cid}"><rect x="1.5" y="1.5" width="197" height="197" rx="18"/></clipPath></defs>
+  <rect class="rg" data-i="0" x="1.5" y="1.5" width="197" height="197" rx="18" fill="${col(0)}"/>
+  <g clip-path="url(#${cid})" stroke="#3a2a1a" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+  ${pic.p.map((s,k)=>shapeSVG(s,`class="rg" data-i="${k+1}" fill="${col(k+1)}"`)).join("")}
+  ${(pic.l||[]).map(d=>`<path d="${d}" fill="none" pointer-events="none"/>`).join("")}
+  ${(pic.d||[]).map(d=>{const [x,y,r]=d.split(" ");return `<circle cx="${x}" cy="${y}" r="${r}" fill="#3a2a1a" stroke="none" pointer-events="none"/>`}).join("")}
+  </g><rect x="1.5" y="1.5" width="197" height="197" rx="18" fill="none" stroke="#3a2a1a" stroke-width="3" pointer-events="none"/></svg>`}
+const picName=p=>({en:p.n[0],th:p.n[1],zh:p.n[2]});
+function paintGame(){if(!spend())return;paintPick()}
+function paintPick(){
+ stopCam();setHome(false);
+ let cat=S.pcat&&PCATS.some(c=>c[0]===S.pcat)?S.pcat:PCATS[0][0];
+ const draw=()=>{
+  const list=PICS.filter(p=>p.c===cat);
+  view.innerHTML=`<h1 class="ptitle">${t("Coloring","ระบายสี","涂色")}</h1>
+   <div class="mini cats" style="margin:0 0 12px">${PCATS.map(([k,en,th,zh])=>`<button class="chip" data-pc="${k}" aria-pressed="${k===cat}">${t(en,th,zh)}</button>`).join("")}</div>
+   <div class="pgrid">${list.map(p=>{const pt=paintOf(p.id),free=picFree(p.id);
+    return `<button class="pthumb${free?"":" locked"}" data-pic="${p.id}">${picSVG(p,pt.f)}<span class="pn">${pt.d?"✓ ":""}${T(picName(p))}</span>${free?"":`<span class="plk">🔒</span>`}</button>`}).join("")}</div>
+   ${hasPlus()?"":`<p class="note">${t("1 free picture in each group. Kid Lane Plus unlocks all 28.","ฟรีกลุ่มละ 1 รูป คิดเล่นพลัสปลดล็อกครบ 28 รูป","每组有1张免费图画。奇乐Plus解锁全部28张。")}</p>`}`;
+  view.querySelectorAll("[data-pc]").forEach(b=>b.onclick=()=>{cat=b.dataset.pc;S.pcat=cat;save();draw()});
+  view.querySelectorAll("[data-pic]").forEach(b=>b.onclick=()=>{const id=b.dataset.pic;picFree(id)?paintPic(id):paintLocked()});
+  const on=view.querySelector('[data-pc][aria-pressed="true"]');on&&on.scrollIntoView({block:"nearest",inline:"center"});
+ };
+ draw();view.scrollTop=0;
+}
+function paintLocked(){
+ openModal(`<div style="text-align:center"><div style="font-size:54px">🎨🔒</div><h2>${t("This picture is in Kid Lane Plus","รูปนี้อยู่ในคิดเล่นพลัส","这张图画属于奇乐Plus")}</h2>
+  <p>${t("Ask a grown-up to unlock all the pictures.","ขอให้ผู้ปกครองช่วยปลดล็อกทุกรูปนะ","请爸爸妈妈帮你解锁全部图画吧。")}</p></div>
+  <div class="stack"><button class="big teal" id="plGo">🔓 ${t("Grown-ups: unlock","ผู้ปกครอง: ปลดล็อก","家长：解锁")}</button><button class="big ghost" data-close>${t("Back","กลับ")}</button></div>`);
+ $("#plGo").onclick=()=>{closeModal();parentGate(plusModal)}}
+function paintPic(id){
+ const pic=PICS.find(p=>p.id===id);let cur=S.pcol||PAL[0],undo=[];
+ S.paint=S.paint||{};const st=S.paint[id]=S.paint[id]||{f:{}};
+ view.innerHTML=`<div class="ptop"><button class="iconbtn" id="pBack" aria-label="${L3("Back","กลับ","返回")}">‹</button><b>${T(picName(pic))}</b><button class="iconbtn" id="pUndo" aria-label="${L3("Undo","ย้อนกลับ","撤销")}">↶</button></div>
+  <div class="pwrap" id="pw">${picSVG(pic,st.f,1)}</div>
+  <div class="pal" role="radiogroup" aria-label="${L3("Colours","สี","颜色")}">${PAL.map(c=>`<button class="pc" role="radio" data-c="${c}" style="--p:${c}" aria-checked="${c===cur}" aria-label="${c}"></button>`).join("")}</div>
+  <div class="row" style="margin-top:12px"><button class="big ghost" id="pClear">${t("Start again","เริ่มใหม่","重新开始")}</button><button class="big teal" id="pDone">✓ ${t("Done","เสร็จแล้ว","完成")}</button></div>`;
+ speak(`Let's colour the ${pic.n[0]}!`,`มาระบายสี${pic.n[1]}กัน!`,`我们来给${pic.n[2]}涂色吧！`);
+ const svg=$("#pw svg");
+ svg.addEventListener("click",e=>{const r=e.target.closest(".rg");if(!r)return;const i=r.dataset.i,old=st.f[i]||"#ffffff";if(old===cur)return;
+  undo.push([i,old]);if(undo.length>60)undo.shift();r.setAttribute("fill",cur);st.f[i]=cur;save();sfx("tap");
+  r.classList.remove("pop");void r.getBBox();r.classList.add("pop")});
+ view.querySelectorAll(".pc").forEach(b=>b.onclick=()=>{cur=b.dataset.c;S.pcol=cur;save();view.querySelectorAll(".pc").forEach(x=>x.setAttribute("aria-checked",x===b))});
+ $("#pUndo").onclick=()=>{const u=undo.pop();if(!u)return;const [i,c]=u;st.f[i]=c;svg.querySelector(`.rg[data-i="${i}"]`).setAttribute("fill",c);save()};
+ const cl=$("#pClear");cl.onclick=()=>{if(!cl.dataset.sure){cl.dataset.sure=1;cl.innerHTML=t("Tap again to clear","แตะอีกครั้งเพื่อล้าง","再点一次清除");return}
+  st.f={};st.d=0;undo=[];save();paintPic(id)};
+ $("#pBack").onclick=paintPick;
+ $("#pDone").onclick=()=>{st.d=1;const h=H();h.og=h.og||[];if(!h.og.includes("paint"))h.og.push("paint");save();confetti();sfx("fanfare");
+  speak(`Beautiful! You coloured the ${pic.n[0]}!`,`สวยมาก! หนูระบายสี${pic.n[1]}เสร็จแล้ว!`,`真漂亮！你给${pic.n[2]}涂好颜色了！`);later(()=>paintPick(),1400)};
+ view.scrollTop=0;
+}
+
 /* ===== KID LANE PLUS: unlock all games, yearly =====
    Free forever: Color Hunter, Memory Master, Flashcards (stars and leaderboard).
    The 8 "More games" can each be tried FREE_TRIES times on this phone; after that they need Plus.
@@ -1425,7 +1580,7 @@ const lockBadge=id=>hasPlus()?"":triesLeft(id)?`<span class="lk">${t(`Try ${trie
 const plusGames=()=>MORE.map(m=>m.ic+" "+L3(m.n.en,m.n.th,m.n.zh)).join(" · ");
 function lockedScreen(id){
  stopCam();setHome(false);const m=MORE.find(x=>x.id===id);
- view.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:64px">${m.ic}🔒</div>
+ view.innerHTML=`<div class="card" style="text-align:center"><div class="lkart">${MICON[m.id]}<span>🔒</span></div>
   <h2>${t(`You tried ${m.n.en}!`,`ลองเล่น${m.n.th}แล้ว!`,`你已经试玩了${m.n.zh}！`)}</h2>
   <p>${t("Ask a grown-up to unlock all the games.","ขอให้ผู้ปกครองช่วยปลดล็อกทุกเกมนะ","请爸爸妈妈帮你解锁全部游戏吧。")}</p>
   <p class="small">${t("Color Hunter, Memory Master and Flashcards are always free.","นักล่าสี นักจำตัวน้อย และการ์ดคำศัพท์ เล่นฟรีเสมอ","寻色猎人、记忆大师和识字卡永远免费。")}</p>
@@ -1438,6 +1593,7 @@ function plusModal(){
  const storeName=PLATFORM==="ios"?"App Store":"Google Play";
  openModal(`<h2>${t("Kid Lane Plus","คิดเล่นพลัส","奇乐Plus")}</h2>
   <ul class="plus-list"><li>🎮 ${t("All 8 extra games","ปลดล็อกเกมเพิ่มทั้ง 8 เกม","解锁全部8个额外游戏")}<div class="small" style="font-weight:600">${plusGames()}</div></li>
+  <li>🎨 ${t("All 28 coloring pictures","ภาพระบายสีครบ 28 รูป","全部28张涂色图画")}</li>
   <li>👨‍👩‍👧 ${t("For every child on this phone","ใช้ได้กับเด็กทุกคนในเครื่องนี้","本机所有孩子都能用")}</li>
   <li>🚫 ${t("No ads, ever","ไม่มีโฆษณาเลย","永远没有广告")}</li>
   <li>⭐ ${t("Color Hunter, Memory Master and Flashcards stay free","นักล่าสี นักจำตัวน้อย และการ์ดคำศัพท์ ยังฟรีเหมือนเดิม","寻色猎人、记忆大师和识字卡仍然免费")}</li></ul>

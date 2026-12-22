@@ -11,6 +11,9 @@ The app is `index.html` plus two pictures in `art/`: no build step, works offlin
   0.5 ★ per right answer. 1000 stories are generated from 10 story templates; extra practice gives no stars.
 - **Flashcards (การ์ดคำศัพท์):** 117 cards in 10 categories (ABC, animals, fruits, colours, numbers 1–20, shapes,
   vehicles, my body, family) with speech, and Chinese characters with pinyin. Practice only: no score, no stars.
+- **Coloring (ระบายสี):** 28 pictures in 7 groups (animals, ocean, vehicles, yummy food, dinosaurs, space, home & garden).
+  Pick a colour (18) and tap a part to fill it, with undo and start again. Pictures are saved as you go; finished ones get a ✓.
+  The first picture in each group is free; Kid Lane Plus unlocks all 28. Opening Coloring uses 1 ⚡.
 - **More games** (part of **Kid Lane Plus**; practice only, no stars; each uses 1 ⚡ like the others; questions and number ranges follow the child's age):
   - **Feelings (อารมณ์):** name the face, and choose how someone in a short situation feels.
   - **Number Fun (สนุกกับตัวเลข):** counting, which is more, and simple adding and taking away.
@@ -38,7 +41,7 @@ The app is `index.html` plus two pictures in `art/`: no build step, works offlin
 - **Free forever:** Color Hunter, Memory Master and Flashcards, with stars and the leaderboard. No ads.
 - **Free tries:** each of the 8 More games can be played 2 times on a phone (leaving within 10 seconds gives the try back).
   After that the tile shows 🔒 and the child is asked to fetch a grown-up.
-- **Kid Lane Plus:** a yearly subscription (planned ฿99 / year) that unlocks all 8 games for every player on the phone.
+- **Kid Lane Plus:** a yearly subscription (planned ฿99 / year) that unlocks all 8 games and all 28 coloring pictures for every player on the phone.
   Buying is behind the grown-up check, with Restore purchases and the renewal terms shown as the stores require.
 - In a web browser there is no store, so the unlock button is a demo that takes no money (with "Lock again" to test).
   How to connect the real stores: [`STORE-SETUP.md`](STORE-SETUP.md).
